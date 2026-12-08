@@ -178,6 +178,8 @@ const API_KEY = "AIzaSyCHAQDgAxv0RJ9FoggyNAN5kzytPe4mBRo"; // restricted: github
 // pillar:true -> its YouTube thumbnails are a 4:3 film boxed in 16:9 (black side bars baked in): zoom 4/3 to cut them
 // titleMust    -> a playlist source shows only videos whose title contains this text (case-insensitive)
 const SOURCES = [
+  { id:"sheriff",    type:"channelPlaylists", handle:"@SheriffLabrador" },
+  { id:"bluey",      type:"channelPlaylists", handle:"@BlueyOfficialChannel" },
   { id:"paw",     type:"channelPlaylists", handle:"@PAWPatrolOfficial" },
   { id:"kdhmv",   type:"drive",           file:"drive/kdh.json" }, // KPop Demon Hunters, folder 16GhcmFxKN_5kx468t7KZwRvVvmae12Ls; poster + subtitle are hand-copied into drive/assets/
   { id:"maruko",  type:"playlist",        playlistId:"PLQGFvBFre_B3zygU6fi8irYZAZw6Pz7TP" }, // Chibi Maruko Chan English
@@ -204,8 +206,6 @@ const SOURCES = [
   { id:"otgw",       type:"drive",        file:"drive/otgw.json" }, // Over the Garden Wall (2014), folder 1Yyt23fYhQnu3d45EmvsvyWREbjeQ2JpP
   { id:"mouse",      type:"drive",        file:"drive/mouse.json", series:true }, // If You Give a Mouse a Cookie, folder 1RUITqd4nM9As4zPpge9I7K5FnFsxIrBo
   { id:"topsytim",   type:"channelPlaylists", handle:"@topsyandtim" },
-  { id:"sheriff",    type:"channelPlaylists", handle:"@SheriffLabrador" },
-  { id:"bluey",      type:"channelPlaylists", handle:"@BlueyOfficialChannel" },
 ];
 const PAGE_SIZE = 24;
 const REGION = "VN"; // hide videos that can't play in this region (region-blocked / not embeddable)
