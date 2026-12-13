@@ -8,6 +8,8 @@ client (Desktop app type). Files live in D:\\keys, never in the repo:
   py -I tools\\yt.py login
   py -I tools\\yt.py channel
   py -I tools\\yt.py list [--max 50]
+  py -I tools\\yt.py playlists
+  py -I tools\\yt.py playlist-create "Title" [--desc ...] [--privacy public]
   py -I tools\\yt.py upload video.mp4 --title "..." [--desc-file d.txt] [--tags a,b]
         [--privacy private] [--srt sub.srt --lang vi] [--thumb t.jpg] [--playlist ID]
   py -I tools\\yt.py update VIDEO_ID [--title ...] [--desc-file ...] [--tags ...]
@@ -133,10 +135,27 @@ def cmd_list(a):
                   f"{v['snippet']['title']}")
 
 
+def cmd_playlists(a):
+    r = yt().playlists().list(part="snippet,status,contentDetails", mine=True,
+                              maxResults=50).execute()
+    for p in r.get("items", []):
+        print(f"{p['id']}  {p['status']['privacyStatus']:8}  "
+              f"items={p['contentDetails']['itemCount']:>3}  {p['snippet']['title']}")
+
+
+def cmd_playlist_create(a):
+    body = {"snippet": {"title": a.title, "description": a.desc or "",
+                        "defaultLanguage": "vi"},
+            "status": {"privacyStatus": a.privacy}}
+    p = yt().playlists().insert(part="snippet,status", body=body).execute()
+    print(f"{p['id']}  {a.title}")
+
+
 def cmd_upload(a):
     y = yt()
     body = {"snippet": snippet_from(a),
-            "status": {"privacyStatus": a.privacy, "selfDeclaredMadeForKids": False}}
+            "status": {"privacyStatus": a.privacy, "selfDeclaredMadeForKids": False,
+                       "embeddable": True, "publicStatsViewable": True}}
     media = MediaFileUpload(a.video, chunksize=16 * 1024 * 1024, resumable=True)
     req = y.videos().insert(part="snippet,status", body=body, media_body=media)
     resp = None
@@ -161,7 +180,14 @@ def cmd_update(a):
     body = {"id": a.video_id, "snippet": snippet_from(a, keep)}
     parts = ["snippet"]
     if a.privacy:
-        body["status"] = {"privacyStatus": a.privacy}
+        # status is replaced as a whole: resend the current fields or YouTube
+        # resets embeddable/publicStatsViewable to false.
+        st = {k: v["status"][k] for k in
+              ("embeddable", "publicStatsViewable", "license",
+               "selfDeclaredMadeForKids") if k in v["status"]}
+        st.setdefault("selfDeclaredMadeForKids", False)
+        st["privacyStatus"] = a.privacy
+        body["status"] = st
         parts.append("status")
     y.videos().update(part=",".join(parts), body=body).execute()
     print(f"updated {a.video_id}")
@@ -187,6 +213,7 @@ def cmd_stats(a):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("login").set_defaults(f=cmd_login)
@@ -194,6 +221,13 @@ def main():
     s = sub.add_parser("list")
     s.add_argument("--max", type=int, default=50)
     s.set_defaults(f=cmd_list)
+    sub.add_parser("playlists").set_defaults(f=cmd_playlists)
+    s = sub.add_parser("playlist-create")
+    s.add_argument("title")
+    s.add_argument("--desc")
+    s.add_argument("--privacy", default="public",
+                   choices=["private", "unlisted", "public"])
+    s.set_defaults(f=cmd_playlist_create)
 
     def meta(s, privacy_default):
         s.add_argument("--title")
