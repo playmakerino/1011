@@ -1,0 +1,22 @@
+Phim: 欢乐家长群 (Nhóm phụ huynh vui vẻ) phần 1. Hài gia đình, Bắc Kinh. (File chung cho mọi tập; chép vào thư mục từng tập thành notes.txt.)
+Nhân vật (tên Hán Việt, dùng thống nhất):
+- 刘向上 Lưu Hướng Thượng: bố, biên kịch kỳ cựu, người ngoài gọi 刘老师 = "thầy Lưu", 老刘 = "anh Lưu". Trẻ con hàng xóm gọi 刘大大 = "bác Lưu". (Máy nghe có thể ghi 刘向尚.)
+- 戴静 Đới Tĩnh: mẹ, sếp công ty, cuồng công việc. Chồng gọi 大静 = "Tĩnh". Sếp của cô: 秦总 "giám đốc Tần" (máy có thể ghi 金总). Trợ lý 艾米 Amy. Đối tác 彭总 "giám đốc Bành".
+- 刘果宁 Lưu Quả Ninh: con trai lớp 5, người kể chuyện, lời dẫn xưng "tôi". Biệt danh 刘三错 "Lưu Ba Lỗi". Trẻ con gọi 宁哥 = "anh Ninh".
+- 刘果宝 Quả Bảo: em gái Quả Ninh, lớp một ba (cùng lớp Đường Đậu, Sơ Nhất). Máy nghe hay ghi 国宝/郭宝/锅巴: tuỳ ngữ cảnh là Quả Bảo hay Quả Ninh. 果果爸爸 = "bố Quả Bảo" (Hướng Thượng, trong nhóm phụ huynh lớp một ba).
+- 奶奶: bà nội, mẹ của Hướng Thượng.
+- Nhà họ Dương: 杨明彪 Dương Minh Bưu ("anh Dương", 老杨) và vợ 景婷婷 Cảnh Đình Đình (gọi Hướng Thượng "thầy Lưu", xưng "em"); con 十五 Thập Ngũ (con trai lớp 8; Quả Ninh gọi "anh Thập Ngũ"), 初一 Sơ Nhất (con gái lớp 1).
+- Thập Ngũ gọi Cảnh Đình Đình là "mẹ" (máy có thể ghi 婷宜); Đình Đình gọi Đới Tĩnh "chị Tĩnh", xưng "em".
+- Công ty Đới Tĩnh: 戴总 = "giám đốc Đới"; trợ lý 丁丁 Đinh Đinh (chị/em); khách 郑总 "giám đốc Trịnh"; hợp đồng 嘉德 "Gia Đức".
+- 史艾涛 Sử Ngải Đào, 罗丽娜 La Lệ Na: bạn lớp Quả Ninh, tranh cử lớp trưởng. 江大庆 Giang Đại Khánh: bố Giang Phi Hổ. 洪老师 cô Hồng (mỹ thuật), 吴老师 cô Ngô (Đạo đức và Pháp luật), 熊苗 Hùng Miêu. 竹竹遥 Trúc Trúc Dao: tác giả tiểu thuyết Hướng Thượng chuyển thể.
+- 唐小微 Đường Tiểu Vi: hàng xóm mới, livestream bán hàng; con 唐豆 Đường Đậu (lớp 1, trai; máy có thể ghi 糖豆/唐唐/唐栋; Quả Bảo gọi "anh Đường Đậu"). Chồng cũ 马英杰 Mã Anh Kiệt (xưng anh, gọi Tiểu Vi là em; Tiểu Vi đáp tôi/anh).
+- Trường 燕福小学 = trường Yến Phúc. 葛校长 hiệu trưởng Cát. 王芷若 cô Vương: chủ nhiệm 一年三班 = "lớp một ba". 陈老师 cô Trần: giáo viên lâu năm hướng dẫn cô Vương. 李老师 thầy Lý: giáo viên của Quả Ninh.
+- Bạn lớp một ba và phụ huynh: 高雨轩 Cao Vũ Hiên (mẹ muốn làm trưởng ban phụ huynh), 徐梦瑶 Từ Mộng Dao, 江飞虎 Giang Phi Hổ, 肖家瑞 Tiêu Gia Thụy (mẹ Tiêu Gia Thụy hay gây chuyện; ở nhà gọi 锐锐/睿睿 = "Gia Thụy", KHÔNG phải bạn khác), 周文汉 Chu Văn Hán (bố tự xưng "tiến sĩ Chu", tiến sĩ Thanh Hoa), 马子恒 Mã Tử Hằng, 洛依 Lạc Y. 马子恒 có lẽ là tên khai sinh của Đường Đậu (con Mã Anh Kiệt), chưa chắc.
+- 秦总 giám đốc Tần là NỮ ("chị Tần"/"chị ấy"; máy có thể ghi 英姐). Sếp trên nữa: 顾总 giám đốc Cố. Đới Tĩnh bị điều xuống cửa hàng Môn Đầu Câu (门头沟): quản lý Hồ, chị Hảo/Hác, Lý Tinh, Miểu Miểu. Cô giúp việc nhà họ Dương: 曹/陶阿姨 cô Tào.
+- Bạn Quả Ninh: 大白 Đại Bạch (tên thật 白晓天 Bạch Hiểu Thiên).
+- Từ ngữ: 双减 = "giảm tải kép". 家委会 = "ban phụ huynh" (主任 = trưởng ban). 护苗团 = "đội hộ tống". 一年三班 = "lớp một ba" (viết chữ để máy đọc đúng).
+Xưng hô:
+- Bố với con: bố / con. Mẹ với con: mẹ / con. Hướng Thượng với Đới Tĩnh: anh / em.
+- Bà với cháu: bà / cháu. Bà với Hướng Thượng: mẹ / con.
+- Quả Ninh với em gái: anh / em. Trẻ con bạn bè: tớ / cậu.
+- Phụ huynh với nhau: anh, chị, tôi theo tuổi; với giáo viên: cô/thầy, em (học sinh) hoặc tôi (phụ huynh).

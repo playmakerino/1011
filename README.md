@@ -9,6 +9,7 @@ Trang GitHub Pages: https://playmakerino.github.io/1011/ (mục lục ở `index
 | `fingerstyle/` | Tab guitar fingerstyle | `/1011/fingerstyle/...` |
 | `btvn/` | Bài tập về nhà: một trang, mở thường là trang bố mẹ đăng tin nhắn và ảnh bài mẫu của cô (Firebase `/btvn`), mở với `?tv` là trang con xem trên tivi (ô "Bài tập" của launcher 1011 TV) | `/1011/btvn/` |
 | `1011-tv/` | Launcher 1011 TV cho hộp FPT Play 650 (không phải trang web; xem `1011-tv/README.md`) | |
+| `thuyetminh/` | Công cụ thuyết minh tiếng Việt cho phim tiếng Trung (`tools/dub.py`: nhận dạng lời, dịch, đọc giọng ElevenLabs, ghép). Video và bản dịch từng tập không lên git | |
 
 ## Tự động (`.github/workflows/`)
 
