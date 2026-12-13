@@ -184,10 +184,18 @@ def prep(work, name):
     print(f"prep: {len(cues)} cues -> manual/tr_*.in.json")
 
 
+def notes_file(work):
+    """notes.txt rieng cua tap neu co, khong thi notes.txt chung cua phim (thu muc cha)."""
+    for p in (os.path.join(work, "notes.txt"), os.path.join(os.path.dirname(os.path.abspath(work)), "notes.txt")):
+        if os.path.exists(p):
+            return p
+    return None
+
+
 def translate(work, name):
     cues = read_srt(os.path.join(work, f"{name}.zh.srt"))
-    notes_path = os.path.join(work, "notes.txt")  # ghi chu cua user: nhan vat, xung ho
-    notes = open(notes_path, encoding="utf-8").read().strip() if os.path.exists(notes_path) else ""
+    notes_path = notes_file(work)  # ghi chu nhan vat, xung ho
+    notes = open(notes_path, encoding="utf-8").read().strip() if notes_path else ""
     out, done_vi = [], []
     for s in range(0, len(cues), 120):
         chunk = cues[s:s + 120]

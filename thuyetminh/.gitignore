@@ -1,6 +1,8 @@
-# Chi day code va ghi chu nhan vat len git; video, am thanh, loi goc va ban dich tung tap (hlgjq_*, tammao_*, dtm_*, voice_*) o lai may
+# Chi code va ghi chu nhan vat len git; thu muc tung tap (video, am thanh, loi goc, ban dich) va mau giong o lai may
 /*
 !/.gitignore
 !/CLAUDE.md
 !/tools/
-!/*_notes.txt
+!/phim/
+/phim/*/*
+!/phim/*/notes.txt
