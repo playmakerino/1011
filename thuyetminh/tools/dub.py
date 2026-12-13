@@ -1,4 +1,4 @@
-"""Thuyet minh tieng Viet cho video tieng Trung.
+"""Thuyet minh tieng Viet cho video tieng Trung (hoac ngon ngu khac: DUB_LANG=kor).
 
   py -I dub.py stt       <workdir> <name> <video>  # video -> <name>.zh.srt (ElevenLabs Scribe)
   py -I dub.py translate <workdir> <name>          # <name>.zh.srt -> <name>.vi.srt (Claude)
@@ -26,6 +26,8 @@ ORIG_RAISED = 0.6                   # tieng goc 60% o khoang khong co giong doc
 RAISE_GAP = 10.0                    # khoang trong tu 10 giay moi nang tieng goc
 RAISE_FADE = 1.5                    # thoi gian keo len / ha xuong (giay)
 CHARS_PER_SEC = 11                # toc do doc tieng Viet uoc tinh, de gioi han do dai cau dich
+SRC_LANG = os.environ.get("DUB_LANG", "zho")  # ngon ngu goc cho Scribe: zho (mac dinh), kor...
+LANG_NAME = {"zho": "tiếng Trung", "kor": "tiếng Hàn"}.get(SRC_LANG, SRC_LANG)
 
 
 def key(fname, var):
@@ -74,7 +76,7 @@ STT_MODEL = "scribe_v2"
 def stt(work, name, video):
     audio = os.path.join(work, f"{name}.m4a")
     subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", video, "-vn", "-c:a", "copy", audio], check=True)
-    fields = {"model_id": STT_MODEL, "language_code": "zho", "tag_audio_events": "false",
+    fields = {"model_id": STT_MODEL, "language_code": SRC_LANG, "tag_audio_events": "false",
               "timestamps_granularity": "word", "diarize": "true",  # xuat srt bat buoc co diarize
               "additional_formats": json.dumps([{"format": "srt", "max_segment_chars": 28,
                                                  "max_segment_duration_s": 6, "segment_on_silence_longer_than_s": 0.6,
@@ -101,15 +103,16 @@ def zh_from_stt(work, name):
     srt = next(f["content"] for f in r.get("additional_formats") or [] if f and f.get("requested_format") == "srt")
     zh = os.path.join(work, f"{name}.zh.srt")
     open(zh, "w", encoding="utf-8").write(srt)
-    # Scribe tach tung chu Han bang dau cach; bo cau chi con dau cau
-    cues = [{**c, "text": re.sub(r"\s+", "", c["text"]).lstrip("，。？！")} for c in read_srt(zh)]
+    # Scribe tach tung chu Han bang dau cach (tieng Han Quoc thi giu dau cach); bo cau chi con dau cau
+    squash = (lambda t: re.sub(r"\s+", "", t)) if SRC_LANG == "zho" else (lambda t: re.sub(r"\s+", " ", t).strip())
+    cues = [{**c, "text": squash(c["text"]).lstrip("，。？！.,?! ")} for c in read_srt(zh)]
     cues = [c for c in cues if re.search(r"\w", c["text"])]
     # Scribe cat cau theo so ky tu: noi manh vao cau truoc neu cau truoc chua ket thuc va lien nhau
     merged = []
     for c in cues:
         p = merged[-1] if merged else None
-        if p and not re.search(r"[。！？!?]$", p["text"]) and c["start"] - p["end"] < 0.3 and c["end"] - p["start"] < 12:
-            p["text"] += c["text"]; p["end"] = c["end"]
+        if p and not re.search(r"[。！？!?.]$", p["text"]) and c["start"] - p["end"] < 0.3 and c["end"] - p["start"] < 12:
+            p["text"] += ("" if SRC_LANG == "zho" else " ") + c["text"]; p["end"] = c["end"]
         else:
             merged.append(dict(c))
     write_srt(zh, merged)
@@ -117,13 +120,13 @@ def zh_from_stt(work, name):
 
 
 # ---------- translate ----------
-PROMPT = """Bạn dịch lời thoại phim truyền hình tiếng Trung sang tiếng Việt để làm thuyết minh (một người đọc lồng lên tiếng gốc).
+PROMPT = """Bạn dịch lời thoại phim truyền hình {lang} sang tiếng Việt để làm thuyết minh (một người đọc lồng lên tiếng gốc).
 Lời gốc do máy nhận dạng giọng nói tạo ra nên có thể sai chữ, thiếu dấu câu; hãy đoán theo ngữ cảnh.
 Yêu cầu:
 - Văn nói tự nhiên, xưng hô hợp với quan hệ nhân vật và giữ thống nhất suốt phim.
 - Mỗi câu không vượt quá số ký tự "max" cho sẵn (để đọc kịp trong thời lượng câu gốc). Ngắn gọn hơn bản gốc cũng được, miễn giữ ý.
 - Không thêm chú thích, không ghi tên người nói.
-- Bỏ hết tiếng cảm thán, tiếng đệm (啊, 哎, 嗯, 哦, 呀, 哎呀, 哎哟, 唉...): không dịch thành "Á", "Ơ", "Ừ", "Ừm", "A", "Ôi", "Ôi chao", "Ối", "Ái chà"... Câu chỉ có tiếng cảm thán: để chuỗi rỗng "". Câu có cả lời: chỉ dịch phần lời.
+- Bỏ hết tiếng cảm thán, tiếng đệm (啊, 哎, 嗯, 哦, 呀, 哎呀, 哎哟, 唉, 아, 어, 음, 응, 야, 아이고...): không dịch thành "Á", "Ơ", "Ừ", "Ừm", "A", "Ôi", "Ôi chao", "Ối", "Ái chà"... Câu chỉ có tiếng cảm thán: để chuỗi rỗng "". Câu có cả lời: chỉ dịch phần lời.
 - Câu gốc chỉ là tiếng ồn, tiếng hát vô nghĩa, hoặc rõ ràng nhận dạng sai không thể đoán: để chuỗi rỗng "".
 Trả về DUY NHẤT một mảng JSON các chuỗi, đúng {n} phần tử, theo đúng thứ tự id."""
 
@@ -213,7 +216,7 @@ def translate(work, name):
             if text is None:
                 raise SystemExit(f"manual: thieu manual/tr_{s:03}.out.json")
         else:
-            text, usage = claude(PROMPT.replace("{n}", str(len(chunk))), user)
+            text, usage = claude(PROMPT.replace("{n}", str(len(chunk))).replace("{lang}", LANG_NAME), user)
         vi = json.loads(text[text.index("["):text.rindex("]") + 1])
         if len(vi) != len(chunk):
             raise SystemExit(f"chunk {s}: got {len(vi)} lines, expected {len(chunk)}")
