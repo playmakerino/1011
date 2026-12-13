@@ -1,0 +1,26 @@
+Phim: 大宅门 Đại Trạch Môn (2001, đạo diễn Quách Bảo Xương). Nhà họ Bạch, dòng họ làm thuốc ở Bắc Kinh cuối đời Thanh; hiệu thuốc 百草厅 Bách Thảo Sảnh (máy có thể ghi 柜上 = "cửa hiệu"). (File chung cho mọi tập; chép vào thư mục từng tập thành notes.txt.)
+Không khí: nhà giàu xưa, xưng hô kiểu Việt cho nhà quyền quý ("cậu Hai", "mợ Hai"), từ cung đình giữ Hán Việt quen thuộc.
+
+Nhân vật (tên Hán Việt, dùng thống nhất):
+- 白萌堂 Bạch Manh Đường: chủ nhà, ngự y. Gia nhân gọi 老爷/老太爷/老爷子 = "cụ lớn" (con cháu nói sau lưng 老爷子 = "cụ" hoặc "cha"). Con gọi 爸 = "cha", xưng "con". Ông gọi con "anh"/tên hoặc "con".
+- 老太太 bà cụ, vợ Bạch Manh Đường: gia nhân gọi "cụ bà", con gọi "mẹ".
+- 白颖园 Bạch Dĩnh Viên (máy hay ghi 应元/颖元): con cả, ngự y ở Thái y viện. 大爷 = "cậu Cả", em gọi 大哥 = "anh Cả". Vợ 大奶奶 = "mợ Cả", hay kêu ca. Gia nhân gọi ông là 大头? (máy ghi; nếu là gọi chồng thì dịch "ông nhà"/tên).
+- 白颖轩 Bạch Dĩnh Hiên (máy hay ghi 应贤/应轩): con thứ hai, bố của Cảnh Kỳ, hiền lành. 二爷 = "cậu Hai", em gọi 二哥 = "anh Hai". Người ngoài gọi 白二爷 = "Bạch nhị gia"/"cậu Hai nhà họ Bạch".
+- 二奶奶 白文氏 (tên riêng 雅萍 Nhã Bình, chồng gọi): vợ Dĩnh Hiên, mẹ Cảnh Kỳ, cứng cỏi, tháo vát. 二奶奶 = "mợ Hai"; em chồng gọi 二嫂 = "chị Hai"; chồng gọi "em", xưng "anh"; bà xưng "em" với chồng.
+- 白颖宇 Bạch Dĩnh Vũ: con thứ ba, ăn chơi, đi 安国 An Quốc mua thuốc. 三爷 = "cậu Ba", các anh gọi 老三 = "chú Ba" (khi bực: "thằng Ba"). Vợ 三奶奶 = "mợ Ba".
+- 姑奶奶 (平姑奶奶): con gái nhà họ Bạch đã lấy chồng, hay về nhà mẹ đẻ, nhiều chuyện. Gia nhân gọi "cô"; cô gọi các anh là "anh Cả/anh Hai", gọi 二嫂 "chị Hai", gọi cha "cha". Chồng cô: 姑老爷 = "dượng"; bố chồng là biên tu Hàn lâm viện.
+- 白景琦 Bạch Cảnh Kỳ (máy hay ghi 锦旗/景旗): con của Dĩnh Hiên, nhân vật chính; sinh ra không khóc mà cười. Bé gọi 小宝 = "Tiểu Bảo"/"cục cưng". Gia nhân gọi 少爷/小少爷 = "cậu ấm"/"cậu".
+- 白景怡 Bạch Cảnh Di: con của Dĩnh Viên (nếu xuất hiện).
+- 胡子头/胡总管?: người làm trong nhà họ Bạch (máy ghi 胡子头); gọi "Hồ quản gia" hoặc tên nếu rõ. 喜子 Hỉ Tử: gia nhân. 涂二爷 Đồ nhị gia, 许先生 tiên sinh Hứa: người của hiệu thuốc.
+- 詹王府 Chiêm vương phủ: 詹王爷 "Chiêm vương gia" ("vương gia"); 老福晋 "lão phúc tấn" (mẹ vương gia); 大格格 "đại cách cách" (con gái vương gia, từ Mông Cổ lên kinh), 二格格 phi tần của vua Đồng Trị. 老回 lão Hồi: quản gia vương phủ. Vương gia là cậu của 桂五? (xem ngữ cảnh: "王爷虽然是我舅舅").
+- 王喜光 Vương Hỉ Quang: thái giám, 王公公 = "Vương công công", người thân cận Lão Phật gia.
+- 桂五 Quế Ngũ: người thần cơ doanh (神机营), cháu của Chiêm vương gia, bạn Dĩnh Hiên. 贝勒爷 = "bối lặc gia".
+- 吴先生 thầy Ngô: thầy bói xem lá số. 魏大人 Ngụy đại nhân: ngự y trong cung. 毕老爷 Tất lão gia.
+- 老佛爷 = "Lão Phật gia" (Từ Hy). 太医院 = "Thái y viện". 宫里 = "trong cung".
+
+Xưng hô:
+- Con với cha mẹ: cha/mẹ - con. Anh em: anh/em; anh gọi em trai thứ ba "chú Ba".
+- Vợ chồng: anh/em.
+- Gia nhân với chủ: "cụ lớn", "cậu Hai", "mợ Hai"..., xưng "con" (gia nhân trẻ) hoặc "tôi".
+- Vương gia với nhà họ Bạch: vương gia xưng "ta", gọi "Bạch nhị gia"/"nhị gia"; nhà họ Bạch thưa "vương gia", xưng "tôi"/"tại hạ".
+- Từ ngữ: 喜脉 = "có thai"/"mạch hỷ"; 号脉 = "bắt mạch"; 方子 = "đơn thuốc"; 十八反 = "thập bát phản" (các vị thuốc kỵ nhau); 堂会 = "hát mừng tại nhà"; 周岁 = "thôi nôi"; 银子 = "bạc"; 银票 = "ngân phiếu"; 大烟土 = "thuốc phiện".
