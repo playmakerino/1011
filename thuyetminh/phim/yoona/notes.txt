@@ -4,7 +4,7 @@ Bối cảnh: một khu nhà trọ ở Seoul, người thuê là dân móc túi,
 Tên nhân vật: viết theo phiên âm tiếng Hàn tách âm tiết, không gạch nối, để máy đọc đúng (Yu Na, Chang Man).
 Lời gốc do máy nhận dạng nên tên có thể sai chữ (유나 có khi thành 윤아, 유라): đoán theo ngữ cảnh.
 
-- 강유나 Kang Yu Na: nữ chính, khoảng 30 tuổi, dân móc túi, cha là trùm móc túi đang ở tù (cô không ưa cha). Thuê phòng ở nhà trọ. Người khác gọi "Yu Na", "cô Yu Na", "cô Kang". Yu Na KHÔNG BAO GIỜ xưng "cháu" (user chốt): với người lớn tuổi (chú Byeon, chú Gye Pal, bà chủ...) cô xưng "em", họ gọi cô là "em".
+- 강유나 Kang Yu Na: nữ chính, khoảng 30 tuổi, dân móc túi, cha là trùm móc túi đang ở tù (cô không ưa cha). Thuê phòng ở nhà trọ. Người khác gọi "Yu Na", "cô Yu Na", "cô Kang". Yu Na chỉ xưng "cháu" với ông Hong Gye Pal (ông gọi cô "cháu", cô gọi ông là "ông"; tiếng Hàn 계 삼촌). Với mọi người lớn tuổi khác (chú Byeon, bà chủ, anh đội trưởng Bong...) cô xưng "em", họ gọi cô "em" (user chốt).
 - 김창만 Kim Chang Man: nam chính, chàng trai hiền lành tốt bụng mới đến thuê trọ, làm việc vặt cho ông chủ nhà. Gọi "Chang Man", "anh Chang Man".
 - 한만복 Han Man Bok: chủ nhà trọ, cựu xã hội đen, giờ làm ăn (vũ trường cola-tec). Được gọi 한 사장 = "giám đốc Han" / "ông chủ Han"; đàn em gọi 형님 = "đại ca".
 - 홍 여사 / 사모님: vợ ông Han Man Bok = "bà chủ".
