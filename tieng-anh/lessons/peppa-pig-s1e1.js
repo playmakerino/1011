@@ -6,6 +6,11 @@ LESSONS.push({
  "from": 20.0,
  "lines": [
   {
+   "s": 20.26,
+   "e": 21.61,
+   "t": "Muddy puddles."
+  },
+  {
    "s": 26.86,
    "e": 28.1,
    "t": "It is raining today,"
@@ -153,7 +158,7 @@ LESSONS.push({
   {
    "s": 190.48,
    "e": 192.45,
-   "t": "Guess what we have been doing?"
+   "t": "Guess what we've been doing?"
   },
   {
    "s": 192.92,
@@ -166,9 +171,19 @@ LESSONS.push({
    "t": "Have you been watching television?"
   },
   {
+   "s": 196.96,
+   "e": 198.55,
+   "t": "No. No, Daddy."
+  },
+  {
    "s": 199.36,
    "e": 200.81,
    "t": "Have you just had a bath?"
+  },
+  {
+   "s": 202.82,
+   "e": 203.95,
+   "t": "No, no."
   },
   {
    "s": 205.94,
@@ -178,7 +193,12 @@ LESSONS.push({
   {
    "s": 207.38,
    "e": 209.85,
-   "t": "You have been jumping in muddy puddles."
+   "t": "You've been jumping in muddy puddles."
+  },
+  {
+   "s": 210.28,
+   "e": 211.82,
+   "t": "Yes. Yes, Daddy."
   },
   {
    "s": 211.82,
@@ -188,7 +208,7 @@ LESSONS.push({
   {
    "s": 215.39,
    "e": 217.67,
-   "t": "Ho-ho. And look at the mess you are in."
+   "t": "And look at the mess you're in."
   },
   {
    "s": 218.15,
@@ -213,7 +233,7 @@ LESSONS.push({
   {
    "s": 228.22,
    "e": 230.82,
-   "t": "Daddy, when we have cleaned up,"
+   "t": "Daddy, when we've cleaned up,"
   },
   {
    "s": 230.92,
@@ -263,12 +283,17 @@ LESSONS.push({
   {
    "s": 266.84,
    "e": 268.77,
-   "t": "Look at the mess you are in."
+   "t": "Look at the mess you're in."
   },
   {
    "s": 269.32,
    "e": 270.99,
    "t": "It's only mud."
+  },
+  {
+   "s": 288.28,
+   "e": 289.25,
+   "t": "Peppa Pig."
   }
  ]
 });

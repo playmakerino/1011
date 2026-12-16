@@ -6,9 +6,24 @@ LESSONS.push({
  "from": 20.0,
  "lines": [
   {
+   "s": 20.32,
+   "e": 21.91,
+   "t": "Best friend."
+  },
+  {
    "s": 26.38,
    "e": 29.61,
    "t": "Peppa is waiting for her best friend, Suzy Sheep."
+  },
+  {
+   "s": 35.38,
+   "e": 36.83,
+   "t": "Hello, Suzy."
+  },
+  {
+   "s": 37.7,
+   "e": 39.01,
+   "t": "Hello, Peppa."
   },
   {
    "s": 39.14,
@@ -34,6 +49,11 @@ LESSONS.push({
    "s": 58.25,
    "e": 59.49,
    "t": "and play in your bedroom?"
+  },
+  {
+   "s": 59.7,
+   "e": 60.95,
+   "t": "Yes, Mummy."
   },
   {
    "s": 63.5,
@@ -138,7 +158,7 @@ LESSONS.push({
   {
    "s": 158.98,
    "e": 160.59,
-   "t": "I can be a nurse!"
+   "t": "I want to be a nurse!"
   },
   {
    "s": 161.42,
@@ -183,7 +203,7 @@ LESSONS.push({
   {
    "s": 192.3,
    "e": 194.35,
-   "t": "your heart is a bit loose."
+   "t": "your heart's a bit loose."
   },
   {
    "s": 194.96,
@@ -283,7 +303,7 @@ LESSONS.push({
   {
    "s": 253.47,
    "e": 255.05,
-   "t": "Heh-heh-heh! That tickles."
+   "t": "That tickles."
   },
   {
    "s": 258.84,
@@ -314,6 +334,16 @@ LESSONS.push({
    "s": 273.18,
    "e": 274.11,
    "t": "And me!"
+  },
+  {
+   "s": 288.34,
+   "e": 289.25,
+   "t": "Peppa Pig."
+  },
+  {
+   "s": 292.92,
+   "e": 293.93,
+   "t": "Peppa Pig."
   }
  ]
 });

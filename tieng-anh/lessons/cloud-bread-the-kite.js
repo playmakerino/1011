@@ -160,9 +160,19 @@ LESSONS.push({
    "t": "Oh, uh, hi, kids."
   },
   {
+   "s": 112.53,
+   "e": 113.34,
+   "t": "Hello. Hello."
+  },
+  {
    "s": 113.34,
    "e": 116.51,
    "t": "Oh, well, you guys are flying kites, too."
+  },
+  {
+   "s": 117.88,
+   "e": 118.82,
+   "t": "Yeah. Yeah."
   },
   {
    "s": 118.82,

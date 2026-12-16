@@ -87,7 +87,7 @@ LESSONS.push({
   {
    "s": 46.64,
    "e": 49.55,
-   "t": "Hey, do you want to play shadow tag with us?"
+   "t": "Hey, do you wanna play shadow tag with us?"
   },
   {
    "s": 50.11,
@@ -163,6 +163,11 @@ LESSONS.push({
    "s": 108.13,
    "e": 109.21,
    "t": "Good idea."
+  },
+  {
+   "s": 109.52,
+   "e": 110.57,
+   "t": "Hi. Hi."
   },
   {
    "s": 112.58,
@@ -445,6 +450,11 @@ LESSONS.push({
    "t": "He's yours, isn't he?"
   },
   {
+   "s": 288.28,
+   "e": 289.16,
+   "t": "Yeah. Yeah."
+  },
+  {
    "s": 289.16,
    "e": 290.77,
    "t": "We found the owner."
@@ -463,6 +473,11 @@ LESSONS.push({
    "s": 306.34,
    "e": 308.96,
    "t": "He doesn't like me, I guess."
+  },
+  {
+   "s": 309.06,
+   "e": 310.81,
+   "t": "Oh, no. Oh, no."
   },
   {
    "s": 310.98,
@@ -560,9 +575,19 @@ LESSONS.push({
    "t": "Hey, Wooly, tomorrow let's play together, okay?"
   },
   {
+   "s": 399.34,
+   "e": 400.89,
+   "t": "Yes, yes."
+  },
+  {
    "s": 401.02,
    "e": 405.48,
    "t": "Oh, oh, yeah, uh, yeah, let's play tomorrow."
+  },
+  {
+   "s": 405.5,
+   "e": 410.87,
+   "t": "Bye, Wooly. Bye, Wooly. Bye-bye. Wooly. Mom."
   },
   {
    "s": 411.42,

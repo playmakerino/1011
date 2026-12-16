@@ -12,7 +12,7 @@ LESSONS.push({
   {
    "s": 3.08,
    "e": 4.33,
-   "t": "my new mittens- Mom ..."
+   "t": "my new mittens..."
   },
   {
    "s": 4.33,
@@ -180,9 +180,14 @@ LESSONS.push({
    "t": "don't forget to do your homework."
   },
   {
+   "s": 100.11,
+   "e": 101.87,
+   "t": "Yes, Teacher Charlie."
+  },
+  {
    "s": 101.88,
    "e": 104.21,
-   "t": "Hey, maybe we could do our homework together, huh?"
+   "t": "Maybe we could do our homework together, huh?"
   },
   {
    "s": 104.54,
@@ -253,6 +258,11 @@ LESSONS.push({
    "s": 170.48,
    "e": 173.48,
    "t": "May, why don't we try going over there?"
+  },
+  {
+   "s": 173.48,
+   "e": 175.83,
+   "t": "Oh, okay, Grandma."
   },
   {
    "s": 181.42,

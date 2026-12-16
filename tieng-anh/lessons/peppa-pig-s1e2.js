@@ -6,6 +6,11 @@ LESSONS.push({
  "from": 20.0,
  "lines": [
   {
+   "s": 20.12,
+   "e": 22.31,
+   "t": "Mr. Dinosaur is Lost."
+  },
+  {
    "s": 26.98,
    "e": 29.71,
    "t": "George's favorite toy is Mr. Dinosaur."
@@ -28,7 +33,7 @@ LESSONS.push({
   {
    "s": 41.02,
    "e": 43.81,
-   "t": "Grr! Eek, it's scary!"
+   "t": "Grr! Eek, too scary!"
   },
   {
    "s": 49.74,
@@ -384,6 +389,16 @@ LESSONS.push({
    "s": 282.22,
    "e": 283.63,
    "t": "Dinosaur!"
+  },
+  {
+   "s": 288.28,
+   "e": 289.25,
+   "t": "Peppa Pig."
+  },
+  {
+   "s": 297.16,
+   "e": 298.17,
+   "t": "Peppa Pig."
   }
  ]
 });

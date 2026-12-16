@@ -15,6 +15,11 @@ LESSONS.push({
    "t": "Come and see!"
   },
   {
+   "s": 66.04,
+   "e": 67.59,
+   "t": "Rainy house."
+  },
+  {
    "s": 70.14,
    "e": 71.49,
    "t": "Quickly, Topsy!"
@@ -230,6 +235,11 @@ LESSONS.push({
    "t": "Hello, Little Moon Bunny."
   },
   {
+   "s": 168.82,
+   "e": 170.59,
+   "t": "When the doorbell rings..."
+  },
+  {
    "s": 171.8,
    "e": 173.23,
    "t": "Ooh, Topsy, shall we get the door?"
@@ -248,6 +258,11 @@ LESSONS.push({
    "s": 185.69,
    "e": 187.95,
    "t": "Come on in. No, Tim, it's Kerry."
+  },
+  {
+   "s": 188.48,
+   "e": 190.28,
+   "t": "Come on. Hello, Tim."
   },
   {
    "s": 190.28,
@@ -293,6 +308,11 @@ LESSONS.push({
    "s": 206.64,
    "e": 208.72,
    "t": "I'm up here on the top bunk."
+  },
+  {
+   "s": 208.74,
+   "e": 210.91,
+   "t": "Hi, Tim. Hi, Kerry."
   },
   {
    "s": 211.26,
@@ -343,6 +363,11 @@ LESSONS.push({
    "s": 238.06,
    "e": 239.81,
    "t": "Okay, then I'll go and see her."
+  },
+  {
+   "s": 252.4,
+   "e": 255.35,
+   "t": "Hi, Topsy. Hi, Kerry."
   },
   {
    "s": 256.3,
@@ -540,9 +565,19 @@ LESSONS.push({
    "t": "It's a really long ladder."
   },
   {
+   "s": 389.78,
+   "e": 391.43,
+   "t": "Hi, Daddy. Hey, Kerry."
+  },
+  {
    "s": 391.55,
    "e": 393.34,
    "t": "The rain's stopped at last, everybody!"
+  },
+  {
+   "s": 396.22,
+   "e": 397.75,
+   "t": "Carson? Yeah?"
   },
   {
    "s": 397.91,
@@ -590,6 +625,11 @@ LESSONS.push({
    "t": "Hello in there."
   },
   {
+   "s": 423.04,
+   "e": 424.11,
+   "t": "Hello, Dad."
+  },
+  {
    "s": 424.61,
    "e": 426.14,
    "t": "Keep an eye on those drips, Tim."
@@ -598,6 +638,11 @@ LESSONS.push({
    "s": 426.17,
    "e": 427.77,
    "t": "Tell me if they stop, please."
+  },
+  {
+   "s": 427.92,
+   "e": 428.99,
+   "t": "Okay, Dad."
   },
   {
    "s": 440.05,
@@ -685,9 +730,19 @@ LESSONS.push({
    "t": "Look, Dad! The drips are stopping!"
   },
   {
+   "s": 490.68,
+   "e": 492.45,
+   "t": "Hooray. Hooray."
+  },
+  {
    "s": 493.41,
    "e": 495.01,
    "t": "We fixed it, Carson!"
+  },
+  {
+   "s": 495.01,
+   "e": 496.43,
+   "t": "Hooray. Hooray."
   },
   {
    "s": 496.61,

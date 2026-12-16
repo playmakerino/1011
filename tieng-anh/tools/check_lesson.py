@@ -31,7 +31,7 @@ from words import spoken_words
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path(__file__).resolve().parent / "cache"
 MODELS = ["gemini-3.1-pro-preview", "gemini-3.8-flash"]
-FILLER = set("uh um oh ah hmm mm huh ha hah aw ow ooh eh mhm uh-huh hm whoa wow yay ew argh".split())
+FILLER = set("uh um oh ah hmm mm huh ha hah aw ow ooh eh mhm uh-huh hm whoa wow yay ew argh ugh".split())
 
 
 def load(lesson_id):
@@ -65,7 +65,7 @@ def heard(vid):
 
 def real(word):
     w = norm(word)
-    return bool(w) and w not in FILLER and not re.fullmatch(r"(a+h*|o+h*|u+h*|m+|h+m+|e+h*|w+o+a*h*)", w)
+    return bool(w) and w not in FILLER and not re.fullmatch(r"(a{2,}h*|ah+|o+h*|u+h*|m+|h+m+|e+h*|w+o+a*h*)", w)
 
 
 def places(lesson, words):
@@ -185,12 +185,13 @@ def verdict(p):
     if p["kind"] == "missing":
         if g.get("singing") or not toks(h) or g.get("pick") == "A":
             return "ok"
-        whole = re.search(r"[.!?][\"”]?$", b.strip())   # a piece of a sentence belongs to a line next to it: for a person
-        return "fix" if whole and (same(h, b) or (g.get("pick") == "B" and near(h, b) >= 0.5)) else "unsure"
+        whole = re.search(r"[.!?][\"”]?$", b.strip()) and b.strip()[:1].isupper()   # a piece of a sentence belongs to a line next to it: for a person
+        short = len(toks(b)) <= 12   # a long run is mostly talk in the background (a TV, a crowd), left out on purpose
+        return "fix" if whole and short and (same(h, b) or (g.get("pick") == "B" and near(h, b) >= 0.5)) else "unsure"
     if same(h, a):
         return "ok"
     if p["kind"] == "silent":
-        return "drop" if not toks(h) and not toks(b) else "unsure"
+        return "unsure"   # singing and quiet lines are often missed by both hearings: a person decides
     if same(h, b):
         return "fix"
     if g.get("pick") == "A" and near(h, a) >= near(h, b):
@@ -257,9 +258,10 @@ def apply(lesson_id):
                     out[-1] += gone[-1][-1]
                 out += new
             # fillers and noises of the lesson between real words stay
+        out = A[:ia[0]] + out + A[ia[-1] + 1:] if ia else out   # the lesson's own noises before and after stay too
         t = " ".join(out)
-        t = re.sub(r"([,]) ([A-Z][a-z']*)", lambda m: m.group(1) + " " + (m.group(2).lower() if m.group(2).lower() in common and m.group(2) not in ("I", "Mum", "Dad", "Mummy", "Daddy", "Mom") else m.group(2)), t)
-        return t[0].upper() + t[1:] if t else t
+        t = re.sub(r"([,]) ([A-Z][a-z']*)", lambda m: m.group(1) + " " + (m.group(2).lower() if m.group(2).lower() in common and m.group(2) not in ("I", "Mum", "Dad", "Mummy", "Daddy", "Mom", "Mr", "Mrs", "Ms") else m.group(2)), t)
+        return t[0].upper() + t[1:] if t and lesson_text[:1].isupper() else t
     drop, changed, added = set(), 0, []
     for p in found:
         if p["verdict"] == "fix" and p["kind"] == "words":

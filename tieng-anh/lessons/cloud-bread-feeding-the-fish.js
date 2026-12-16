@@ -100,6 +100,11 @@ LESSONS.push({
    "t": "I wanna try."
   },
   {
+   "s": 78.7,
+   "e": 79.95,
+   "t": "I wanna try."
+  },
+  {
    "s": 80.12,
    "e": 81.15,
    "t": "Here it is."
@@ -143,6 +148,11 @@ LESSONS.push({
    "s": 118.86,
    "e": 121.15,
    "t": "Yeah, they still look hungry."
+  },
+  {
+   "s": 124.52,
+   "e": 126.69,
+   "t": "Mom, Mom. Huh?"
   },
   {
    "s": 127.12,
@@ -465,6 +475,11 @@ LESSONS.push({
    "t": "It must be..."
   },
   {
+   "s": 369.6,
+   "e": 371.53,
+   "t": "Mom, Dad."
+  },
+  {
    "s": 371.58,
    "e": 372.67,
    "t": "Children."
@@ -548,6 +563,11 @@ LESSONS.push({
    "s": 422.82,
    "e": 426.55,
    "t": "Beautiful, but it's about time to head home."
+  },
+  {
+   "s": 426.66,
+   "e": 427.79,
+   "t": "Okay. Okay."
   },
   {
    "s": 428.94,

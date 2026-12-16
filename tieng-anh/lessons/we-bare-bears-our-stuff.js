@@ -10,6 +10,11 @@ LESSONS.push({
    "t": "Well, this is the place."
   },
   {
+   "s": 10.46,
+   "e": 11.64,
+   "t": "Ah! Evil number."
+  },
+  {
    "s": 11.64,
    "e": 13.07,
    "t": "Where? Do you see our stuff?"
@@ -65,6 +70,11 @@ LESSONS.push({
    "t": "Okay, okay, okay. We'll go in ninja style."
   },
   {
+   "s": 73.96,
+   "e": 75.92,
+   "t": "Yeah. Yeah. Huh?"
+  },
+  {
    "s": 75.92,
    "e": 76.91,
    "t": "Who are you guys?"
@@ -80,6 +90,11 @@ LESSONS.push({
    "t": "Panda, be careful!"
   },
   {
+   "s": 93.39,
+   "e": 95.95,
+   "t": "Ah! Ah! We're coming out."
+  },
+  {
    "s": 97.0,
    "e": 98.67,
    "t": "You'll never get our stuff, evildoer."
@@ -87,7 +102,7 @@ LESSONS.push({
   {
    "s": 102.5,
    "e": 104.03,
-   "t": "Oh, that was close, fellas."
+   "t": "Ho ho ho, that was close, fellas."
   },
   {
    "s": 107.02,
@@ -110,6 +125,11 @@ LESSONS.push({
    "t": "We were just getting back our stuff. See?"
   },
   {
+   "s": 119.44,
+   "e": 120.27,
+   "t": "Wait, what?"
+  },
+  {
    "s": 120.76,
    "e": 122.6,
    "t": "Action buddies? This isn't ours."
@@ -123,6 +143,11 @@ LESSONS.push({
    "s": 123.82,
    "e": 125.24,
    "t": "I rented it an hour ago."
+  },
+  {
+   "s": 125.34,
+   "e": 126.07,
+   "t": "What the?"
   },
   {
    "s": 131.98,
@@ -168,6 +193,11 @@ LESSONS.push({
    "s": 144.76,
    "e": 146.83,
    "t": "Yeah, with a table mat drawing."
+  },
+  {
+   "s": 149.06,
+   "e": 149.98,
+   "t": "Jump now."
   },
   {
    "s": 149.98,

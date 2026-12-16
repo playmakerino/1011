@@ -6,6 +6,11 @@ LESSONS.push({
  "from": 20.0,
  "lines": [
   {
+   "s": 20.3,
+   "e": 21.55,
+   "t": "Hide and seek."
+  },
+  {
    "s": 28.82,
    "e": 31.29,
    "t": "Peppa and George are playing hide and seek."
@@ -304,6 +309,11 @@ LESSONS.push({
    "s": 274.98,
    "e": 276.03,
    "t": "all the time."
+  },
+  {
+   "s": 292.94,
+   "e": 293.93,
+   "t": "Peppa Pig."
   }
  ]
 });

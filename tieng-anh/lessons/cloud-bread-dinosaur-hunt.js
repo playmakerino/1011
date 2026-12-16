@@ -215,6 +215,11 @@ LESSONS.push({
    "t": "How did this get here?"
   },
   {
+   "s": 138.3,
+   "e": 139.35,
+   "t": "What? What?"
+  },
+  {
    "s": 139.42,
    "e": 142.55,
    "t": "Is it really a dinosaur fossil?"
@@ -355,6 +360,11 @@ LESSONS.push({
    "t": "see us dig up the fossil."
   },
   {
+   "s": 239.1,
+   "e": 240.45,
+   "t": "Okay. Okay."
+  },
+  {
    "s": 240.72,
    "e": 243.12,
    "t": "Uncle Kook roped off the whole area"
@@ -367,7 +377,7 @@ LESSONS.push({
   {
    "s": 248.24,
    "e": 249.29,
-   "t": "Hey, Mr. Kat,"
+   "t": "Hey, Mr. Cat,"
   },
   {
    "s": 249.29,
@@ -483,6 +493,11 @@ LESSONS.push({
    "s": 330.34,
    "e": 331.52,
    "t": "It's a dinosaur."
+  },
+  {
+   "s": 331.58,
+   "e": 333.85,
+   "t": "It's a dinosaur. A dinosaur."
   },
   {
    "s": 336.26,
@@ -618,6 +633,11 @@ LESSONS.push({
    "s": 404.82,
    "e": 407.81,
    "t": "in dinosaurs can see it whenever they want."
+  },
+  {
+   "s": 411.48,
+   "e": 413.35,
+   "t": "Okay, Dad."
   },
   {
    "s": 414.92,

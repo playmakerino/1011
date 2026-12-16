@@ -455,6 +455,11 @@ LESSONS.push({
    "t": "I'll try giving it some special fertilizer."
   },
   {
+   "s": 253.84,
+   "e": 255.49,
+   "t": "Oh, no. Oh, no."
+  },
+  {
    "s": 255.98,
    "e": 258.35,
    "t": "I was afraid this might happen."

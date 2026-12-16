@@ -10,6 +10,11 @@ LESSONS.push({
    "t": "We're having a double play date."
   },
   {
+   "s": 65.86,
+   "e": 67.57,
+   "t": "Double playdate."
+  },
+  {
    "s": 71.62,
    "e": 73.05,
    "t": "We love to invite friends"
@@ -125,6 +130,11 @@ LESSONS.push({
    "t": "They really do."
   },
   {
+   "s": 125.38,
+   "e": 127.13,
+   "t": "Tony Welch."
+  },
+  {
    "s": 130.0,
    "e": 130.9,
    "t": "Oh, careful."
@@ -145,6 +155,11 @@ LESSONS.push({
    "t": "Come on in."
   },
   {
+   "s": 135.92,
+   "e": 137.98,
+   "t": "Oh, hi, Elaine. Hi, Tony Welch."
+  },
+  {
    "s": 137.98,
    "e": 138.85,
    "t": "How are you?"
@@ -160,6 +175,11 @@ LESSONS.push({
    "t": "Thanks for inviting me to play with Tim."
   },
   {
+   "s": 143.02,
+   "e": 145.59,
+   "t": "Aw. Hi, Tony. Hi, Tim."
+  },
+  {
    "s": 145.59,
    "e": 146.81,
    "t": "Hello, you two."
@@ -168,6 +188,11 @@ LESSONS.push({
    "s": 148.88,
    "e": 150.11,
    "t": "Hey, Tony, come on."
+  },
+  {
+   "s": 151.04,
+   "e": 151.87,
+   "t": "Bye, Tony."
   },
   {
    "s": 151.87,
@@ -240,6 +265,11 @@ LESSONS.push({
    "t": "See you later, Elaine."
   },
   {
+   "s": 175.87,
+   "e": 177.93,
+   "t": "Bye. Bye. Bye, Elaine."
+  },
+  {
    "s": 183.14,
    "e": 185.36,
    "t": "When is Vinda going to be here, Mummy?"
@@ -305,6 +335,11 @@ LESSONS.push({
    "t": "You're doing such a good job."
   },
   {
+   "s": 209.34,
+   "e": 210.89,
+   "t": "Tim. Tim."
+  },
+  {
    "s": 211.66,
    "e": 213.09,
    "t": "Have fun, fun, fun."
@@ -333,6 +368,11 @@ LESSONS.push({
    "s": 221.48,
    "e": 222.95,
    "t": "before the icing goes hard."
+  },
+  {
+   "s": 227.56,
+   "e": 234.69,
+   "t": "Yeehaw. Wee."
   },
   {
    "s": 236.49,
@@ -425,6 +465,11 @@ LESSONS.push({
    "t": "Can I decorate a cake, too, Mummy?"
   },
   {
+   "s": 285.62,
+   "e": 286.42,
+   "t": "Oh, no, Tim."
+  },
+  {
    "s": 286.42,
    "e": 287.34,
    "t": "These are just for Vinda"
@@ -453,6 +498,11 @@ LESSONS.push({
    "s": 303.16,
    "e": 304.38,
    "t": "Hi there, Vinda."
+  },
+  {
+   "s": 304.38,
+   "e": 306.61,
+   "t": "Hi, Vinda. Hi. Hello."
   },
   {
    "s": 306.61,
@@ -488,6 +538,16 @@ LESSONS.push({
    "s": 313.64,
    "e": 314.67,
    "t": "Come and see."
+  },
+  {
+   "s": 315.56,
+   "e": 316.47,
+   "t": "Hi, Tim."
+  },
+  {
+   "s": 316.94,
+   "e": 317.87,
+   "t": "Hi, Vinda."
   },
   {
    "s": 318.06,
@@ -543,6 +603,11 @@ LESSONS.push({
    "s": 344.62,
    "e": 346.17,
    "t": "It's not working."
+  },
+  {
+   "s": 346.92,
+   "e": 348.71,
+   "t": "Tim. Tim."
   },
   {
    "s": 348.86,
@@ -633,6 +698,11 @@ LESSONS.push({
    "s": 388.75,
    "e": 389.54,
    "t": "and you push it."
+  },
+  {
+   "s": 389.54,
+   "e": 393.23,
+   "t": "Okay. Tony, no. Whoa, whoa."
   },
   {
    "s": 393.44,
@@ -920,6 +990,11 @@ LESSONS.push({
    "t": "\"And that,\" said Mummy, \"was that.\""
   },
   {
+   "s": 546.18,
+   "e": 547.19,
+   "t": "Hello. Hello."
+  },
+  {
    "s": 547.52,
    "e": 549.57,
    "t": "Are you good at remembering?"
@@ -978,6 +1053,26 @@ LESSONS.push({
    "s": 589.04,
    "e": 590.21,
    "t": "Watch this."
+  },
+  {
+   "s": 601.38,
+   "e": 602.83,
+   "t": "Vinda. Yeah?"
+  },
+  {
+   "s": 603.5,
+   "e": 607.79,
+   "t": "That looks like a princess cake. I know, 'cause it's for my mum."
+  },
+  {
+   "s": 615.28,
+   "e": 616.01,
+   "t": "Come on."
+  },
+  {
+   "s": 617.56,
+   "e": 619.01,
+   "t": "That's really good."
   },
   {
    "s": 632.44,

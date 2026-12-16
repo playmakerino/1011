@@ -25,6 +25,11 @@ LESSONS.push({
    "t": "to the store."
   },
   {
+   "s": 24.6,
+   "e": 25.43,
+   "t": "Okay, Mom."
+  },
+  {
    "s": 25.43,
    "e": 27.52,
    "t": "And Hongbi, one other thing,"
@@ -40,9 +45,19 @@ LESSONS.push({
    "t": "so be careful."
   },
   {
+   "s": 30.66,
+   "e": 31.48,
+   "t": "Yes, Mom."
+  },
+  {
    "s": 31.48,
    "e": 33.29,
    "t": "Please keep an eye on it for me."
+  },
+  {
+   "s": 33.5,
+   "e": 34.49,
+   "t": "Okay, Mom."
   },
   {
    "s": 36.16,
@@ -210,6 +225,11 @@ LESSONS.push({
    "t": "I'm Hong- Oh, the phone."
   },
   {
+   "s": 215.6,
+   "e": 216.65,
+   "t": "He- hello?"
+  },
+  {
    "s": 216.72,
    "e": 219.71,
    "t": "Hongbi's mom, when are you coming with the delivery?"
@@ -217,7 +237,7 @@ LESSONS.push({
   {
    "s": 220.16,
    "e": 223.45,
-   "t": "Oh, well, Mom hasn'I've got customers waiting."
+   "t": "Oh, well, Mom hasn't- I've got customers waiting."
   },
   {
    "s": 223.5,
@@ -285,6 +305,11 @@ LESSONS.push({
    "t": "Honey?"
   },
   {
+   "s": 279.6,
+   "e": 280.93,
+   "t": "Mom? Yes?"
+  },
+  {
    "s": 281.04,
    "e": 282.54,
    "t": "Is dinner ready yet?"
@@ -343,6 +368,11 @@ LESSONS.push({
    "s": 305.52,
    "e": 306.37,
    "t": "Pajamas."
+  },
+  {
+   "s": 306.38,
+   "e": 308.37,
+   "t": "Pajamas. Mommy."
   },
   {
    "s": 319.1,

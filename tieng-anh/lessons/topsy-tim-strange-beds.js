@@ -5,6 +5,11 @@ LESSONS.push({
  "show": "Topsy and Tim",
  "lines": [
   {
+   "s": 53.92,
+   "e": 56.95,
+   "t": "It's us. It's us. Topsy. And Tim."
+  },
+  {
    "s": 58.42,
    "e": 60.13,
    "t": "DIY Derek's here."
@@ -15,9 +20,29 @@ LESSONS.push({
    "t": "Come on."
   },
   {
+   "s": 66.04,
+   "e": 67.41,
+   "t": "Strange beds."
+  },
+  {
+   "s": 71.36,
+   "e": 72.45,
+   "t": "Hello, Derek. Oh."
+  },
+  {
+   "s": 72.92,
+   "e": 73.68,
+   "t": "Hello, Derek."
+  },
+  {
    "s": 73.68,
    "e": 74.9,
    "t": "It's you two again."
+  },
+  {
+   "s": 74.96,
+   "e": 76.25,
+   "t": "Timsy and Top."
   },
   {
    "s": 76.8,
@@ -33,6 +58,11 @@ LESSONS.push({
    "s": 79.98,
    "e": 82.37,
    "t": "Oh, yes, silly me, how could I forget?"
+  },
+  {
+   "s": 82.37,
+   "e": 83.83,
+   "t": "Topsy and Tim."
   },
   {
    "s": 83.83,
@@ -205,6 +235,11 @@ LESSONS.push({
    "t": "so I don't get paint everywhere, you see?"
   },
   {
+   "s": 141.84,
+   "e": 142.45,
+   "t": "You see."
+  },
+  {
    "s": 142.62,
    "e": 144.33,
    "t": "Right, Tim, can you help me put the lid"
@@ -270,6 +305,11 @@ LESSONS.push({
    "t": "All done, Derek."
   },
   {
+   "s": 164.84,
+   "e": 165.51,
+   "t": "Oh, hi, Joy."
+  },
+  {
    "s": 165.51,
    "e": 166.66,
    "t": "No, I'm afraid I'm gonna have to come back"
@@ -332,12 +372,17 @@ LESSONS.push({
   {
    "s": 186.41,
    "e": 187.29,
-   "t": "See you tomorrow, Joy."
+   "t": "See you tomorrow, Joy. Bye."
   },
   {
    "s": 187.51,
    "e": 188.59,
    "t": "Thanks, Derek."
+  },
+  {
+   "s": 189.82,
+   "e": 191.61,
+   "t": "Mummy? Oh, hello."
   },
   {
    "s": 192.08,
@@ -380,9 +425,19 @@ LESSONS.push({
    "t": "and Dad's bed, Tim."
   },
   {
+   "s": 208.2,
+   "e": 210.52,
+   "t": "Boing, boing, boing, boing, boing."
+  },
+  {
    "s": 210.52,
    "e": 211.86,
    "t": "Hello, everyone."
+  },
+  {
+   "s": 211.98,
+   "e": 213.27,
+   "t": "Hi, Dad. Hi, Dad."
   },
   {
    "s": 213.74,
@@ -570,6 +625,11 @@ LESSONS.push({
    "t": "I'm ready for bed myself."
   },
   {
+   "s": 311.82,
+   "e": 313.91,
+   "t": "Dad. Hmm. Dad. Hmm, hmm."
+  },
+  {
    "s": 313.91,
    "e": 314.82,
    "t": "Wake up, Dad."
@@ -588,6 +648,11 @@ LESSONS.push({
    "s": 335.78,
    "e": 338.25,
    "t": "This is taking ages."
+  },
+  {
+   "s": 341.36,
+   "e": 342.33,
+   "t": "Hey, Tim."
   },
   {
    "s": 345.66,
@@ -633,6 +698,11 @@ LESSONS.push({
    "s": 374.91,
    "e": 377.04,
    "t": "A duvet monster."
+  },
+  {
+   "s": 379.55,
+   "e": 381.12,
+   "t": "No, no, no."
   },
   {
    "s": 381.12,
@@ -825,9 +895,19 @@ LESSONS.push({
    "t": "Yes, please."
   },
   {
+   "s": 508.22,
+   "e": 509.38,
+   "t": "Yes, please."
+  },
+  {
    "s": 511.89,
    "e": 513.87,
    "t": "No more talk of a house move tonight."
+  },
+  {
+   "s": 513.87,
+   "e": 515.84,
+   "t": "Okay? Okay. Okay."
   },
   {
    "s": 516.77,
@@ -843,6 +923,11 @@ LESSONS.push({
    "s": 522.37,
    "e": 524.5,
    "t": "Oh, it's just like your bedroom now, isn't it?"
+  },
+  {
+   "s": 524.75,
+   "e": 525.6,
+   "t": "Yeah. Yeah."
   },
   {
    "s": 525.6,
@@ -883,6 +968,11 @@ LESSONS.push({
    "s": 538.05,
    "e": 541.35,
    "t": "\"And that,\" said Mummy, \"was that!\""
+  },
+  {
+   "s": 551.77,
+   "e": 552.8,
+   "t": "Hello. Hello."
   },
   {
    "s": 553.13,
@@ -938,6 +1028,21 @@ LESSONS.push({
    "s": 592.71,
    "e": 593.88,
    "t": "Watch this."
+  },
+  {
+   "s": 599.47,
+   "e": 602.08,
+   "t": "And I've got your books, twins. Thank you."
+  },
+  {
+   "s": 606.03,
+   "e": 608.8,
+   "t": "A duvet monster. No."
+  },
+  {
+   "s": 627.13,
+   "e": 631.7,
+   "t": "No. No, they're eating me up. They're eating me up."
   },
   {
    "s": 632.39,

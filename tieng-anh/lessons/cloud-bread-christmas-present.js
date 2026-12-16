@@ -117,7 +117,7 @@ LESSONS.push({
   {
    "s": 62.42,
    "e": 65.83,
-   "t": "Santa comes quietly when we're sleeping, and Oof."
+   "t": "Santa comes quietly when we're sleeping, and he- Oof."
   },
   {
    "s": 73.76,
@@ -133,6 +133,11 @@ LESSONS.push({
    "s": 79.18,
    "e": 80.45,
    "t": "I'm Santa."
+  },
+  {
+   "s": 80.45,
+   "e": 81.87,
+   "t": "What? Santa?"
   },
   {
    "s": 81.87,
@@ -168,6 +173,11 @@ LESSONS.push({
    "s": 97.36,
    "e": 98.78,
    "t": "Hello, children."
+  },
+  {
+   "s": 98.78,
+   "e": 100.16,
+   "t": "Hello. Hello."
   },
   {
    "s": 100.16,
@@ -258,6 +268,11 @@ LESSONS.push({
    "s": 140.81,
    "e": 143.11,
    "t": "to go tonight before sunrise."
+  },
+  {
+   "s": 143.4,
+   "e": 146.85,
+   "t": "Uh, uh, Santa? Santa? Yes?"
   },
   {
    "s": 147.14,
@@ -473,6 +488,11 @@ LESSONS.push({
    "s": 261.84,
    "e": 263.41,
    "t": "Are you ready to go?"
+  },
+  {
+   "s": 263.52,
+   "e": 264.63,
+   "t": "Yes. Yes."
   },
   {
    "s": 267.78,
@@ -743,6 +763,11 @@ LESSONS.push({
    "s": 419.58,
    "e": 421.69,
    "t": "I'll show you the stars."
+  },
+  {
+   "s": 421.8,
+   "e": 423.21,
+   "t": "Okay. Okay."
   },
   {
    "s": 423.48,

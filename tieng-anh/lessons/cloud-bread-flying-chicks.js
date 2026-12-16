@@ -20,6 +20,11 @@ LESSONS.push({
    "t": "Great job."
   },
   {
+   "s": 40.18,
+   "e": 41.93,
+   "t": "Grandpa. Yes?"
+  },
+  {
    "s": 41.94,
    "e": 44.43,
    "t": "If chickens and baby chicks have wings,"
@@ -452,7 +457,7 @@ LESSONS.push({
   {
    "s": 341.42,
    "e": 343.77,
-   "t": "Yeah, your mama's waiting."
+   "t": "Yeah, your mom is waiting."
   },
   {
    "s": 344.1,
@@ -518,6 +523,11 @@ LESSONS.push({
    "s": 402.42,
    "e": 404.75,
    "t": "Hongbi, Hongshi."
+  },
+  {
+   "s": 405.48,
+   "e": 408.13,
+   "t": "Mom, Mom!"
   },
   {
    "s": 411.78,

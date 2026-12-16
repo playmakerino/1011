@@ -6,6 +6,11 @@ LESSONS.push({
  "from": 20.0,
  "lines": [
   {
+   "s": 20.4,
+   "e": 21.55,
+   "t": "Polly Parrot."
+  },
+  {
    "s": 28.2,
    "e": 30.6,
    "t": "Peppa and her family are visiting Granny Pig"
@@ -14,6 +19,11 @@ LESSONS.push({
    "s": 30.6,
    "e": 31.81,
    "t": "and Grandpa Pig."
+  },
+  {
+   "s": 33.28,
+   "e": 38.41,
+   "t": "Granny Pig, Grandpa Pig. Ganky Ig, Poppa Ig."
   },
   {
    "s": 38.64,
@@ -83,7 +93,7 @@ LESSONS.push({
   {
    "s": 79.76,
    "e": 81.57,
-   "t": "I'm a clever parrot."
+   "t": "I am a clever parrot."
   },
   {
    "s": 82.78,
@@ -99,6 +109,11 @@ LESSONS.push({
    "s": 91.06,
    "e": 93.75,
    "t": "That's what parrots do. I'll show you."
+  },
+  {
+   "s": 94.34,
+   "e": 97.29,
+   "t": "Hello, Polly. Hello, Polly."
   },
   {
    "s": 97.74,
@@ -236,9 +251,19 @@ LESSONS.push({
    "t": "Peppa, George, have you been playing with Polly?"
   },
   {
+   "s": 236.28,
+   "e": 237.35,
+   "t": "Yes, Granny."
+  },
+  {
    "s": 238.88,
    "e": 241.25,
    "t": "Polly is such a sweet parrot."
+  },
+  {
+   "s": 241.66,
+   "e": 242.75,
+   "t": "Yes, Granny."
   },
   {
    "s": 245.22,

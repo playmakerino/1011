@@ -155,6 +155,11 @@ LESSONS.push({
    "t": "Mighty Pups, you know what to do."
   },
   {
+   "s": 100.02,
+   "e": 102.41,
+   "t": "Mighty Pups charge up."
+  },
+  {
    "s": 123.52,
    "e": 125.75,
    "t": "Block the road with your hover cars, pups!"
@@ -202,7 +207,7 @@ LESSONS.push({
   {
    "s": 152.12,
    "e": 156.7,
-   "t": "I just can't stop moving to the beat."
+   "t": "I, I just can't stop moving to the beat."
   },
   {
    "s": 156.76,
@@ -242,7 +247,7 @@ LESSONS.push({
   {
    "s": 168.9,
    "e": 170.59,
-   "t": "Green means glow!"
+   "t": "Green means go."
   },
   {
    "s": 174.72,
@@ -252,7 +257,12 @@ LESSONS.push({
   {
    "s": 197.9,
    "e": 199.59,
-   "t": "Why won't this steering work?"
+   "t": "Why won't the steering work?"
+  },
+  {
+   "s": 201.0,
+   "e": 202.65,
+   "t": "Uh-oh. Oh, no."
   },
   {
    "s": 204.48,

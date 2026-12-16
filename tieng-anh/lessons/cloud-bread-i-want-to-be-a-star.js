@@ -3,7 +3,12 @@ LESSONS.push({
  "title": "I Want to Be a Star",
  "yt": "6OYV6jLSwjU",
  "show": "Cloud Bread",
- "cover": [0.67, 0.815, 0.19, 0.85],
+ "cover": [
+  0.67,
+  0.815,
+  0.19,
+  0.85
+ ],
  "lines": [
   {
    "s": 4.06,
@@ -201,6 +206,11 @@ LESSONS.push({
    "t": "I'm late."
   },
   {
+   "s": 124.93,
+   "e": 125.94,
+   "t": "I'm late."
+  },
+  {
    "s": 125.94,
    "e": 127.25,
    "t": "I'm off to work."
@@ -224,6 +234,11 @@ LESSONS.push({
    "s": 135.32,
    "e": 136.97,
    "t": "You kids should get ready, too."
+  },
+  {
+   "s": 137.04,
+   "e": 138.91,
+   "t": "Okay. Okay."
   },
   {
    "s": 139.18,
@@ -376,9 +391,19 @@ LESSONS.push({
    "t": "Well, okay."
   },
   {
+   "s": 252.06,
+   "e": 252.67,
+   "t": "Hey, Ed."
+  },
+  {
    "s": 254.64,
    "e": 256.93,
    "t": "Did you memorize all of your lines?"
+  },
+  {
+   "s": 257.58,
+   "e": 259.53,
+   "t": "Ye- yeah."
   },
   {
    "s": 259.94,
@@ -511,6 +536,11 @@ LESSONS.push({
    "t": "The, the princess."
   },
   {
+   "s": 346.44,
+   "e": 347.37,
+   "t": "Let go."
+  },
+  {
    "s": 353.32,
    "e": 354.85,
    "t": "Flap, flap, flap."
@@ -538,6 +568,11 @@ LESSONS.push({
   {
    "s": 366.3,
    "e": 367.69,
+   "t": "Flap, flap, flap."
+  },
+  {
+   "s": 367.8,
+   "e": 369.75,
    "t": "Flap, flap, flap."
   },
   {
@@ -588,7 +623,7 @@ LESSONS.push({
   {
    "s": 397.6,
    "e": 398.47,
-   "t": "Thank you."
+   "t": "Here. Thank you."
   },
   {
    "s": 401.48,

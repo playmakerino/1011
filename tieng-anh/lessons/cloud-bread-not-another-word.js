@@ -235,6 +235,11 @@ LESSONS.push({
    "t": "Ugh."
   },
   {
+   "s": 114.84,
+   "e": 117.83,
+   "t": "Ugh. Mm. Yes, Hongbi? Mm. Mm-mm-mm."
+  },
+  {
    "s": 120.47,
    "e": 122.33,
    "t": "Oh, you wanna take a walk?"
@@ -268,6 +273,11 @@ LESSONS.push({
    "s": 145.42,
    "e": 147.91,
    "t": "You want to, uh, pick apples."
+  },
+  {
+   "s": 148.02,
+   "e": 148.95,
+   "t": "No, no, no, no, no."
   },
   {
    "s": 149.08,
@@ -323,6 +333,11 @@ LESSONS.push({
    "s": 172.6,
    "e": 174.97,
    "t": "and you didn't even say a word."
+  },
+  {
+   "s": 184.68,
+   "e": 187.09,
+   "t": "Hi, Hongbi. Hi, Hongshi."
   },
   {
    "s": 189.06,
@@ -453,6 +468,11 @@ LESSONS.push({
    "s": 266.58,
    "e": 267.81,
    "t": "But it's close."
+  },
+  {
+   "s": 268.3,
+   "e": 271.67,
+   "t": "Oh, hi Hongbi, Hongshi."
   },
   {
    "s": 272.58,

@@ -3,7 +3,10 @@ LESSONS.push({
  "title": "The Flea Market",
  "yt": "Hlm5-4gYeFo",
  "show": "Cloud Bread",
- "cover": [0.875, 1],
+ "cover": [
+  0.875,
+  1
+ ],
  "lines": [
   {
    "s": 7.36,
@@ -94,6 +97,11 @@ LESSONS.push({
    "s": 42.87,
    "e": 45.34,
    "t": "An automatic fire alarm system?"
+  },
+  {
+   "s": 45.38,
+   "e": 46.3,
+   "t": "Yes, Mom."
   },
   {
    "s": 46.3,
@@ -226,6 +234,11 @@ LESSONS.push({
    "t": "Sorry."
   },
   {
+   "s": 116.58,
+   "e": 118.37,
+   "t": "Oops. Hey, uh, uh..."
+  },
+  {
    "s": 118.37,
    "e": 119.57,
    "t": "Hey, watch out."
@@ -274,6 +287,11 @@ LESSONS.push({
    "s": 135.46,
    "e": 138.51,
    "t": "Oh, well, my mom and Hongshi helped."
+  },
+  {
+   "s": 141.52,
+   "e": 143.13,
+   "t": "Hongbi. What?"
   },
   {
    "s": 143.16,
@@ -734,6 +752,11 @@ LESSONS.push({
    "s": 389.24,
    "e": 391.49,
    "t": "a bigger flea market next time?"
+  },
+  {
+   "s": 391.58,
+   "e": 392.91,
+   "t": "Okay. Okay. Okay."
   },
   {
    "s": 393.14,

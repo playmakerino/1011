@@ -286,9 +286,24 @@ LESSONS.push({
    "t": "Copy that!"
   },
   {
+   "s": 238.04,
+   "e": 239.11,
+   "t": "Little Horse."
+  },
+  {
+   "s": 245.72,
+   "e": 250.77,
+   "t": "Ah. My hair. Ah."
+  },
+  {
    "s": 250.77,
    "e": 252.59,
    "t": "Little Horse, where are you?"
+  },
+  {
+   "s": 252.59,
+   "e": 253.91,
+   "t": "Little Horse."
   },
   {
    "s": 256.0,
@@ -319,6 +334,11 @@ LESSONS.push({
    "s": 284.78,
    "e": 287.59,
    "t": "Oh, sweetie, are you all right?"
+  },
+  {
+   "s": 287.66,
+   "e": 289.48,
+   "t": "Uh-huh. Daddy."
   },
   {
    "s": 289.48,

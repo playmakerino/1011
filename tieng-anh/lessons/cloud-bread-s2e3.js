@@ -75,6 +75,11 @@ LESSONS.push({
    "t": "Mr. Raccoon."
   },
   {
+   "s": 46.36,
+   "e": 47.59,
+   "t": "Mr. Raccoon."
+  },
+  {
    "s": 49.54,
    "e": 51.54,
    "t": "We figured it out."
@@ -410,9 +415,19 @@ LESSONS.push({
    "t": "Hey, you're not Mori."
   },
   {
+   "s": 222.54,
+   "e": 226.23,
+   "t": "Mori? Mori? Oh. Oh."
+  },
+  {
    "s": 229.1,
    "e": 230.65,
    "t": "I can't find Mori."
+  },
+  {
+   "s": 230.65,
+   "e": 232.17,
+   "t": "Oh, no, Hongshi."
   },
   {
    "s": 232.3,
@@ -497,6 +512,11 @@ LESSONS.push({
   {
    "s": 278.92,
    "e": 279.62,
+   "t": "Yummy cloud bread."
+  },
+  {
+   "s": 280.8,
+   "e": 281.17,
    "t": "Yummy cloud bread."
   },
   {
@@ -632,7 +652,7 @@ LESSONS.push({
   {
    "s": 352.84,
    "e": 354.73,
-   "t": "and how he had to look for umbrellas?"
+   "t": "and how we had to look for umbrellas?"
   },
   {
    "s": 354.76,
