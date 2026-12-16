@@ -6,7 +6,7 @@
 <title>English Dictation</title>
 <style>
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; background:#000; color:#fff; font:18px/1.45 system-ui, "Segoe UI", sans-serif; }
+  html, body { margin:0; height:100%; background:#000; color:#fff; font:18px/1.45 Roboto, system-ui, "Segoe UI", Arial, sans-serif; }
   button, input { font:inherit; color:inherit; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
                   border-radius:10px; padding:9px 16px; cursor:pointer; }
   button:hover { background:rgba(255,255,255,.22); }
@@ -14,42 +14,42 @@
   [hidden] { display:none !important; }
 
   /* ---------- library ---------- */
-  #home { min-height:100%; background:#101215; overflow:auto; }
+  #home { min-height:100%; background:#0f0f0f; overflow:auto; }
   .lib { max-width:1280px; margin:0 auto; padding:22px 28px 60px; }
   .ico { width:1.25em; height:1.25em; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   .s .ico { fill:currentColor; } /* filled stars */
   .pic { position:relative; display:block; aspect-ratio:16/9; overflow:hidden; border-radius:12px; background:#000; }
   .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .bar { display:block; height:8px; border-radius:4px; background:rgba(255,255,255,.28); overflow:hidden; }
-  .bar i { display:block; height:100%; background:#5fd39a; }
+  .bar { display:block; height:4px; border-radius:2px; background:rgba(255,255,255,.3); overflow:hidden; }
+  .bar i { display:block; height:100%; background:#f00; }
   /* the episode to go on with: the only episode on the first screen */
-  .resume { display:flex; align-items:center; gap:22px; padding:14px; border-radius:20px; background:#1d2127; margin-bottom:26px; }
+  .resume { display:flex; align-items:center; gap:22px; padding:14px; border-radius:20px; background:#272727; margin-bottom:26px; }
   .resume .pic { width:210px; flex:none; }
   .resume .text { flex:1; min-width:0; }
   .resume .name { font-size:25px; font-weight:800; line-height:1.2; }
   .resume .prog { display:flex; align-items:center; gap:12px; max-width:380px; margin-top:12px; font-weight:700; }
   .resume .bar { flex:1; }
   .resume button { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:58px; margin-right:10px; padding:0 28px 0 22px;
-                   border:0; border-radius:14px; background:#ffd84d; color:#111; font-size:21px; font-weight:800; white-space:nowrap; }
-  .resume button:hover { background:#ffe27a; }
-  .from { font-size:16px; color:#b6bcc5; }
+                   border:0; border-radius:999px; background:#f1f1f1; color:#0f0f0f; font-size:21px; font-weight:800; white-space:nowrap; }
+  .resume button:hover { background:#d9d9d9; }
+  .from { font-size:16px; color:#aaa; }
   /* the five difficulties; one without any video yet is dimmed */
   .lvs { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:14px; margin-bottom:28px; }
-  .lvs button { display:flex; align-items:center; justify-content:space-between; padding:13px 18px; border:0; border-radius:16px; background:#1d2127; }
-  .lvs button:hover { background:#2a2f37; }
-  .lvs button:disabled { opacity:.4; cursor:default; background:#1d2127; }
+  .lvs button { display:flex; align-items:center; justify-content:space-between; padding:13px 18px; border:0; border-radius:12px; background:#272727; }
+  .lvs button:hover { background:#3f3f3f; }
+  .lvs button:disabled { opacity:.4; cursor:default; background:#272727; }
   .lvs b { display:flex; align-items:center; gap:4px; font-size:28px; line-height:1; }
   .lvs b .ico { width:.85em; height:.85em; }
-  .lvs small { font-size:16px; color:#b6bcc5; white-space:nowrap; }
-  #q { display:block; cursor:text; width:260px; margin-bottom:22px; background:#1c1f24; }
+  .lvs small { font-size:16px; color:#aaa; white-space:nowrap; }
+  #q { display:block; cursor:text; width:260px; margin-bottom:22px; padding:9px 20px; border-color:#303030; border-radius:40px; background:#121212; }
   /* top of a list of episodes: back, the show or the difficulty, and in a show a choice of difficulty */
   .libhead { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
   .libhead h1 { display:flex; align-items:center; gap:5px; margin:0; font-size:30px; line-height:1.2; }
   .libhead h1 .ico { width:.9em; height:.9em; }
-  #bShows { display:flex; flex:none; padding:11px; border:0; border-radius:50%; font-size:20px; background:#262b32; }
+  #bShows { display:flex; flex:none; padding:11px; border:0; border-radius:50%; font-size:20px; background:#272727; }
   /* one button for each difficulty the show has; the chosen one is white */
   .levels { display:flex; gap:8px; margin-left:auto; }
-  .levels button { display:flex; align-items:center; gap:4px; padding:8px 14px; border-radius:22px; font-weight:700; background:#1c1f24; }
+  .levels button { display:flex; align-items:center; gap:4px; padding:8px 14px; border-radius:8px; font-weight:700; background:#272727; }
   .levels [aria-pressed="true"] { background:#fff; color:#111; }
   /* one kind of card for shows and episodes; the number of columns depends only on the screen, not on how many cards there are */
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:24px 20px; align-items:start; }
@@ -58,15 +58,17 @@
   .card:hover .pic { box-shadow:0 0 0 3px rgba(255,255,255,.55); }
   #home .card:focus-visible { outline:none; }
   .card:focus-visible .pic { box-shadow:0 0 0 4px #fff; }
-  .pic .ok { position:absolute; right:8px; top:8px; display:flex; padding:5px; border-radius:50%; background:#5fd39a; color:#0b2416; font-size:17px; }
-  .pic .go { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; padding:13px; border-radius:50%; background:#ffd84d; color:#111; font-size:24px; }
-  .pic .bar { position:absolute; left:8px; right:8px; bottom:8px; height:6px; background:rgba(0,0,0,.65); }
-  .card .cap { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:9px; font-size:20px; font-weight:700; line-height:1.3; }
-  .card .cap small { font-size:16px; font-weight:400; color:#b6bcc5; white-space:nowrap; }
+  /* length, at the bottom right of the picture, above the bar */
+  .pic .len { position:absolute; right:8px; bottom:11px; padding:2px 6px; border-radius:5px; background:rgba(0,0,0,.8); font-size:15px; font-weight:500; line-height:1.2; } /* as avocado-tv's .dur */
+  .pic .go { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; padding:13px; border-radius:50%; background:rgba(0,0,0,.6); color:#fff; font-size:24px; }
+  /* how much is done, red along the bottom edge (full = finished) */
+  .pic .bar { position:absolute; left:0; right:0; bottom:0; height:5px; border-radius:0; background:rgba(120,120,120,.6); }
+  .card .cap { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:9px; font-size:20px; font-weight:500; line-height:1.3; }
+  .card .cap small { font-size:16px; font-weight:400; color:#aaa; white-space:nowrap; }
   .card .from { display:block; margin-top:8px; font-size:15px; }
-  .card .title { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:9px; font-size:18px; font-weight:700; line-height:1.3; }
+  .card .title { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:9px; font-size:18px; font-weight:500; line-height:1.3; }
   .card .from + .title { margin-top:0; }
-  .meta { display:flex; align-items:center; gap:12px; margin-top:5px; font-size:16px; color:#b6bcc5; white-space:nowrap; }
+  .meta { display:flex; align-items:center; gap:12px; margin-top:5px; font-size:16px; color:#aaa; white-space:nowrap; }
   /* difficulty: 1 to 5 stars */
   .stars { display:flex; gap:1px; font-size:14px; color:#4a515c; }
   .stars .ico { display:block; }
@@ -76,11 +78,11 @@
   /* ---------- lesson progress: one bar and a number (player) ---------- */
   .track { display:flex; align-items:center; gap:10px; }
   .track .rail { position:relative; flex:1; height:10px; border-radius:5px; background:rgba(255,255,255,.28); }
-  .track .rail i { display:block; height:100%; border-radius:5px; background:#5fd39a; }
+  .track .rail i { display:block; height:100%; border-radius:5px; background:#f00; }
   .track .rail em { position:absolute; top:50%; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%;
                     background:#fff; border:3px solid #111; }
   .track b { font-size:20px; white-space:nowrap; min-width:46px; text-align:right; }
-  .track small { font-size:.8em; font-weight:600; color:#b6bcc5; margin-left:5px; }
+  .track small { font-size:.8em; font-weight:600; color:#aaa; margin-left:5px; }
 
   /* ---------- player ---------- */
   #player { position:fixed; inset:0; overflow:hidden; background:#000; }
@@ -99,32 +101,35 @@
   .tv #bBack { display:none; } /* the remote has its own Back key */
   /* Everything else is one centred column, built up from the bottom edge: progress, buttons, what to do now. These three
      have a fixed height, so they never move. The sentence (or an error) is on top, the only part that grows, upwards.
-     Colours: yellow = the main button, green = done, red = recording your voice, white = where the focus is,
-     grey = everything else. A colour never depends on the moment, only on what the thing is. */
+     Looks like YouTube's own player: round see-through dark pieces, the sentence on a dark box per line like YouTube's
+     captions, a thin red bar. White = where the focus is, red = recording your voice. */
   .band { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:50px 24px 14px; display:flex; flex-direction:column; align-items:center; gap:12px; }
   .now { position:relative; overflow:hidden; display:flex; align-items:center; gap:12px; height:52px; flex:none; padding:0 24px; border-radius:26px; white-space:nowrap;
-         font-size:28px; font-weight:800; line-height:1.3; }
+         font-size:28px; font-weight:500; line-height:1.3; background:rgba(0,0,0,.35); backdrop-filter:blur(12px); }
   .now > * { position:relative; }
-  .now.timed { background:rgba(255,255,255,.2); }
   .now .bar-fill { position:absolute; left:0; top:0; bottom:0; background:rgba(255,255,255,.28); }
   .now.rec .bar-fill { background:#d63a32; }
   .stage { display:contents; } /* a box of its own only on the phone */
   .art { display:none; }
-  .answer { text-align:center; font-size:38px; line-height:1.3; font-weight:700; max-width:1100px; text-shadow:0 2px 8px #000; padding:2px 18px; border-radius:14px; }
+  .answer { text-align:center; font-size:38px; line-height:1.55; font-weight:400; max-width:1100px; padding:0 18px; }
+  .answer span { background:rgba(8,8,8,.75); padding:0 .25em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
   .spin { width:1em; height:1em; border-radius:50%; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; animation:spin 1s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
   .row { display:flex; align-items:center; justify-content:center; gap:12px; }
   .act { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:60px; min-width:60px; padding:0 14px; font-size:20px;
-         font-weight:700; border-radius:14px; white-space:nowrap; }
+         font-weight:500; border:0; border-radius:999px; white-space:nowrap; background:rgba(0,0,0,.35); backdrop-filter:blur(12px); }
+  .act:hover { background:rgba(40,40,40,.6); }
   .act .ico { font-size:22px; }
   /* bottom line: moving through the lesson (line before / after) around the progress bar */
   .nav { display:flex; align-items:center; gap:8px; width:100%; max-width:700px; }
-  .nav .act { height:46px; min-width:64px; padding:0; background:rgba(45,48,54,.85); }
-  .nav .act:hover { background:rgba(80,84,92,.9); }
-  .act.primary { background:#ffd84d; border-color:#ffd84d; color:#111; font-weight:800; padding:0 26px; min-width:200px; }
-  .act.primary:hover { background:#ffe27a; }
+  .nav .act { height:46px; width:46px; min-width:46px; padding:0; }
+  .act.primary { padding:0 26px; min-width:200px; }
   .off { visibility:hidden; }
-  .band .track { flex:1; padding:4px 14px; border-radius:14px; }
+  .band .track { flex:1; padding:4px 18px; border-radius:999px; background:rgba(0,0,0,.35); backdrop-filter:blur(12px); }
+  .band .track .rail { height:5px; background:rgba(255,255,255,.3); }
+  .band .track .rail i { background:#f00; }
+  .band .track .rail em { width:15px; height:15px; margin:-7.5px 0 0 -7.5px; background:#f00; border:0; }
+  .band .track b { font-weight:500; }
   .fin .track { flex:none; width:100%; max-width:560px; }
   .act.mic .ico { color:#ff6b61; }
   .now.good .ico { color:#5fd39a; }
@@ -149,7 +154,7 @@
     .now { height:40px; font-size:22px; padding:0 18px; }
     .answer { font-size:28px; }
     .act { height:46px; font-size:18px; }
-    .nav .act { height:36px; }
+    .nav .act { height:36px; width:36px; min-width:36px; }
     .band.fin { gap:16px; }
   }
 
@@ -286,7 +291,6 @@ const rank = { going: 0, new: 1, done: 2 }; // started first (the latest on top)
 const barHtml = x => '<span class="bar"><i style="width:' + x.st.done / x.L.n * 100 + '%"></i></span>';
 const countOf = eps => eps.filter(x => x.st.state === "done").length + " / " + eps.length;
 const imgHtml = (L, i) => '<img src="' + esc(thumbUrl(L)) + '" alt=""' + (i > 7 ? ' loading="lazy"' : "") + ">";
-const TICK = '<span class="ok">' + icon("tick") + "</span>";
 
 function setPick(n) { // the same one again = all
   pick = pick === n ? 0 : n;
@@ -298,10 +302,10 @@ function episodeHtml(x, i, next) {
   const { L, st } = x;
   return '<button class="card" data-go="' + esc(L.id) + '"' + (x === next ? " data-next" : "") + ' aria-label="' +
     esc((show ? "" : showOf(L) + ", ") + L.title + ", " + st.done + " of " + L.n + " lines done, difficulty " + L.level + " of 5") +
-    '"><span class="pic">' + imgHtml(L, i) + (st.state === "done" ? TICK : "") + (st.state === "going" ? barHtml(x) : "") +
+    '"><span class="pic">' + imgHtml(L, i) + '<span class="len">' + L.minutes + " min</span>" + (st.state === "new" ? "" : barHtml(x)) +
     (x === next ? '<span class="go">' + icon("play") + "</span>" : "") + "</span>" +
-    (show ? "" : '<span class="from">' + esc(showOf(L)) + " · " + L.minutes + " min</span>") + '<span class="title">' + esc(L.title) + "</span>" +
-    (show ? '<span class="meta">' + starsHtml(L.level) + L.minutes + " min</span>" : "") + "</button>";
+    (show ? "" : '<span class="from">' + esc(showOf(L)) + "</span>") + '<span class="title">' + esc(L.title) + "</span>" +
+    (show ? '<span class="meta">' + starsHtml(L.level) + "</span>" : "") + "</button>";
 }
 function renderFirst(all) {
   const on = all.filter(x => x.st.state === "going").sort(latest)[0];
@@ -318,14 +322,15 @@ function renderFirst(all) {
   all.forEach(x => shows.set(showOf(x.L), [...(shows.get(showOf(x.L)) || []), x]));
   let cards = [...shows].map(([name, eps]) => {
     const last = [...eps].sort(latest)[0];
-    return { name, eps, at: last.st.at, L: last.L, state: eps.every(x => x.st.state === "done") ? "done" : eps.some(x => x.st.state !== "new") ? "going" : "new" };
+    const part = eps.reduce((a, x) => a + x.st.done, 0) / eps.reduce((a, x) => a + x.L.n, 0); // share of all their lines done
+    return { name, eps, part, at: last.st.at, L: last.L, state: eps.every(x => x.st.state === "done") ? "done" : eps.some(x => x.st.state !== "new") ? "going" : "new" };
   }).sort((a, b) => rank[a.state] - rank[b.state] || b.at - a.at);
   // search only once the list is too long to see at a glance
   const many = cards.length > 8 && !ON_TV, q = many ? $("q").value.trim().toLowerCase() : "";
   $("q").hidden = !many;
   cards = cards.filter(c => c.name.toLowerCase().includes(q));
   return cards.map((c, i) => '<button class="card" data-go="' + esc("show/" + c.name) + '" aria-label="' + esc(c.name + ", " + countOf(c.eps) + " episodes done") +
-    '"><span class="pic">' + imgHtml(c.L, i) + (c.state === "done" ? TICK : "") + '</span><span class="cap">' + esc(c.name) + "<small>" + countOf(c.eps) + "</small></span></button>").join("");
+    '"><span class="pic">' + imgHtml(c.L, i) + (c.state === "new" ? "" : '<span class="bar"><i style="width:' + c.part * 100 + '%"></i></span>') + '</span><span class="cap">' + esc(c.name) + "<small>" + countOf(c.eps) + "</small></span></button>").join("");
 }
 function renderEpisodes(all) {
   let eps = all.filter(x => show ? showOf(x.L) === show : x.L.level === level).sort(byEpisode);
@@ -442,7 +447,7 @@ Dictation.start($("yt"), s => {
     const noMain = s.phase === "loading" || (s.phase === "playing" && s.step === 1);
     const stepDone = ["write", "check", "done"].includes(s.phase); // nothing is playing, waiting for the learner
     band.innerHTML = '<div class="stage">' + (s.error ? '<div class="err" role="alert">' + icon("warn") + esc(s.error) + "</div>" : "") +
-      (s.text ? '<div class="answer">' + esc(s.text) + "</div>" : s.error ? "" : '<div class="art">' + icon(c.icon) + "</div>") +
+      (s.text ? '<div class="answer"><span>' + esc(s.text) + "</span></div>" : s.error ? "" : '<div class="art">' + icon(c.icon) + "</div>") +
       '<div class="now' + (s.error && s.phase === "loading" ? " off" : "") + (timed ? " timed" : "") + (s.phase === "recording" ? " rec" : s.phase === "done" ? " good" : "") + '">' +
         (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div></div>" +
       '<div class="row">' +
