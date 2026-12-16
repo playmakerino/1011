@@ -220,7 +220,7 @@
     /* Laid out like a music player: the picture over the whole width, the rest between the same two margins. Top bar; the picture; what to do now small right
        under it, then the sentence large; the progress bar; the buttons by how often they are pressed: replay and the
        main button, pressed on every line, are two large ones side by side under the thumb; line before and after,
-       seldom pressed, are small dim arrows at the two ends of the progress bar; the line number is at the right end of the line of what to do now;
+       seldom pressed, are small dim arrows at the two ends of the progress bar; the line number is on the progress bar's line, between the bar and the next-line arrow;
        recording, hardly ever touched, is a small icon in the top right corner. Everything but the picture starts and
        ends on the same two margins, 24px from the edges. What is left of the height is shared between these groups.
        Every part keeps one size and one place in all steps; the sentence's place is empty until it may be seen. */
@@ -253,10 +253,10 @@
       -webkit-mask:radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask:radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); }
     .ctl .now.rec { --ring:#ff5a50; }
     .ctl .now.timed .ico { animation:none; }
-    .band:not(.fin) > .rail { grid-area:3 / 1 / 4 / -1; height:4px; margin:8px 28px 0; border-radius:2px; }
+    .band:not(.fin) > .rail { grid-area:3 / 1 / 4 / -1; height:4px; margin:8px 92px 0 28px; border-radius:2px; }
     .band:not(.fin) > .rail i { background:#fff; border-radius:2px; }
     .band:not(.fin) > .rail em { width:12px; height:12px; margin:-6px 0 0 -6px; background:#fff; }
-    .ctl .count { grid-area:1 / 2; justify-self:end; gap:4px; min-width:0; height:44px; padding:0; border-radius:0; background:none; backdrop-filter:none; font-size:14px; color:rgba(255,255,255,.75); }
+    .ctl .count { grid-area:3 / 2; justify-self:end; gap:4px; min-width:0; height:44px; margin:8px 32px 0 0; font-variant-numeric:tabular-nums; padding:0; border-radius:0; background:none; backdrop-filter:none; font-size:14px; color:rgba(255,255,255,.75); }
     .ctl .count small { margin:0; font-size:1em; color:inherit; }
     .ctl .act { width:48px; height:48px; padding:0; background:none; backdrop-filter:none; }
     .ctl .act:hover { background:none; }
@@ -291,7 +291,7 @@
     #pTitle { height:44px; line-height:44px; }
     #bBack { top:-4px; }
     .band:not(.fin) { padding:12px 24px calc(16px + var(--gap)); }
-    .band:not(.fin) > .rail, .ctl [data-k="prev"], .ctl [data-k="next"] { margin-top:0; }
+    .band:not(.fin) > .rail, .ctl [data-k="prev"], .ctl [data-k="next"], .ctl .count { margin-top:0; }
     .answer { font-size:24px; }
     .ctl [data-k="replay"], .ctl .primary { height:56px; margin-top:4px; }
     .ctl .mic { top:-2px; }
