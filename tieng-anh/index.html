@@ -89,6 +89,9 @@
   /* The frame is three times as tall as the picture: the picture sits in its middle, and what YouTube lays along the
      top and bottom edges on every pause (title, "More videos") falls outside the visible part. */
   #yt iframe { position:absolute; top:-100%; left:50%; transform:translateX(-50%); width:min(100vw, 177.78vh); height:300%; border:0; pointer-events:none; }
+  /* a black strip over the bottom of the picture, for videos with subtitles burnt in (lesson "cover" = share of its height) */
+  #yt::after { content:""; position:absolute; left:50%; transform:translateX(-50%); width:min(100vw, 177.78vh);
+    bottom:calc((100vh - min(100vh, 56.25vw)) / 2); height:calc(min(100vh, 56.25vw) * var(--cover, 0)); background:#000; pointer-events:none; }
   #bBack { position:absolute; top:16px; left:16px; z-index:3; display:flex; padding:12px; border-radius:50%; font-size:20px; background:rgba(0,0,0,.55); }
   .tv #bBack { display:none; } /* the remote has its own Back key */
   /* Everything else is one centred column, built up from the bottom edge: progress, buttons, what to do now. These three
@@ -175,6 +178,7 @@
     #bBack { top:8px; left:8px; padding:9px; }
     #yt { position:relative; inset:auto; width:100%; aspect-ratio:16/9; flex:none; }
     #yt iframe { width:100%; }
+    #yt::after { left:0; transform:none; width:100%; bottom:0; height:calc(100% * var(--cover, 0)); }
     .band { position:static; flex:1; background:#000; padding:12px; }
     /* the space between video and buttons is one card: what to do on top, the sentence (or a large icon) in the middle */
     .stage { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; padding:14px 12px; border-radius:18px; background:#1a1d22; }

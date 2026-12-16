@@ -59,6 +59,7 @@
     return {
       load(L, readyCb, failCb) {
         ready = false; onReady = readyCb; onFail = failCb;
+        host.style.setProperty("--cover", L.cover || 0); // share of the picture's bottom hidden: subtitles burnt into it
         // YouTube refuses to play inside a page opened as a file (no web origin); say so instead of hanging
         if (location.protocol === "file:") {
           failCb("YouTube videos do not play when the page is opened as a file. Open http://localhost:8000/ instead.");
