@@ -118,7 +118,7 @@ LESSONS.push({
   {
    "s": 129.04,
    "e": 130.83,
-   "t": "Mum, come and look at this!"
+   "t": "Mum, come look at this!"
   },
   {
    "s": 131.46,

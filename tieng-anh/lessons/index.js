@@ -1,5 +1,15 @@
 const LESSON_INDEX = [
  {
+  "id": "bluey-s1e3",
+  "show": "Bluey",
+  "title": "S1E3: Keepy Uppy",
+  "n": 150,
+  "minutes": 7,
+  "level": 3,
+  "thumb": "https://i.ytimg.com/vi/xWyjy7SyirA/hqdefault.jpg",
+  "added": 1797443832360
+ },
+ {
   "id": "cloud-bread-dinosaur-hunt",
   "show": "Cloud Bread",
   "title": "Dinosaur Hunt",
