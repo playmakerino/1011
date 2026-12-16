@@ -368,12 +368,14 @@ $("q").oninput = renderHome;
 // arrow keys move between cards and the difficulty buttons (remote control or keyboard): the nearest one on that side,
 // Left / Right only within the same row
 document.addEventListener("keydown", e => {
-  if ($("home").hidden || !e.key.startsWith("Arrow") || document.activeElement === $("q")) return;
-  const items = [...document.querySelectorAll("#home [data-go]:not(:disabled), #home [data-pick]")].filter(x => x.offsetParent);
+  if (!e.key.startsWith("Arrow") || document.activeElement === $("q")) return;
+  const inPlayer = $("home").hidden; // on the TV the arrows choose a button in the player too (OK presses it)
+  if (inPlayer && Dictation.arrows) return;
+  const items = [...document.querySelectorAll(inPlayer ? "#band button:not(:disabled)" : "#home [data-go]:not(:disabled), #home [data-pick]")].filter(x => x.offsetParent);
   if (!items.length) return;
   e.preventDefault();
   const now = document.activeElement;
-  if (!items.includes(now)) { (items.find(x => "next" in x.dataset) || items.find(x => x.dataset.go)).focus(); return; }
+  if (!items.includes(now)) { (items.find(x => "next" in x.dataset || x.dataset.k === "primary") || items.find(x => x.dataset.go) || items[0]).focus(); return; }
   const a = now.getBoundingClientRect(), side = e.key === "ArrowLeft" || e.key === "ArrowRight";
   let best = null, bestD = Infinity;
   items.forEach(el => {
@@ -435,12 +437,14 @@ window.addEventListener("hashchange", route);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && here()) goHome(); });
 
 // ---------- player ----------
+Dictation.arrows = !ON_TV; // on the TV the arrows choose a button, OK presses it
 Dictation.start($("yt"), s => {
   if (s.progressOnly) { document.querySelectorAll(".bar-fill").forEach(i => i.style.width = s.progress * 100 + "%"); return; }
   const c = Dictation.copy(s), fin = s.phase === "finished", band = $("band");
   const done = Math.min(s.n, Dictation.progressOf(s.lesson.id).done || 0);
   // a button chosen with the Tab key keeps the focus when the buttons are drawn again
-  const f = document.activeElement, keep = band.contains(f) && f.matches(":focus-visible") ? f.dataset.k : "";
+  // (on the TV always: the remote's OK presses the chosen button)
+  const f = document.activeElement, keep = band.contains(f) && (ON_TV || f.matches(":focus-visible")) ? f.dataset.k : "";
 
   const btn = (k, cls, act, ic, label, name) => '<button class="act ' + cls + '" data-k="' + k + '"' + (/\boff\b/.test(cls) ? " disabled" : "") + ' onclick="Dictation.' + act + '" title="' + name +
     '" aria-label="' + name + '">' + (ic ? icon(ic) : "") + label + "</button>";
@@ -470,7 +474,9 @@ Dictation.start($("yt"), s => {
       btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", c.primary + (s.phase === "blocked" ? "" : icon("next")), c.primary) +
       "</div></div>";
   }
-  const again = keep && band.querySelector('[data-k="' + keep + '"]:not(.off)'); if (again) again.focus();
+  // on the TV a button is always chosen: the same one again, or else the main button
+  const again = (keep && band.querySelector('[data-k="' + keep + '"]:not(:disabled)')) || (ON_TV && band.querySelector('[data-k="primary"]:not(:disabled)'));
+  if (again) again.focus();
 });
 route();
 </script>

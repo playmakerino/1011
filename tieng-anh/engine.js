@@ -227,11 +227,13 @@
 
   const D = window.Dictation = {
     copy,
+    arrows: true, // Left / Right = line before / after, Up = replay; false = the arrows are left to the page
     start(ytHost, renderFn) {
       src = ytSource(ytHost); render = renderFn;
       document.addEventListener("keydown", e => {
         if (!active || e.target.tagName === "INPUT") return;
         if ((e.key === " " || e.key === "Enter") && e.target.closest("#player button")) return; // a button chosen with Tab presses itself
+        if (e.key.startsWith("Arrow") && !D.arrows) return; // the page uses the arrows to choose a button (TV remote)
         if (e.key === "ArrowUp") { e.preventDefault(); D.replay(); }
         else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); D.primary(); } // Space = next step, like Enter
         else if (e.key === "ArrowRight") { e.preventDefault(); D.nextLine(); }
