@@ -88,7 +88,7 @@ def build(cues):
     return out
 
 
-# One-word lines that carry nothing to learn ("Yeah!", "Huh?", "Okay."): dropped. Real words alone stay ("Freeze!").
+# Lines made only of these carry nothing to learn ("Yeah!", "Ooh, wow!", "Oh, okay."): dropped. Real words alone stay ("Freeze!").
 CASUAL = {"yeah", "yes", "yep", "yup", "no", "nope", "huh", "what", "okay", "ok", "oh", "ooh", "wow", "whoa", "hey",
           "hi", "hello", "hooray", "yay", "ha", "haha", "yaha", "aw", "ah", "um", "uh", "hmm", "eh", "oops", "ouch", "woof", "bye"}
 MAX_WORDS = 8           # longer lines are split for dictation
@@ -102,8 +102,9 @@ def words(text):
 
 
 def is_casual(text):
-    w = words(text)
-    return len(w) == 1 and w[0].lower() in CASUAL
+    """Only exclamations and small talk: "Yeah!", "Ooh, wow!", "Oh, okay." """
+    w = [x.lower() for x in words(text)]
+    return bool(w) and all(x in CASUAL or NOISE.match(x) for x in w)
 
 
 def split_text(text):

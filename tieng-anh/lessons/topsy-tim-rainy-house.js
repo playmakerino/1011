@@ -759,11 +759,6 @@ LESSONS.push({
    "t": "Now there's rain coming through our bathroom ceiling!"
   },
   {
-   "s": 534.82,
-   "e": 536.82,
-   "t": "Oh, no!"
-  },
-  {
    "s": 536.82,
    "e": 539.17,
    "t": "There must be another hole in our roof!"

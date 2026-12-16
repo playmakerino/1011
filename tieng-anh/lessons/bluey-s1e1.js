@@ -580,11 +580,6 @@ LESSONS.push({
    "t": "Okay, time for a little bath, garden gnome!"
   },
   {
-   "s": 377.49,
-   "e": 378.68,
-   "t": "Ohhhhh, yeah!"
-  },
-  {
    "s": 379.81,
    "e": 381.81,
    "t": "Freeze!"
