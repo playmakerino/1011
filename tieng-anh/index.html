@@ -21,10 +21,10 @@
   #bShows { display:flex; flex:none; padding:10px; border-radius:50%; font-size:20px; background:#1c1f24; }
   .libhead input { cursor:text; width:260px; background:#1c1f24; }
   .ico { width:1.25em; height:1.25em; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-  /* one kind of card for every video; with only a few videos the cards widen to fill the row */
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:20px; }
+  /* one kind of card for every video; the number of columns depends only on the screen, not on how many cards there are */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap:20px; }
   .card { display:flex; flex-direction:column; text-align:left; padding:0; background:#1a1d22; border:3px solid transparent; border-radius:16px;
-          overflow:hidden; max-width:640px; transition:transform .12s; }
+          overflow:hidden; transition:transform .12s; }
   .card:hover, .card:focus-visible { border-color:#fff; background:#23272e; outline:none; }
   .card:focus-visible { transform:scale(1.02); }
   .card { scroll-margin:24px; }
