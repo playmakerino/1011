@@ -192,7 +192,7 @@
     recording: ["mic",    "Speak now",      "Next"],
     playback:  ["listen", "Your voice",     "Next"],
     done:      ["tick",   "Done",           "Next"],
-    finished:  ["tick",   "Finished!",      "All videos"],
+    finished:  ["tick",   "Finished!",      "Episodes"],
   };
   const copy = s => {
     const c = COPY[s.phase === "playing" ? s.step + "playing" : s.phase];

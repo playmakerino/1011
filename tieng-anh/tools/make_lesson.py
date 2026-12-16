@@ -2,12 +2,13 @@
 the library list (build_index.py). No video is downloaded: the page plays it from YouTube.
 
 Usage:
-  python make_lesson.py <youtube link or id> [--from SECONDS] [--id ID] [--title "TITLE"] [--srt FILE] [--force]
+  python make_lesson.py <youtube link or id> [--from SECONDS] [--id ID] [--show "SHOW"] [--title "TITLE"] [--srt FILE] [--force]
   python make_lesson.py --tidy <lesson id>     apply the line rules below to an existing lesson (keeps hand edits)
 
   --from   lines that start before this time are dropped (the opening song)
   --id     lesson id / file name (default: made from the title)
-  --title  title shown in the library (default: the YouTube title)
+  --show   the show it belongs to: the library lists shows, then their episodes (default: a show of its own)
+  --title  title of the episode, e.g. "S1E2: Hospital" (default: the YouTube title)
   --srt    use this subtitle file instead of downloading the English subtitles
   --force  overwrite an existing lesson (hand edits in it are lost)
 
@@ -18,7 +19,8 @@ Steps: drop sound tags ([ ... ], music notes), speaker labels ("Dad:"), duplicat
 a time range; join a cue with the next when the line is not finished (no . ! ? at the end) and the gap is short;
 drop lines that are only noises (Aaah, Nnnn, Hmm), one casual word (Yeah, Huh, Okay) or character names
 (Topsy!, Hi, Kerry.); split lines longer than
-MAX_WORDS words.
+MAX_WORDS words, only where the voice really pauses (pauses.py listens to the sound, downloaded to a temp folder);
+a line said in one breath stays long.
 """
 import json
 import os
@@ -28,6 +30,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from pauses import WHISPER_MODEL, Sound, split_line
 
 
 def ts(s):
@@ -146,10 +150,9 @@ def only_names(text, names):
     return any(x in names for x in w) and all(x in names or x in CASUAL or x == "and" for x in w)
 
 
-def tidy(items):
-    """Drop casual one-word lines and lines that are only character names; split long ones. A split line's time is shared out by the length of each part
-    (the subtitles give no finer timing), with a little overlap so no word is cut off."""
-    out, names = [], names_in(items)
+def tidy(items, vid, folder):
+    """Drop casual one-word lines and lines that are only character names; split long ones at pauses in the voice."""
+    out, names, sound = [], names_in(items), None
     for it in items:
         if is_casual(it["t"]) or only_names(it["t"], names):
             continue
@@ -157,13 +160,12 @@ def tidy(items):
         if len(parts) == 1:
             out.append(it)
             continue
-        total = sum(len(p) for p in parts)
-        t, span = it["s"], it["e"] - it["s"]
-        for i, p in enumerate(parts):
-            end = it["e"] if i == len(parts) - 1 else t + span * len(p) / total
-            out.append({"s": round(it["s"] if i == 0 else max(it["s"], t - 0.1), 2),
-                        "e": round(it["e"] if i == len(parts) - 1 else end + 0.15, 2), "t": p})
-            t = end
+        if sound is None:
+            print("Looking for the pauses in the long lines (about 20 seconds each)...", flush=True)
+            sound = Sound(download_sound(vid, folder))
+        out += split_line(sound, it["s"], it["e"], parts, MAX_WORDS)
+    if sound:
+        sound.close()
     return out
 
 
@@ -194,21 +196,25 @@ def download_subs(vid, folder):
     if subs:
         return title, subs[0]
     print("No English subtitles written by people: making them with whisper (about 3/4 of the video's length)...")
-    return title, whisper_subs(ytdlp, url, folder)
+    return title, whisper_subs(vid, folder)
 
 
-WHISPER_MODEL = Path.home() / "whisper-models" / "ggml-large-v3-turbo.bin"
+def download_sound(vid, folder):
+    """Only the sound of the video, deleted with the temp folder."""
+    if not any(Path(folder).glob("audio.*")):
+        ytdlp = shutil.which("yt-dlp") or sys.exit("yt-dlp not found (winget install yt-dlp.yt-dlp)")
+        subprocess.run([ytdlp, "-f", "bestaudio[ext=m4a]/bestaudio", "-o", str(Path(folder) / "audio.%(ext)s"),
+                        "https://www.youtube.com/watch?v=" + vid], capture_output=True, text=True, encoding="utf-8")
+    return next(Path(folder).glob("audio.*"), None) or sys.exit("Could not download the sound of the video.")
 
 
-def whisper_subs(ytdlp, url, folder):
-    """Download only the sound (deleted with the temp folder), then ffmpeg's whisper filter writes an .srt.
+def whisper_subs(vid, folder):
+    """ffmpeg's whisper filter writes an .srt.
     Whisper mishears names and song lines: read the printed lines and fix the lesson file by hand."""
     if not WHISPER_MODEL.exists():
         sys.exit(f"whisper model not found: {WHISPER_MODEL}")
     ffmpeg = shutil.which("ffmpeg") or sys.exit("ffmpeg not found")
-    subprocess.run([ytdlp, "-f", "bestaudio[ext=m4a]/bestaudio", "-o", str(Path(folder) / "audio.%(ext)s"), url],
-                   capture_output=True, text=True, encoding="utf-8")
-    audio = next(Path(folder).glob("audio.*"), None) or sys.exit("Could not download the sound of the video.")
+    audio = download_sound(vid, folder)
     # the filter cannot take "C:\..." (the colon splits its options): run in the temp folder with a relative path
     model = os.path.relpath(WHISPER_MODEL, folder).replace("\\", "/")
     subprocess.run([ffmpeg, "-v", "error", "-i", audio.name, "-vn", "-af",
@@ -223,7 +229,8 @@ def tidy_existing(lesson_id):
     text = path.read_text(encoding="utf-8").strip()
     lesson = json.loads(text[len("LESSONS.push("):].rstrip(";").rstrip(")"))
     before = len(lesson["lines"])
-    lesson["lines"] = tidy(lesson["lines"])
+    with tempfile.TemporaryDirectory() as tmp:
+        lesson["lines"] = tidy(lesson["lines"], lesson["yt"], tmp)
     path.write_text("LESSONS.push(" + json.dumps(lesson, ensure_ascii=False, indent=1) + ");\n", encoding="utf-8")
     print(f"{lesson_id}: {before} -> {len(lesson['lines'])} lines")
 
@@ -236,7 +243,7 @@ def main():
         build_index.main()
         return
     opt = {}
-    for name, has_value in (("--from", True), ("--id", True), ("--title", True), ("--srt", True), ("--force", False)):
+    for name, has_value in (("--from", True), ("--id", True), ("--title", True), ("--show", True), ("--srt", True), ("--force", False)):
         if name in args:
             i = args.index(name)
             opt[name] = args[i + 1] if has_value else True
@@ -256,15 +263,17 @@ def main():
         if out.exists() and "--force" not in opt:
             sys.exit(f"{out.name} already exists (add --force to overwrite, or pick another --id)")
         lines = [c for c in build(read_srt(srt)) if c[0] >= start_from]
-    items = []
-    for i, (a, b, t) in enumerate(lines):
-        nxt = lines[i + 1][0] if i + 1 < len(lines) else b + 1
-        prev = lines[i - 1][1] if i else 0
-        start = max(prev, a - 0.15)
-        end = min(nxt, b + 0.25)
-        items.append({"s": round(start, 2), "e": round(end, 2), "t": t})
-    items = tidy(items)
+        items = []
+        for i, (a, b, t) in enumerate(lines):
+            nxt = lines[i + 1][0] if i + 1 < len(lines) else b + 1
+            prev = lines[i - 1][1] if i else 0
+            start = max(prev, a - 0.15)
+            end = min(nxt, b + 0.25)
+            items.append({"s": round(start, 2), "e": round(end, 2), "t": t})
+        items = tidy(items, vid, tmp)
     lesson = {"id": lesson_id, "title": title, "yt": vid}
+    if "--show" in opt:
+        lesson["show"] = opt["--show"]
     if start_from:
         lesson["from"] = start_from
     lesson["lines"] = items

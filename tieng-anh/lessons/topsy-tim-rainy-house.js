@@ -1,6 +1,7 @@
 LESSONS.push({
  "id": "topsy-tim-rainy-house",
- "title": "Topsy and Tim: Rainy House (Series 1, Episode 1)",
+ "show": "Topsy and Tim",
+ "title": "S1E1: Rainy House",
  "yt": "zWGoTHvjDRc",
  "lines": [
   {
@@ -40,18 +41,13 @@ LESSONS.push({
   },
   {
    "s": 79.87,
-   "e": 81.87,
+   "e": 81.51,
    "t": "We've got a hole in our roof,"
   },
   {
-   "s": 81.62,
-   "e": 83.43,
-   "t": "and the rain is dripping"
-  },
-  {
-   "s": 83.18,
+   "s": 81.75,
    "e": 85.22,
-   "t": "through our bedroom ceiling,"
+   "t": "and the rain is dripping through our bedroom ceiling,"
   },
   {
    "s": 85.22,
@@ -65,16 +61,16 @@ LESSONS.push({
   },
   {
    "s": 89.86,
-   "e": 90.99,
+   "e": 91.58,
    "t": "Well done, Tim."
   },
   {
-   "s": 90.74,
-   "e": 92.81,
+   "s": 91.53,
+   "e": 92.95,
    "t": "Okay, leave the bowl up there"
   },
   {
-   "s": 92.56,
+   "s": 93.0,
    "e": 94.11,
    "t": "and come down with me."
   },
@@ -100,31 +96,21 @@ LESSONS.push({
   },
   {
    "s": 104.84,
-   "e": 106.59,
-   "t": "Now, can you two please help me"
-  },
-  {
-   "s": 106.34,
    "e": 107.84,
-   "t": "take off these pillowcases?"
+   "t": "Now, can you two please help me take off these pillowcases?"
   },
   {
    "s": 107.84,
-   "e": 109.33,
-   "t": "Okay. Why is there a hole"
-  },
-  {
-   "s": 109.08,
    "e": 109.83,
-   "t": "in our roof?"
+   "t": "Okay. Why is there a hole in our roof?"
   },
   {
    "s": 109.83,
-   "e": 112.81,
+   "e": 113.87,
    "t": "Well, Dad thinks a tile's come loose,"
   },
   {
-   "s": 112.56,
+   "s": 113.8,
    "e": 114.83,
    "t": "so he's coming home to fix it."
   },
@@ -145,21 +131,16 @@ LESSONS.push({
   },
   {
    "s": 121.21,
-   "e": 123.12,
-   "t": "Up here on the top bunk"
-  },
-  {
-   "s": 122.87,
    "e": 124.19,
-   "t": "as usual, Topsy."
+   "t": "Up here on the top bunk as usual, Topsy."
   },
   {
    "s": 124.19,
-   "e": 126.09,
+   "e": 125.31,
    "t": "Dad will fix the roof,"
   },
   {
-   "s": 125.84,
+   "s": 125.16,
    "e": 128.94,
    "t": "and I will wash and dry your sheets."
   },
@@ -175,16 +156,16 @@ LESSONS.push({
   },
   {
    "s": 134.54,
-   "e": 136.16,
-   "t": "Little Moon Bunny's"
+   "e": 135.9,
+   "t": "Little Moon Bunny's my favourite"
   },
   {
-   "s": 135.91,
-   "e": 138.42,
-   "t": "my favourite cuddly toy of all,"
+   "s": 135.83,
+   "e": 137.29,
+   "t": "cuddly toy of all,"
   },
   {
-   "s": 138.17,
+   "s": 137.25,
    "e": 139.78,
    "t": "and now he's all wet."
   },
@@ -195,11 +176,11 @@ LESSONS.push({
   },
   {
    "s": 142.08,
-   "e": 143.87,
+   "e": 143.84,
    "t": "No, Topsy. I think we need"
   },
   {
-   "s": 143.62,
+   "s": 143.79,
    "e": 145.36,
    "t": "to wash Little Moon Bunny."
   },
@@ -210,13 +191,13 @@ LESSONS.push({
   },
   {
    "s": 146.32,
-   "e": 147.93,
-   "t": "Well, water that comes"
+   "e": 147.7,
+   "t": "Well, water that comes through the roof"
   },
   {
-   "s": 147.68,
+   "s": 147.65,
    "e": 149.77,
-   "t": "through the roof can be dirty."
+   "t": "can be dirty."
   },
   {
    "s": 159.6,
@@ -260,23 +241,18 @@ LESSONS.push({
   },
   {
    "s": 194.25,
-   "e": 196.12,
+   "e": 195.44,
    "t": "Her mummy's dropping her off"
   },
   {
-   "s": 195.87,
+   "s": 195.33,
    "e": 196.95,
    "t": "for a play date."
   },
   {
    "s": 198.15,
-   "e": 198.65,
-   "t": "Come on up"
-  },
-  {
-   "s": 198.4,
    "e": 199.69,
-   "t": "and see the rain that's coming in."
+   "t": "Come on up and see the rain that's coming in."
   },
   {
    "s": 199.69,
@@ -300,13 +276,8 @@ LESSONS.push({
   },
   {
    "s": 213.81,
-   "e": 216.26,
-   "t": "Yeah, I'm catching the raindrops"
-  },
-  {
-   "s": 216.01,
    "e": 219.21,
-   "t": "so Topsy's bunk bed doesn't get any wetter."
+   "t": "Yeah, I'm catching the raindrops so Topsy's bunk bed doesn't get any wetter."
   },
   {
    "s": 219.51,
@@ -395,13 +366,8 @@ LESSONS.push({
   },
   {
    "s": 290.55,
-   "e": 292.0,
-   "t": "Let's put Little Moon Bunny"
-  },
-  {
-   "s": 291.75,
    "e": 293.05,
-   "t": "on the windowsill to dry."
+   "t": "Let's put Little Moon Bunny on the windowsill to dry."
   },
   {
    "s": 297.9,
@@ -480,18 +446,8 @@ LESSONS.push({
   },
   {
    "s": 359.44,
-   "e": 360.96,
-   "t": "Because I need"
-  },
-  {
-   "s": 360.71,
-   "e": 362.2,
-   "t": "to go high up"
-  },
-  {
-   "s": 361.95,
    "e": 364.62,
-   "t": "to the roof from outside."
+   "t": "Because I need to go high up to the roof from outside."
   },
   {
    "s": 364.62,
@@ -550,33 +506,28 @@ LESSONS.push({
   },
   {
    "s": 401.38,
-   "e": 403.55,
-   "t": "Little Moon Bunny got rained on"
-  },
-  {
-   "s": 403.3,
    "e": 404.38,
-   "t": "in our bedroom."
+   "t": "Little Moon Bunny got rained on in our bedroom."
   },
   {
    "s": 404.38,
-   "e": 405.42,
-   "t": "It's just as well"
-  },
-  {
-   "s": 405.17,
    "e": 406.38,
-   "t": "I came round to help."
+   "t": "It's just as well I came round to help."
   },
   {
    "s": 409.36,
-   "e": 413.1,
-   "t": "Carson's long ladder reaches right up"
+   "e": 411.92,
+   "t": "Carson's long ladder"
   },
   {
-   "s": 412.85,
+   "s": 411.84,
+   "e": 413.5,
+   "t": "reaches right up to the roof"
+  },
+  {
+   "s": 413.45,
    "e": 415.37,
-   "t": "to the roof of our house."
+   "t": "of our house."
   },
   {
    "s": 415.37,
@@ -590,11 +541,11 @@ LESSONS.push({
   },
   {
    "s": 424.85,
-   "e": 426.57,
+   "e": 426.25,
    "t": "Keep an eye on those drips, Tim."
   },
   {
-   "s": 426.32,
+   "s": 426.16,
    "e": 427.85,
    "t": "Tell me if they stop, please."
   },
@@ -665,13 +616,8 @@ LESSONS.push({
   },
   {
    "s": 482.26,
-   "e": 483.49,
-   "t": "I put it back"
-  },
-  {
-   "s": 483.24,
    "e": 485.26,
-   "t": "into place with a nail."
+   "t": "I put it back into place with a nail."
   },
   {
    "s": 485.26,
@@ -715,18 +661,13 @@ LESSONS.push({
   },
   {
    "s": 513.16,
-   "e": 515.41,
-   "t": "By bedtime, Little Moon Bunny"
+   "e": 516.56,
+   "t": "By bedtime, Little Moon Bunny and my bunk bed"
   },
   {
-   "s": 515.16,
-   "e": 516.99,
-   "t": "and my bunk bed were dry"
-  },
-  {
-   "s": 516.74,
+   "s": 516.51,
    "e": 519.2,
-   "t": "and everything was back to normal."
+   "t": "were dry and everything was back to normal."
   },
   {
    "s": 519.19,
@@ -740,11 +681,11 @@ LESSONS.push({
   },
   {
    "s": 523.29,
-   "e": 526.75,
+   "e": 526.46,
    "t": "But you and Little Moon Bunny are warm"
   },
   {
-   "s": 526.5,
+   "s": 526.37,
    "e": 528.25,
    "t": "and dry and cuddly."
   },
@@ -770,13 +711,8 @@ LESSONS.push({
   },
   {
    "s": 542.17,
-   "e": 543.86,
-   "t": "We all need to move"
-  },
-  {
-   "s": 543.61,
    "e": 545.42,
-   "t": "to a different house."
+   "t": "We all need to move to a different house."
   },
   {
    "s": 549.15,
@@ -790,38 +726,28 @@ LESSONS.push({
   },
   {
    "s": 553.15,
-   "e": 555.16,
+   "e": 554.87,
    "t": "And that's when Mummy said,"
   },
   {
-   "s": 554.91,
-   "e": 556.64,
-   "t": "Would you like to move"
+   "s": 554.98,
+   "e": 557.77,
+   "t": "Would you like to move from this house"
   },
   {
-   "s": 556.39,
+   "s": 557.64,
    "e": 559.14,
-   "t": "from this house to a different house?"
+   "t": "to a different house?"
   },
   {
    "s": 559.13,
-   "e": 560.28,
-   "t": "Would you like to move"
-  },
-  {
-   "s": 560.03,
    "e": 562.14,
-   "t": "from this house to a different house, Topsy?"
+   "t": "Would you like to move from this house to a different house, Topsy?"
   },
   {
    "s": 562.14,
-   "e": 564.62,
-   "t": "No, I didn't really mean it"
-  },
-  {
-   "s": 564.37,
    "e": 567.14,
-   "t": "about a different house, Mummy."
+   "t": "No, I didn't really mean it about a different house, Mummy."
   },
   {
    "s": 567.14,
@@ -840,13 +766,8 @@ LESSONS.push({
   },
   {
    "s": 575.12,
-   "e": 579.51,
-   "t": "Good. So, let's have a proper look"
-  },
-  {
-   "s": 579.26,
    "e": 582.11,
-   "t": "at this bathroom drip!"
+   "t": "Good. So, let's have a proper look at this bathroom drip!"
   },
   {
    "s": 582.11,
@@ -900,13 +821,8 @@ LESSONS.push({
   },
   {
    "s": 629.02,
-   "e": 630.56,
-   "t": "There is a cuddly bunny"
-  },
-  {
-   "s": 630.31,
    "e": 631.93,
-   "t": "called Little Moon Bunny."
+   "t": "There is a cuddly bunny called Little Moon Bunny."
   },
   {
    "s": 631.93,

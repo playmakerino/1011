@@ -39,6 +39,7 @@ def main():
         lines = L["lines"]
         items.append({
             "id": L["id"],
+            "show": L.get("show") or L["title"],
             "title": L["title"],
             "n": len(lines),
             "minutes": round((lines[-1]["e"] if lines else 0) / 60),

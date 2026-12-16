@@ -1,6 +1,7 @@
 LESSONS.push({
  "id": "babybus-golden-scissors",
- "title": "Sheriff Labrador: Who Stole My Golden Scissors",
+ "show": "Sheriff Labrador",
+ "title": "Who Stole My Golden Scissors",
  "yt": "wLtp0pmWNjw",
  "from": 9.5,
  "lines": [
@@ -11,11 +12,11 @@ LESSONS.push({
   },
   {
    "s": 15.83,
-   "e": 17.84,
+   "e": 18.08,
    "t": "With my wonderful scissors,"
   },
   {
-   "s": 17.59,
+   "s": 17.98,
    "e": 19.97,
    "t": "I'm gonna make you look stunning."
   },
@@ -56,11 +57,11 @@ LESSONS.push({
   },
   {
    "s": 59.9,
-   "e": 61.98,
+   "e": 61.75,
    "t": "Mr. Tony, please style my hair"
   },
   {
-   "s": 61.73,
+   "s": 61.68,
    "e": 62.79,
    "t": "just like this."
   },
@@ -71,11 +72,11 @@ LESSONS.push({
   },
   {
    "s": 66.44,
-   "e": 68.14,
+   "e": 68.09,
    "t": "With my wonderful scissors,"
   },
   {
-   "s": 67.89,
+   "s": 68.04,
    "e": 69.89,
    "t": "I'm gonna make you look stunning."
   },
@@ -126,13 +127,8 @@ LESSONS.push({
   },
   {
    "s": 103.84,
-   "e": 105.55,
-   "t": "If I don't find them,"
-  },
-  {
-   "s": 105.3,
    "e": 107.84,
-   "t": "I'll have to close down my salon."
+   "t": "If I don't find them, I'll have to close down my salon."
   },
   {
    "s": 107.84,
@@ -146,13 +142,8 @@ LESSONS.push({
   },
   {
    "s": 116.68,
-   "e": 118.9,
-   "t": "Mr. Sloth and the golden scissors"
-  },
-  {
-   "s": 118.65,
    "e": 121.01,
-   "t": "disappeared at the same time, right?"
+   "t": "Mr. Sloth and the golden scissors disappeared at the same time, right?"
   },
   {
    "s": 121.01,
@@ -171,11 +162,11 @@ LESSONS.push({
   },
   {
    "s": 133.65,
-   "e": 135.06,
+   "e": 135.5,
    "t": "I waited a month"
   },
   {
-   "s": 134.81,
+   "s": 135.45,
    "e": 136.8,
    "t": "to get my hair cut here!"
   },
@@ -191,38 +182,23 @@ LESSONS.push({
   },
   {
    "s": 159.75,
-   "e": 161.75,
+   "e": 162.97,
    "t": "Mr. Sloth is slow to act"
   },
   {
-   "s": 161.5,
-   "e": 162.62,
-   "t": "and has been"
-  },
-  {
-   "s": 162.38,
+   "s": 162.93,
    "e": 164.75,
-   "t": "in the bathroom for a while."
+   "t": "and has been in the bathroom for a while."
   },
   {
    "s": 164.75,
-   "e": 166.32,
-   "t": "He wouldn't have been able"
-  },
-  {
-   "s": 166.07,
    "e": 167.75,
-   "t": "to steal the golden scissors."
+   "t": "He wouldn't have been able to steal the golden scissors."
   },
   {
    "s": 167.75,
-   "e": 171.32,
-   "t": "Are you saying that they disappeared"
-  },
-  {
-   "s": 171.07,
    "e": 172.4,
-   "t": "on their own?"
+   "t": "Are you saying that they disappeared on their own?"
   },
   {
    "s": 172.4,
@@ -351,13 +327,8 @@ LESSONS.push({
   },
   {
    "s": 301.54,
-   "e": 304.28,
-   "t": "Mr. Tony, please keep your scissors"
-  },
-  {
-   "s": 304.03,
    "e": 305.54,
-   "t": "away from children."
+   "t": "Mr. Tony, please keep your scissors away from children."
   },
   {
    "s": 305.54,
@@ -371,18 +342,8 @@ LESSONS.push({
   },
   {
    "s": 315.37,
-   "e": 318.34,
-   "t": "Kids, sharp tools like scissors"
-  },
-  {
-   "s": 318.09,
-   "e": 320.83,
-   "t": "and knives are very dangerous"
-  },
-  {
-   "s": 320.58,
    "e": 323.55,
-   "t": "because they can easily hurt you."
+   "t": "Kids, sharp tools like scissors and knives are very dangerous because they can easily hurt you."
   },
   {
    "s": 323.55,
@@ -391,21 +352,21 @@ LESSONS.push({
   },
   {
    "s": 325.55,
-   "e": 328.43,
+   "e": 327.91,
    "t": "When you do arts and crafts,"
   },
   {
-   "s": 328.18,
+   "s": 327.76,
    "e": 331.49,
    "t": "make sure to use safety scissors."
   },
   {
    "s": 331.49,
-   "e": 334.6,
+   "e": 334.69,
    "t": "Also, parents need to keep all sharp tools"
   },
   {
-   "s": 334.35,
+   "s": 334.58,
    "e": 336.49,
    "t": "out of the reach of children."
   },
