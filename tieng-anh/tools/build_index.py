@@ -6,6 +6,8 @@ Usage: python build_index.py        (make_lesson.py runs it at the end)
 import json
 from pathlib import Path
 
+from difficulty import level
+
 ROOT = Path(__file__).resolve().parent.parent
 LESSONS = ROOT / "lessons"
 
@@ -40,6 +42,7 @@ def main():
             "title": L["title"],
             "n": len(lines),
             "minutes": round((lines[-1]["e"] if lines else 0) / 60),
+            "level": level([x["t"] for x in lines]),  # difficulty, 1 to 5 stars, from the words (difficulty.py)
             "thumb": thumbnail(L),
             "added": old.get(L["id"], path.stat().st_mtime_ns // 1_000_000),
         })
@@ -47,7 +50,7 @@ def main():
     (LESSONS / "index.js").write_text(
         "const LESSON_INDEX = " + json.dumps(items, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     for it in items:
-        print(f'{it["id"]:32} {it["n"]:4} lines  {it["minutes"]:3} min  thumb={it["thumb"]}')
+        print(f'{it["id"]:32} {it["n"]:4} lines  {it["minutes"]:3} min  {it["level"]} stars  thumb={it["thumb"]}')
 
 
 if __name__ == "__main__":
