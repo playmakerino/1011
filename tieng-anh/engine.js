@@ -27,7 +27,7 @@
     if (!d) { d = document.createElement("div"); d.id = "dbg";
       d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;font:12px monospace;color:#9aa;background:#000c;padding:2px 6px;pointer-events:none";
       document.body.appendChild(d); }
-    d.textContent = "v4 " + text;
+    d.textContent = "v5 " + text;
   }
   function ytSource(host) {
     let p = null, apiP = null, ready = false, onReady = null, onFail = null, state = -1;
@@ -35,6 +35,10 @@
     // A pause asked for takes effect a little later (a phone can run on 0.5 s into the next line): how much later
     // is measured at every stop at a line's end, kept between visits, and the next stop is asked for that much earlier.
     let lag = Math.min(1, +localStorage.getItem("ta:lag") || 0), stopAsked = null, stopWait = 0;
+    // On an iPhone or iPad the sound runs on about half a second after YouTube says the video stopped (measured on an
+    // iPhone: stopped at 35.70 by YouTube's time, heard up to about 36.25), and nothing in the page can see it.
+    const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const EARLY = IOS ? 0.5 : 0;
     const YT_ERR = { 2: "bad video id", 5: "cannot play in this player", 100: "video removed or private",
                      101: "the owner does not allow embedding", 150: "the owner does not allow embedding" };
     const api = () => apiP || (apiP = new Promise((ok, no) => {
@@ -56,7 +60,7 @@
           const real = p.getCurrentTime(), over = real - asked;
           if (over >= 0 && over < 2) { lag = Math.min(1, lag * 0.5 + over * 0.5); localStorage.setItem("ta:lag", lag.toFixed(3)); }
           showDbg(dbg.last + " dừng " + first.toFixed(2) + ", 1 giây sau " + real.toFixed(2) + " trễ " + over.toFixed(2) +
-                  " học " + lag.toFixed(2) + " | báo giờ mỗi " + Math.round(dbg.gap) + "ms");
+                  " học " + lag.toFixed(2) + (EARLY ? " + iPhone " + EARLY.toFixed(2) : "") + " | báo giờ mỗi " + Math.round(dbg.gap) + "ms");
         }, 1000);
       }
       if (state === 1) {
@@ -119,7 +123,7 @@
           }, 300) };
         });
       },
-      lag: () => lag,
+      lag: () => lag + EARLY,
       // stop at the end of a line: also measures how late the pause comes
       stop(end) {
         if (p && ready && state === 1) {
