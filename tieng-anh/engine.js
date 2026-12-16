@@ -161,11 +161,12 @@
   }
   function stopAll() { cancelAnimationFrame(raf); raf = 0; dropVoice(); if (ready) src.pause(); }
 
-  function playLine(after) {
+  // from: where to start (default: the start of the line)
+  function playLine(after, from) {
     stopAll();
     if (!ready) { set("loading"); return; }
     const L = lesson.lines[cur];
-    src.seek(L.s);
+    src.seek(from !== undefined ? Math.min(from, L.s) : L.s);
     set("playing", 0);
     const me = {};
     playLine.token = me;
@@ -193,8 +194,9 @@
   }
   const lineMs = () => { const L = lesson.lines[cur]; return (L.e - L.s) * 1000; };
 
-  function runStep() {
-    if (step === 1) playLine(() => set("write"));
+  // lead: coming from the line before with Next: the part with no words between the two lines plays too (step 1 only)
+  function runStep(lead) {
+    if (step === 1) playLine(() => set("write"), lead && cur > 0 ? lesson.lines[cur - 1].e : undefined);
     else if (step === 2) { stopAll(); set("check"); }
     else playLine(() => countdown("yourturn", Math.max(1500, lineMs() * 1.5), () => { save(true); set("done"); }));
   }
@@ -269,12 +271,12 @@
       src.load(L, () => { if (lesson !== L) return; ready = true; runStep(); },
                   msg => { if (lesson !== L) return; error = msg; emit(); });
     },
-    goTo(i) {
+    goTo(i, lead) {
       if (i < 0 || i >= lesson.lines.length) return;
-      catchUp = false; error = ""; cur = i; save(); step = 1; runStep();
+      catchUp = false; error = ""; cur = i; save(); step = 1; runStep(lead);
     },
     goMissed() { const i = firstMissed(); D.goTo(i); catchUp = true; emit(); },
-    nextLine() { D.goTo(cur + 1); },
+    nextLine() { D.goTo(cur + 1, true); },
     prevLine() { D.goTo(cur - 1); },
     replay() { if (phase === "finished") { D.goTo(0); return; } if (step === 3) runStep(); else playLine(() => set(step === 1 ? "write" : "check")); },
     // The one main action of the current moment (also the Enter / OK key).
