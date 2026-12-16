@@ -89,8 +89,10 @@
   /* The frame is three times as tall as the picture: the picture sits in its middle, and what YouTube lays along the
      top and bottom edges on every pause (title, "More videos") falls outside the visible part. */
   #yt iframe { position:absolute; top:-100%; left:50%; transform:translateX(-50%); width:min(100vw, 177.78vh); height:300%; border:0; pointer-events:none; }
-  /* a black strip over subtitles burnt into the picture (lesson "cover" = [top, bottom] as shares of its height) */
-  #yt::after { content:""; position:absolute; left:50%; transform:translateX(-50%); width:min(100vw, 177.78vh);
+  /* a black box over subtitles burnt into the picture (lesson "cover" = [top, bottom, left, right] as shares of it) */
+  #yt::after { content:""; position:absolute;
+    left:calc((100vw - min(100vw, 177.78vh)) / 2 + min(100vw, 177.78vh) * var(--cover-left, 0));
+    width:calc(min(100vw, 177.78vh) * (var(--cover-right, 1) - var(--cover-left, 0)));
     top:calc((100vh - min(100vh, 56.25vw)) / 2 + min(100vh, 56.25vw) * var(--cover-top, 1));
     height:calc(min(100vh, 56.25vw) * (var(--cover-bottom, 1) - var(--cover-top, 1))); background:#000; pointer-events:none; }
   #bBack { position:absolute; top:16px; left:16px; z-index:3; display:flex; padding:12px; border-radius:50%; font-size:20px; background:rgba(0,0,0,.55); }
@@ -179,7 +181,7 @@
     #bBack { top:8px; left:8px; padding:9px; }
     #yt { position:relative; inset:auto; width:100%; aspect-ratio:16/9; flex:none; }
     #yt iframe { width:100%; }
-    #yt::after { left:0; transform:none; width:100%; top:calc(100% * var(--cover-top, 1));
+    #yt::after { left:calc(100% * var(--cover-left, 0)); width:calc(100% * (var(--cover-right, 1) - var(--cover-left, 0))); top:calc(100% * var(--cover-top, 1));
       height:calc(100% * (var(--cover-bottom, 1) - var(--cover-top, 1))); }
     .band { position:static; flex:1; background:#000; padding:12px; }
     /* the space between video and buttons is one card: what to do on top, the sentence (or a large icon) in the middle */

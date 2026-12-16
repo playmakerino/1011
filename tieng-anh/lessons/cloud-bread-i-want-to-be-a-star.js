@@ -3,7 +3,7 @@ LESSONS.push({
  "title": "I Want to Be a Star",
  "yt": "6OYV6jLSwjU",
  "show": "Cloud Bread",
- "cover": [0.67, 0.815],
+ "cover": [0.67, 0.815, 0.19, 0.85],
  "lines": [
   {
    "s": 4.06,
