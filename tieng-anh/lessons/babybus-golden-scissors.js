@@ -11,8 +11,13 @@ LESSONS.push({
   },
   {
    "s": 15.83,
+   "e": 17.84,
+   "t": "With my wonderful scissors,"
+  },
+  {
+   "s": 17.59,
    "e": 19.97,
-   "t": "With my wonderful scissors, I'm gonna make you look stunning."
+   "t": "I'm gonna make you look stunning."
   },
   {
    "s": 29.95,
@@ -56,8 +61,13 @@ LESSONS.push({
   },
   {
    "s": 59.9,
+   "e": 61.98,
+   "t": "Mr. Tony, please style my hair"
+  },
+  {
+   "s": 61.73,
    "e": 62.79,
-   "t": "Mr. Tony, please style my hair just like this."
+   "t": "just like this."
   },
   {
    "s": 62.79,
@@ -66,8 +76,13 @@ LESSONS.push({
   },
   {
    "s": 66.44,
+   "e": 68.14,
+   "t": "With my wonderful scissors,"
+  },
+  {
+   "s": 67.89,
    "e": 69.89,
-   "t": "With my wonderful scissors, I'm gonna make you look stunning."
+   "t": "I'm gonna make you look stunning."
   },
   {
    "s": 69.89,
@@ -161,8 +176,13 @@ LESSONS.push({
   },
   {
    "s": 133.65,
+   "e": 135.06,
+   "t": "I waited a month"
+  },
+  {
+   "s": 134.81,
    "e": 136.8,
-   "t": "I waited a month to get my hair cut here!"
+   "t": "to get my hair cut here!"
   },
   {
    "s": 136.8,
@@ -181,18 +201,33 @@ LESSONS.push({
   },
   {
    "s": 161.5,
+   "e": 162.62,
+   "t": "and has been"
+  },
+  {
+   "s": 162.38,
    "e": 164.75,
-   "t": "and has been in the bathroom for a while."
+   "t": "in the bathroom for a while."
   },
   {
    "s": 164.75,
+   "e": 166.32,
+   "t": "He wouldn't have been able"
+  },
+  {
+   "s": 166.07,
    "e": 167.75,
-   "t": "He wouldn't have been able to steal the golden scissors."
+   "t": "to steal the golden scissors."
   },
   {
    "s": 167.75,
+   "e": 171.32,
+   "t": "Are you saying that they disappeared"
+  },
+  {
+   "s": 171.07,
    "e": 172.4,
-   "t": "Are you saying that they disappeared on their own?"
+   "t": "on their own?"
   },
   {
    "s": 172.4,
@@ -326,8 +361,13 @@ LESSONS.push({
   },
   {
    "s": 301.54,
+   "e": 304.28,
+   "t": "Mr. Tony, please keep your scissors"
+  },
+  {
+   "s": 304.03,
    "e": 305.54,
-   "t": "Mr. Tony, please keep your scissors away from children."
+   "t": "away from children."
   },
   {
    "s": 305.54,
@@ -341,8 +381,13 @@ LESSONS.push({
   },
   {
    "s": 315.37,
+   "e": 318.34,
+   "t": "Kids, sharp tools like scissors"
+  },
+  {
+   "s": 318.09,
    "e": 320.83,
-   "t": "Kids, sharp tools like scissors and knives are very dangerous"
+   "t": "and knives are very dangerous"
   },
   {
    "s": 320.58,

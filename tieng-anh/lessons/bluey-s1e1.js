@@ -11,8 +11,13 @@ LESSONS.push({
   },
   {
    "s": 31.57,
+   "e": 33.38,
+   "t": "I will now play"
+  },
+  {
+   "s": 33.13,
    "e": 36.65,
-   "t": "I will now play for you the rondo \"Alla Turca.\""
+   "t": "for you the rondo \"Alla Turca.\""
   },
   {
    "s": 47.56,
@@ -96,8 +101,13 @@ LESSONS.push({
   },
   {
    "s": 86.52,
+   "e": 88.53,
+   "t": "This episode of \"Bluey\""
+  },
+  {
+   "s": 88.28,
    "e": 90.97,
-   "t": "This episode of \"Bluey\" is called \"The Magic Xylophone\"!"
+   "t": "is called \"The Magic Xylophone\"!"
   },
   {
    "s": 95.28,
@@ -301,8 +311,13 @@ LESSONS.push({
   },
   {
    "s": 233.73,
+   "e": 235.49,
+   "t": "or I'll bring the xylophone"
+  },
+  {
+   "s": 235.24,
    "e": 236.3,
-   "t": "or I'll bring the xylophone to work with me."
+   "t": "to work with me."
   },
   {
    "s": 236.3,
@@ -321,8 +336,13 @@ LESSONS.push({
   },
   {
    "s": 243.41,
+   "e": 245.5,
+   "t": "Just make sure you unfreeze him"
+  },
+  {
+   "s": 245.25,
    "e": 246.85,
-   "t": "Just make sure you unfreeze him for toilet breaks, okay?"
+   "t": "for toilet breaks, okay?"
   },
   {
    "s": 249.06,
@@ -391,8 +411,13 @@ LESSONS.push({
   },
   {
    "s": 282.05,
+   "e": 283.72,
+   "t": "I think we should freeze him,"
+  },
+  {
+   "s": 283.47,
    "e": 284.25,
-   "t": "I think we should freeze him, just in case."
+   "t": "just in case."
   },
   {
    "s": 284.25,
@@ -461,8 +486,13 @@ LESSONS.push({
   },
   {
    "s": 323.36,
+   "e": 325.78,
+   "t": "It's got a little bit of felt pen"
+  },
+  {
+   "s": 325.53,
    "e": 326.66,
-   "t": "It's got a little bit of felt pen on the fingers."
+   "t": "on the fingers."
   },
   {
    "s": 326.66,
@@ -521,8 +551,13 @@ LESSONS.push({
   },
   {
    "s": 355.07,
+   "e": 356.37,
+   "t": "if you promise"
+  },
+  {
+   "s": 356.12,
    "e": 358.84,
-   "t": "if you promise you will let me have turns, too."
+   "t": "you will let me have turns, too."
   },
   {
    "s": 359.48,

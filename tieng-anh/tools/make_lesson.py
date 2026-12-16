@@ -91,8 +91,10 @@ def build(cues):
 # One-word lines that carry nothing to learn ("Yeah!", "Huh?", "Okay."): dropped. Real words alone stay ("Freeze!").
 CASUAL = {"yeah", "yes", "yep", "yup", "no", "nope", "huh", "what", "okay", "ok", "oh", "ooh", "wow", "whoa", "hey",
           "hi", "hello", "hooray", "yay", "ha", "haha", "yaha", "aw", "ah", "um", "uh", "hmm", "eh", "oops", "ouch", "woof", "bye"}
-MAX_WORDS = 11          # longer lines are split for dictation
+MAX_WORDS = 8           # longer lines are split for dictation
 JOINERS = r" (?=(?:or|and|but|because|if|when|so) )"   # split before these when there is no punctuation
+# last resort: before a word that starts a phrase ("Would you like to move / from this house ...")
+PHRASE = r"(?<!\b(?:to|on|in|up|of|at|go|be)) (?=(?:to|from|on|in|at|with|for|about|through|into|onto|until|while|like) )"
 
 
 def words(text):
@@ -110,7 +112,7 @@ def split_text(text):
     n = len(words(text))
     if n <= MAX_WORDS:
         return [text]
-    for pattern in (r"(?<=[.!?]) ", r"(?<=,) ", JOINERS):
+    for pattern in (r"(?<=[.!?]) ", r"(?<=,) ", JOINERS, PHRASE):
         cuts = [m.start() for m in re.finditer(pattern, text)]
         cuts = [c for c in cuts if min(len(words(text[:c])), len(words(text[c:]))) >= 3]
         if cuts:
