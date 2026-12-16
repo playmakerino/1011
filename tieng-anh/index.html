@@ -54,8 +54,10 @@
   /* ---------- player ---------- */
   #player { position:fixed; inset:0; overflow:hidden; background:#000; }
   /* YouTube player: clicks never reach it (no YouTube menus); everything goes through our own buttons */
-  #yt { position:absolute; inset:0; }
-  #yt iframe { width:100%; height:100%; border:0; pointer-events:none; }
+  #yt { position:absolute; inset:0; overflow:hidden; }
+  /* The frame is three times as tall as the picture: the picture sits in its middle, and what YouTube lays along the
+     top and bottom edges on every pause (title, "More videos") falls outside the visible part. */
+  #yt iframe { position:absolute; top:-100%; left:50%; transform:translateX(-50%); width:min(100vw, 177.78vh); height:300%; border:0; pointer-events:none; }
   #bBack { position:absolute; top:16px; left:16px; z-index:3; display:flex; padding:12px; border-radius:50%; font-size:20px; background:rgba(0,0,0,.55); }
   .tv #bBack { display:none; } /* the remote has its own Back key */
   /* Everything else is one centred column, built up from the bottom edge: progress, buttons, what to do now. These three
@@ -72,6 +74,8 @@
   .now.timed { background:rgba(255,255,255,.2); }
   .now .bar-fill { position:absolute; left:0; top:0; bottom:0; background:rgba(255,255,255,.28); }
   .now.rec .bar-fill { background:#d63a32; }
+  .stage { display:contents; } /* a box of its own only on the phone */
+  .art { display:none; }
   .answer { text-align:center; font-size:38px; line-height:1.3; font-weight:700; max-width:1100px; text-shadow:0 2px 8px #000; padding:2px 18px; border-radius:14px; }
   .spin { width:1em; height:1em; border-radius:50%; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; animation:spin 1s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
@@ -116,15 +120,24 @@
     #player { display:flex; flex-direction:column; overflow:auto; }
     #bBack { top:8px; left:8px; padding:9px; }
     #yt { position:relative; inset:auto; width:100%; aspect-ratio:16/9; flex:none; }
-    .band { position:static; flex:1; background:#000; padding:20px 12px; justify-content:flex-end; }
+    #yt iframe { width:100%; }
+    .band { position:static; flex:1; background:#000; padding:12px; }
+    /* the space between video and buttons is one card: what to do on top, the sentence (or a large icon) in the middle */
+    .stage { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; padding:14px 12px; border-radius:18px; background:#1a1d22; }
+    .stage .now { order:-1; }
+    .stage .now:not(.timed):not(.good) > :first-child { display:none; } /* its icon is the large one */
+    .art { display:flex; margin:auto; font-size:88px; color:#59616d; }
+    .art .spin { border-width:8px; }
+    .stage .answer, .stage .err { margin:auto 0; }
     .band.fin { position:fixed; inset:0; justify-content:center; }
     .now { font-size:24px; }
     .band::before { display:none; } /* nothing covers the picture here */
-    .answer { font-size:26px; }
+    .answer { font-size:30px; padding:0; }
     .row { width:100%; gap:6px; }
     .act { min-width:48px; padding:0 8px; }
     .act.primary { flex:1; min-width:0; padding:0 10px; }
     .fin .act { flex:1; }
+    .row .off:not(.primary) { display:none; } /* the main button takes the free width */
   }
 </style>
 </head>
@@ -301,10 +314,10 @@ Dictation.start($("yt"), s => {
     const timed = s.phase === "yourturn" || s.phase === "recording"; // only the learner's own time is counted down
     const noMain = s.phase === "loading" || (s.phase === "playing" && s.step === 1);
     const stepDone = ["write", "check", "done"].includes(s.phase); // nothing is playing, waiting for the learner
-    band.innerHTML = (s.error ? '<div class="err" role="alert">' + icon("warn") + esc(s.error) + "</div>" : "") +
-      (s.text ? '<div class="answer">' + esc(s.text) + "</div>" : "") +
+    band.innerHTML = '<div class="stage">' + (s.error ? '<div class="err" role="alert">' + icon("warn") + esc(s.error) + "</div>" : "") +
+      (s.text ? '<div class="answer">' + esc(s.text) + "</div>" : s.error ? "" : '<div class="art">' + icon(c.icon) + "</div>") +
       '<div class="now' + (s.error && s.phase === "loading" ? " off" : "") + (timed ? " timed" : "") + (s.phase === "recording" ? " rec" : s.phase === "done" ? " good" : "") + '">' +
-        (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div>" +
+        (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div></div>" +
       '<div class="row">' +
       btn("replay", stepDone ? "" : "off", "replay()", "replay", "", "Replay") +
       btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", c.primary, c.primary) +

@@ -59,7 +59,8 @@
                 onReady: () => {
                   // The picture inside the iframe does not follow when the frame changes size (window resized,
                   // phone turned): tell the player its new size every time.
-                  new ResizeObserver(() => { if (host.clientWidth) p.setSize(host.clientWidth, host.clientHeight); }).observe(host);
+                  const f = p.getIframe();
+                  new ResizeObserver(() => { if (f.clientWidth) p.setSize(f.clientWidth, f.clientHeight); }).observe(f);
                   ready = true; onReady && onReady();
                 },
                 onStateChange: onState,
