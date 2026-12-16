@@ -100,7 +100,7 @@
   .tv #bBack { display:none; } /* the remote has its own Back key */
   /* Laid out like YouTube's own player, along the bottom edge: the sentence where YouTube puts its captions (a dark box
      per line), the progress bar across the whole width, then one row of controls. What to do now is in the exact middle,
-     with a fixed width; moving through the lesson on its left, replay, record (not on the TV) and the main button on its right. Every
+     with a fixed width; moving through the lesson on its left, replay, the main button and the record switch (not on the TV) on its right. Every
      button keeps its place: one not usable at the moment is dimmed. Round see-through dark pieces;
      white = where the focus is, red = recording your voice. */
   .band { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:0 28px 22px; display:flex; flex-direction:column; }
@@ -498,9 +498,9 @@ Dictation.start($("yt"), s => {
       '<div class="glass pill now' + (s.error && s.phase === "loading" ? " off" : "") + (timed ? " timed" : "") + (s.phase === "recording" ? " rec" : s.phase === "done" ? " good" : "") + '">' +
         (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div>" +
       '<div class="side r">' + btn("replay", "circle" + (stepDone ? "" : " off"), "replay()", "replay", "", "Replay") +
+      btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", c.primary + (s.phase === "blocked" ? "" : icon("next")), c.primary) +
       // recording on or off (on: the turn to speak is recorded and played back); the TV has no microphone
       (ON_TV ? "" : btn("record", "mic" + (s.rec ? " on" : ""), "toggleRec()", "", '<span class="sw"><b>' + icon("mic") + "</b></span>", s.rec ? "Recording on" : "Recording off")) +
-      btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", c.primary + (s.phase === "blocked" ? "" : icon("next")), c.primary) +
       "</div></div>";
   }
   // on the TV a button is always chosen: the same one again, or else the main button
