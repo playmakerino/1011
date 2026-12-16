@@ -130,8 +130,14 @@
   .now .bar-fill { position:absolute; left:0; top:0; bottom:0; background:rgba(255,255,255,.28); }
   .now.rec .bar-fill { background:#d63a32; }
   .now.good .ico { color:#5fd39a; }
-  .act.mic.on { background:#d63a32; } /* recording on */
-  .act.mic.on:hover { background:#e0504a; }
+  /* the record switch, like YouTube's autoplay switch: knob on the left = off; white track, knob on the right = on */
+  .act.mic { padding:0 14px; }
+  .sw { position:relative; display:block; width:64px; height:34px; border-radius:17px; background:rgba(255,255,255,.3); transition:background .2s; }
+  .sw b { position:absolute; top:3px; left:3px; display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%;
+          background:#fff; color:#111; transition:left .2s, background .2s, color .2s; }
+  .act .sw .ico { font-size:18px; stroke-width:2.6; }
+  .mic.on .sw { background:#fff; }
+  .mic.on .sw b { left:33px; background:#111; color:#fff; }
   .off { visibility:hidden; }
   .act.off { visibility:visible; opacity:.35; cursor:default; } /* a button not usable at the moment: dimmed, not clickable */
   .act.off:hover { background:rgba(0,0,0,.35); }
@@ -164,6 +170,10 @@
     .act .ico { font-size:20px; }
     .act.circle { width:44px; }
     .act.primary { min-width:150px; padding:0 12px 0 20px; }
+    .sw { width:52px; height:28px; }
+    .sw b { width:22px; height:22px; }
+    .mic.on .sw b { left:27px; }
+    .act .sw .ico { font-size:14px; }
     .band.fin { gap:16px; }
   }
 
@@ -475,7 +485,7 @@ Dictation.start($("yt"), s => {
         (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div>" +
       '<div class="side r">' + btn("replay", "circle" + (stepDone ? "" : " off"), "replay()", "replay", "", "Replay") +
       // recording on or off (on: the turn to speak is recorded and played back); the TV has no microphone
-      (ON_TV ? "" : btn("record", "circle mic" + (s.rec ? " on" : ""), "toggleRec()", "mic", "", s.rec ? "Recording on" : "Recording off")) +
+      (ON_TV ? "" : btn("record", "mic" + (s.rec ? " on" : ""), "toggleRec()", "", '<span class="sw"><b>' + icon("mic") + "</b></span>", s.rec ? "Recording on" : "Recording off")) +
       btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", c.primary + (s.phase === "blocked" ? "" : icon("next")), c.primary) +
       "</div></div>";
   }
