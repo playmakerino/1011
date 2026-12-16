@@ -257,16 +257,16 @@
     .band:not(.fin) > .rail { grid-area:3 / 1 / 4 / -1; height:4px; margin:8px 0 0; border-radius:2px; }
     .band:not(.fin) > .rail i { background:#fff; border-radius:2px; }
     .band:not(.fin) > .rail em { width:12px; height:12px; margin:-6px 0 0 -6px; background:#fff; }
-    .ctl .count { grid-area:4 / 1 / 5 / -1; justify-self:center; justify-content:center; gap:4px; width:84px; min-width:0; height:44px; margin:8px 0 0; font-variant-numeric:tabular-nums; padding:0; border-radius:0; background:none; backdrop-filter:none; font-size:14px; color:rgba(255,255,255,.75); }
+    .ctl .count { grid-area:4 / 1 / 5 / -1; justify-self:center; justify-content:center; gap:4px; width:64px; min-width:0; height:44px; margin:8px 0 0; font-variant-numeric:tabular-nums; padding:0; border-radius:0; background:none; backdrop-filter:none; font-size:15px; color:rgba(255,255,255,.75); }
     .ctl .count small { margin:0; font-size:1em; color:inherit; }
     .ctl .act { width:48px; height:48px; padding:0; background:none; backdrop-filter:none; }
     .ctl .act:hover { background:none; }
     .ctl .act .ico { font-size:24px; }
     .ctl [data-k="prev"], .ctl [data-k="next"] { grid-area:4 / 1 / 5 / -1; justify-self:center; height:44px; margin-top:8px; color:rgba(255,255,255,.6); }
     .ctl [data-k="prev"] .ico, .ctl [data-k="next"] .ico { font-size:20px; }
-    /* one on each side of the line number (84px wide), touching it */
-    .ctl [data-k="prev"] { transform:translateX(-66px); }
-    .ctl [data-k="next"] { transform:translateX(66px); }
+    /* one on each side of the line number (64px wide), the arrows 16px from its digits */
+    .ctl [data-k="prev"] { transform:translateX(-50px); }
+    .ctl [data-k="next"] { transform:translateX(50px); }
     .ctl [data-k="replay"], .ctl .primary { grid-row:5; width:100%; min-width:0; height:64px; margin-top:12px; }
     .ctl [data-k="replay"], .ctl [data-k="replay"]:hover { grid-column:1; background:#2c2c2c; }
     .ctl [data-k="replay"] .ico { font-size:28px; }
