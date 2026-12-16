@@ -147,7 +147,19 @@
   .fin .track { width:100%; max-width:560px; }
   .fin .big { display:flex; padding:22px; border-radius:50%; background:#5fd39a; color:#0b2416; font-size:60px; }
   .fin .t { font-size:40px; font-weight:800; line-height:1.1; }
-  @media (prefers-reduced-motion:reduce) { .spin { animation-duration:4s; } }
+  /* the icon of what to do now moves, each in its own way: headphones nod to the sound, the pencil writes, the eye
+     blinks, the speech bubble and the microphone pulse, the tick pops once */
+  .now .i-listen, .art .i-listen { animation:nod 1.2s ease-in-out infinite; }
+  .now .i-write, .art .i-write { animation:scribble .7s ease-in-out infinite; }
+  .now .i-look, .art .i-look { animation:blink 3s ease-in-out infinite; }
+  .now .i-say, .art .i-say, .now .i-mic, .art .i-mic { animation:pulse .9s ease-in-out infinite; }
+  .now .i-tick, .art .i-tick { animation:pop .45s ease-out; }
+  @keyframes nod { 0%, 100% { transform:translateY(0) rotate(0); } 25% { transform:translateY(-2px) rotate(-6deg); } 75% { transform:translateY(-2px) rotate(6deg); } }
+  @keyframes scribble { 0%, 100% { transform:translate(-2px, 1px) rotate(-6deg); } 50% { transform:translate(2px, -1px) rotate(6deg); } }
+  @keyframes blink { 0%, 88%, 100% { transform:scaleY(1); } 93% { transform:scaleY(.1); } }
+  @keyframes pulse { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.18); } }
+  @keyframes pop { 0% { transform:scale(.3); } 70% { transform:scale(1.25); } 100% { transform:scale(1); } }
+  @media (prefers-reduced-motion:reduce) { .spin { animation-duration:4s; } .now .ico, .art .ico { animation:none; } }
 
   /* low screens (TV box, small laptop window): the same column, smaller, to leave the picture free */
   @media (max-height:620px) and (min-aspect-ratio:1/1) {
@@ -275,7 +287,7 @@ const ICONS = {
   back:   '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   grid:   '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
 };
-const icon = k => k === "wait" ? '<span class="spin"></span>' : '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + "</svg>";
+const icon = k => k === "wait" ? '<span class="spin"></span>' : '<svg class="ico i-' + k + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + "</svg>";
 $("bBack").innerHTML = $("bShows").innerHTML = icon("back");
 
 // Lesson progress: red = the share of lines done; in the player (cur given) the dot is the line being played.
