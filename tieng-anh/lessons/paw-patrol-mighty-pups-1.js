@@ -180,9 +180,9 @@ LESSONS.push({
    "t": "and let those people go."
   },
   {
-   "s": 137.55,
+   "s": 137.62,
    "e": 139.36,
-   "t": "Uh, don't worry."
+   "t": "Don't worry."
   },
   {
    "s": 139.44,

@@ -18,7 +18,7 @@
   .lib { max-width:1280px; margin:0 auto; padding:22px 24px 60px; }
   .libhead { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
   .libhead h1 { margin:0; font-size:24px; flex:1; }
-  #bShows { padding:10px; border-radius:50%; font-size:20px; background:#1c1f24; }
+  #bShows { display:flex; flex:none; padding:10px; border-radius:50%; font-size:20px; background:#1c1f24; }
   .libhead input { cursor:text; width:260px; background:#1c1f24; }
   .ico { width:1.25em; height:1.25em; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   /* one kind of card for every video; with only a few videos the cards widen to fill the row */
@@ -40,6 +40,12 @@
   .stars { display:flex; gap:3px; font-size:18px; color:#4a515c; }
   .stars .ico { fill:currentColor; }
   .stars .on { color:#fff; }
+  /* choose by difficulty: one button for each number of stars there is; the chosen one is white */
+  .levels { display:flex; gap:10px; }
+  .levels button { display:flex; align-items:center; gap:4px; padding:8px 14px; border-radius:22px; font-size:18px; font-weight:700; background:#1c1f24; }
+  .levels .ico { fill:currentColor; }
+  .levels [aria-pressed="true"] { background:#fff; color:#111; }
+  .card .from { font-size:16px; color:#b6bcc5; margin-bottom:2px; }
   .empty { color:#9aa1ab; padding:30px 0; }
 
   /* ---------- lesson progress: one bar and a number (library card and player) ---------- */
@@ -146,7 +152,8 @@
   <div class="lib">
     <div class="libhead">
       <button id="bShows" onclick="goHome()" title="All shows (Esc)" aria-label="All shows" hidden></button>
-      <h1 id="heading">English Dictation</h1>
+      <h1 id="heading" hidden></h1>
+      <div class="levels" id="levels" role="group" aria-label="Difficulty"></div>
       <input id="q" type="search" placeholder="Search" aria-label="Search videos" autocomplete="off">
     </div>
     <div class="grid" id="grid"></div>
@@ -198,7 +205,11 @@ function trackHtml(n, done, cur) {
 
 // The launcher calls TVNav.back() on the remote's Back: true = handled here (player -> episodes -> shows),
 // false = let the launcher go back to its home screen.
-window.TVNav = { back() { if (!here()) return false; goHome(); return true; } };
+window.TVNav = { back() {
+  if (here()) { goHome(); return true; }
+  if (level) { setLevel(level); return true; } // first back to all the shows
+  return false;
+} };
 
 // ---------- library ----------
 function statusOf(L) {
@@ -207,31 +218,45 @@ function statusOf(L) {
   return { done, state, at: p.at || 0 };
 }
 const starsHtml = n => '<div class="stars">' + [1, 2, 3, 4, 5].map(i => '<span class="' + (i <= n ? "on" : "") + '">' + icon("star") + "</span>").join("") + "</div>";
-// Two lists in one grid: the shows, then (address "#show/<name>") the episodes of one show.
+// Lists in one grid: the shows, then (address "#show/<name>") the episodes of one show. With a difficulty chosen,
+// the first list is the episodes of that difficulty, from every show.
 const showOf = L => L.show || L.title;
 let show = ""; // the show whose episodes are listed, "" = the list of shows
+let level = 0; // the difficulty chosen, 0 = all
+$("levels").innerHTML = [...new Set(LESSON_INDEX.map(L => L.level))].sort().map(n => '<button data-level="' + n + '" aria-pressed="false" aria-label="Difficulty ' +
+  n + ' of 5">' + n + icon("star") + "</button>").join("");
+function setLevel(n) { // the same one again = all
+  level = level === n ? 0 : n;
+  document.querySelectorAll("[data-level]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.level === level));
+  renderHome();
+}
+document.querySelectorAll("[data-level]").forEach(b => b.onclick = () => setLevel(+b.dataset.level));
 function cardHtml(c, i) {
   return '<button class="card" data-go="' + esc(c.go) + '" aria-label="' + esc(c.label) + '"><div class="thumb">' +
     '<img src="' + esc(thumbUrl(c.L)) + '" alt=""' + (i > 5 ? ' loading="lazy"' : "") + ">" +
     (c.state === "done" ? '<span class="mark ok">' + icon("tick") + "</span>" : c.go_on ? '<span class="mark go">' + icon("play") + "</span>" : "") +
-    '<span class="len">' + c.corner + '</span></div><div class="body"><div class="title">' + esc(c.title) + "</div>" +
+    '<span class="len">' + c.corner + '</span></div><div class="body"><div>' + (c.from ? '<div class="from">' + esc(c.from) + "</div>" : "") + '<div class="title">' + esc(c.title) + "</div></div>" +
     (c.level ? starsHtml(c.level) : "") + trackHtml(c.n, c.done) + "</div></button>";
 }
 function renderHome() {
   const all = LESSON_INDEX.map(L => ({ L, st: statusOf(L) }));
   const latest = (a, b) => b.st.at - a.st.at;
+  const episode = ({ L, st }) => ({ L, go: L.id, title: L.title, state: st.state, corner: L.minutes + " min", level: L.level, n: L.n, done: st.done,
+    label: L.title + ", " + st.done + " of " + L.n + " lines done, difficulty " + L.level + " of 5" });
+  const rank = { going: 0, new: 1, done: 2 }; // started first (the latest on top), then new ones, finished ones last
   let cards;
   if (show) {
     // episodes in their own order; the yellow mark is on the one to go on with
     const eps = all.filter(x => showOf(x.L) === show).sort((a, b) => a.L.title.localeCompare(b.L.title, "en", { numeric: true }));
     const next = eps.filter(x => x.st.state === "going").sort(latest)[0] || eps.find(x => x.st.state === "new");
-    cards = eps.map(({ L, st }) => ({ L, go: L.id, title: L.title, state: st.state, go_on: next && next.L === L, corner: L.minutes + " min",
-      level: L.level, n: L.n, done: st.done, label: L.title + ", " + st.done + " of " + L.n + " lines done, difficulty " + L.level + " of 5" }));
+    cards = eps.map(x => ({ ...episode(x), go_on: x === next }));
+  } else if (level) {
+    cards = all.filter(x => x.L.level === level).sort((a, b) => rank[a.st.state] - rank[b.st.state] || latest(a, b))
+      .map(x => ({ ...episode(x), from: showOf(x.L) !== x.L.title && showOf(x.L), go_on: false }));
+    if (cards[0].state === "going") cards[0].go_on = true;
   } else {
     const shows = new Map();
     all.forEach(x => shows.set(showOf(x.L), [...(shows.get(showOf(x.L)) || []), x]));
-    // started shows first (the latest on top), then new ones, finished ones last
-    const rank = { going: 0, new: 1, done: 2 };
     cards = [...shows].map(([name, eps]) => {
       const n = eps.reduce((s, x) => s + x.L.n, 0), done = eps.reduce((s, x) => s + x.st.done, 0), last = [...eps].sort(latest)[0];
       const state = eps.every(x => x.st.state === "done") ? "done" : eps.some(x => x.st.state !== "new") ? "going" : "new";
@@ -244,23 +269,24 @@ function renderHome() {
     $("q").hidden = ON_TV || !many;
     cards = cards.filter(c => c.title.toLowerCase().includes(q));
   }
-  if (show) $("q").hidden = true;
+  if (show || level) $("q").hidden = true;
+  $("levels").hidden = !!show;
   $("bShows").hidden = !show || ON_TV; // the remote has its own Back key
-  $("heading").textContent = show || "English Dictation";
+  $("heading").textContent = show; $("heading").hidden = !show;
   $("grid").innerHTML = cards.map(cardHtml).join("") || '<div class="empty">No videos found.</div>';
   document.querySelectorAll("#home [data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 }
 $("q").oninput = renderHome;
 
-// arrow keys move between cards (remote control or keyboard): the nearest one on that side,
+// arrow keys move between cards and the difficulty buttons (remote control or keyboard): the nearest one on that side,
 // Left / Right only within the same row
 document.addEventListener("keydown", e => {
   if ($("home").hidden || !e.key.startsWith("Arrow") || document.activeElement === $("q")) return;
-  const items = [...document.querySelectorAll("#home [data-go]")];
+  const items = [...document.querySelectorAll("#home [data-go], #levels:not([hidden]) [data-level]")];
   if (!items.length) return;
   e.preventDefault();
   const now = document.activeElement;
-  if (!items.includes(now)) { items[0].focus(); return; }
+  if (!items.includes(now)) { items.find(x => x.dataset.go).focus(); return; }
   const a = now.getBoundingClientRect(), side = e.key === "ArrowLeft" || e.key === "ArrowRight";
   let best = null, bestD = Infinity;
   items.forEach(el => {

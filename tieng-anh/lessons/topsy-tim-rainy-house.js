@@ -361,8 +361,8 @@ LESSONS.push({
   },
   {
    "s": 282.02,
-   "e": 283.88,
-   "t": "He smells nice and clean, though, Topsy."
+   "e": 284.47,
+   "t": "He smells nice and clean, Topsy, though."
   },
   {
    "s": 286.16,
@@ -475,7 +475,7 @@ LESSONS.push({
    "t": "We need a long ladder."
   },
   {
-   "s": 367.42,
+   "s": 367.82,
    "e": 369.45,
    "t": "But we haven't got a long ladder."
   },
@@ -487,7 +487,7 @@ LESSONS.push({
   {
    "s": 376.73,
    "e": 379.25,
-   "t": "Dad phoned Kerry's dad, Carson."
+   "t": "Dad phones Kerry's dad, Carson."
   },
   {
    "s": 379.83,
@@ -605,8 +605,8 @@ LESSONS.push({
    "t": "I'm just trying to reach it."
   },
   {
-   "s": 462.35,
-   "e": 463.22,
+   "s": 462.39,
+   "e": 463.77,
    "t": "Still dripping, Dad!"
   },
   {
@@ -835,9 +835,9 @@ LESSONS.push({
    "t": "Can you remember what happened to us today?"
   },
   {
-   "s": 603.52,
+   "s": 603.21,
    "e": 606.0,
-   "t": "It's the Topsy and Tim memory game."
+   "t": "This is our Topsy and Tim memory game."
   },
   {
    "s": 606.23,

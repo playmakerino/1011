@@ -277,7 +277,7 @@ LESSONS.push({
   {
    "s": 227.76,
    "e": 229.21,
-   "t": "Where's the wire and everything?"
+   "t": "Wears a wire and everything."
   },
   {
    "s": 229.6,
@@ -302,7 +302,7 @@ LESSONS.push({
   {
    "s": 237.84,
    "e": 239.01,
-   "t": "You guys want to watch a movie?"
+   "t": "You guys wanna watch a movie?"
   }
  ]
 });

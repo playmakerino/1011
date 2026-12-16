@@ -31,9 +31,9 @@ LESSONS.push({
    "t": "I love it!"
   },
   {
-   "s": 42.63,
-   "e": 44.85,
-   "t": "Oh, my hair looks nice!"
+   "s": 42.97,
+   "e": 44.84,
+   "t": "My hair looks nice!"
   },
   {
    "s": 45.08,
@@ -273,7 +273,7 @@ LESSONS.push({
   {
    "s": 225.68,
    "e": 227.23,
-   "t": "The traces stop here."
+   "t": "The trace has stopped here."
   },
   {
    "s": 227.32,

@@ -1,10 +1,20 @@
 const LESSON_INDEX = [
  {
+  "id": "phineas-and-ferb-s1e1b",
+  "show": "Phineas and Ferb",
+  "title": "S1E1b: Candace Loses Her Head",
+  "n": 154,
+  "minutes": 9,
+  "level": 4,
+  "thumb": "phineas-and-ferb-s1e1b.jpg",
+  "added": 1797409937200
+ },
+ {
   "id": "phineas-and-ferb-s1e1",
   "show": "Phineas and Ferb",
-  "title": "S1E1: Rollercoaster",
-  "n": 420,
-  "minutes": 22,
+  "title": "S1E1a: Rollercoaster",
+  "n": 266,
+  "minutes": 13,
   "level": 5,
   "thumb": "https://i.ytimg.com/vi/fLWBx37eKBM/hqdefault.jpg",
   "added": 1797407581810
@@ -25,7 +35,7 @@ const LESSON_INDEX = [
   "title": "Our Stuff",
   "n": 60,
   "minutes": 4,
-  "level": 4,
+  "level": 3,
   "thumb": "https://i.ytimg.com/vi/wfGV0ealIvo/hqdefault.jpg",
   "added": 1797406701788
  },

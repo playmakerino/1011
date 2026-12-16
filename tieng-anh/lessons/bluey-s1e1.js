@@ -41,9 +41,9 @@ LESSONS.push({
    "t": "a little bit of trouble with my piano!"
   },
   {
-   "s": 60.15,
+   "s": 60.55,
    "e": 62.25,
-   "t": "Dad! I want to be the piano."
+   "t": "I want to be the piano."
   },
   {
    "s": 62.25,
@@ -66,8 +66,8 @@ LESSONS.push({
    "t": "You can be the bum bongos!"
   },
   {
-   "s": 82.97,
-   "e": 83.7,
+   "s": 82.11,
+   "e": 84.2,
    "t": "Island rhythms!"
   },
   {
@@ -228,7 +228,7 @@ LESSONS.push({
   {
    "s": 217.54,
    "e": 218.85,
-   "t": "I want to do it."
+   "t": "I wanna do it."
   },
   {
    "s": 218.86,
@@ -248,7 +248,7 @@ LESSONS.push({
   {
    "s": 227.02,
    "e": 228.87,
-   "t": "But Bingo's too slow."
+   "t": "But Bingo is too slow."
   },
   {
    "s": 228.87,
@@ -306,14 +306,14 @@ LESSONS.push({
    "t": "Here, Bingo."
   },
   {
-   "s": 250.47,
+   "s": 250.15,
    "e": 251.95,
    "t": "But stand right back here."
   },
   {
    "s": 251.98,
    "e": 254.09,
-   "t": "That way, you could get a head start."
+   "t": "That way, you can get a head start."
   },
   {
    "s": 254.18,

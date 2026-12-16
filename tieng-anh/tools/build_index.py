@@ -42,7 +42,7 @@ def main():
             "show": L.get("show") or L["title"],
             "title": L["title"],
             "n": len(lines),
-            "minutes": round((lines[-1]["e"] if lines else 0) / 60),
+            "minutes": round((lines[-1]["e"] - (lines[0]["s"] if lines[0]["s"] > 300 else 0)) / 60) if lines else 0,  # a late start: the second story of a video
             "level": level([x["t"] for x in lines]),  # difficulty, 1 to 5 stars, from the words (difficulty.py)
             "thumb": thumbnail(L),
             "added": old.get(L["id"], path.stat().st_mtime_ns // 1_000_000),
