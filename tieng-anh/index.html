@@ -149,16 +149,17 @@
   .fin .t { font-size:40px; font-weight:800; line-height:1.1; }
   /* the icon of what to do now moves, each in its own way: headphones nod to the sound, the pencil writes, the eye
      blinks, the speech bubble and the microphone pulse, the tick pops once */
-  .now .i-listen, .art .i-listen { animation:nod 1.2s ease-in-out infinite; }
+  .now .i-listen, .art .i-listen { animation:nod 1s ease-in-out infinite; }
   .now .i-write, .art .i-write { animation:scribble .7s ease-in-out infinite; }
-  .now .i-look, .art .i-look { animation:blink 3s ease-in-out infinite; }
+  .now .i-look, .art .i-look { animation:blink 1.6s ease-in-out infinite; }
   .now .i-say, .art .i-say, .now .i-mic, .art .i-mic { animation:pulse .9s ease-in-out infinite; }
-  .now .i-tick, .art .i-tick { animation:pop .45s ease-out; }
-  @keyframes nod { 0%, 100% { transform:translateY(0) rotate(0); } 25% { transform:translateY(-2px) rotate(-6deg); } 75% { transform:translateY(-2px) rotate(6deg); } }
-  @keyframes scribble { 0%, 100% { transform:translate(-2px, 1px) rotate(-6deg); } 50% { transform:translate(2px, -1px) rotate(6deg); } }
-  @keyframes blink { 0%, 88%, 100% { transform:scaleY(1); } 93% { transform:scaleY(.1); } }
-  @keyframes pulse { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.18); } }
-  @keyframes pop { 0% { transform:scale(.3); } 70% { transform:scale(1.25); } 100% { transform:scale(1); } }
+  .now .i-tick, .art .i-tick { animation:pop .6s ease-out; }
+  @keyframes nod { 0%, 100% { transform:translateY(0) rotate(0); } 25% { transform:translateY(-5px) rotate(-18deg); } 75% { transform:translateY(-5px) rotate(18deg); } }
+  @keyframes scribble { 0%, 100% { transform:translate(-6px, 3px) rotate(-14deg); } 25% { transform:translate(0, -3px) rotate(4deg); }
+                        50% { transform:translate(6px, 3px) rotate(14deg); } 75% { transform:translate(0, -3px) rotate(-4deg); } }
+  @keyframes blink { 0%, 60%, 76%, 100% { transform:scale(1); } 66%, 70% { transform:scale(1.2, .05); } 30% { transform:scale(1.2); } }
+  @keyframes pulse { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.4); } }
+  @keyframes pop { 0% { transform:scale(.2) rotate(-30deg); } 60% { transform:scale(1.6) rotate(8deg); } 100% { transform:scale(1) rotate(0); } }
   @media (prefers-reduced-motion:reduce) { .spin { animation-duration:4s; } .now .ico, .art .ico { animation:none; } }
 
   /* low screens (TV box, small laptop window): the same column, smaller, to leave the picture free */
