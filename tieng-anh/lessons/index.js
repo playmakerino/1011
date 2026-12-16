@@ -36,7 +36,7 @@ const LESSON_INDEX = [
   "n": 188,
   "minutes": 11,
   "level": 3,
-  "thumb": "https://i.ytimg.com/vi/Yu9US85tWcY/hqdefault.jpg",
+  "thumb": "topsy-tim-strange-beds.jpg",
   "added": 1797410679271
  },
  {
@@ -46,7 +46,7 @@ const LESSON_INDEX = [
   "n": 199,
   "minutes": 11,
   "level": 2,
-  "thumb": "https://i.ytimg.com/vi/3zy56b8MCOY/hqdefault.jpg",
+  "thumb": "topsy-tim-double-playdate.jpg",
   "added": 1797410675100
  },
  {
@@ -76,7 +76,7 @@ const LESSON_INDEX = [
   "n": 178,
   "minutes": 11,
   "level": 2,
-  "thumb": "https://i.ytimg.com/vi/zWGoTHvjDRc/hqdefault.jpg",
+  "thumb": "topsy-tim-rainy-house.jpg",
   "added": 1797396847764
  },
  {

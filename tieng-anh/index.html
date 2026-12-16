@@ -15,40 +15,65 @@
 
   /* ---------- library ---------- */
   #home { min-height:100%; background:#101215; overflow:auto; }
-  .lib { max-width:1280px; margin:0 auto; padding:22px 24px 60px; }
-  .libhead { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
-  .libhead h1 { margin:0; font-size:24px; flex:1; }
-  #bShows { display:flex; flex:none; padding:10px; border-radius:50%; font-size:20px; background:#1c1f24; }
-  .libhead input { cursor:text; width:260px; background:#1c1f24; }
+  .lib { max-width:1280px; margin:0 auto; padding:22px 28px 60px; }
   .ico { width:1.25em; height:1.25em; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-  /* one kind of card for every video; the number of columns depends only on the screen, not on how many cards there are */
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap:20px; }
-  .card { display:flex; flex-direction:column; text-align:left; padding:0; background:#1a1d22; border:3px solid transparent; border-radius:16px;
-          overflow:hidden; transition:transform .12s; }
-  .card:hover, .card:focus-visible { border-color:#fff; background:#23272e; outline:none; }
-  .card:focus-visible { transform:scale(1.02); }
-  .card { scroll-margin:24px; }
-  .thumb { position:relative; width:100%; aspect-ratio:16/9; background:#000; }
-  .thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .thumb .mark { position:absolute; left:12px; bottom:12px; display:flex; padding:11px; border-radius:50%; font-size:24px; }
-  .mark.go { background:#ffd84d; color:#111; }
-  .mark.ok { background:#5fd39a; color:#0b2416; }
-  .thumb .len { position:absolute; right:12px; bottom:12px; background:rgba(0,0,0,.75); font-size:15px; padding:2px 8px; border-radius:6px; }
-  .card .body { flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:12px; width:100%; padding:14px 16px 14px; }
-  .card .title { font-size:20px; font-weight:700; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  /* difficulty: 1 to 5 stars */
-  .stars { display:flex; gap:3px; font-size:18px; color:#4a515c; }
-  .stars .ico { fill:currentColor; }
-  .stars .on { color:#fff; }
-  /* choose by difficulty: one button for each number of stars there is; the chosen one is white */
-  .levels { display:flex; gap:10px; }
-  .levels button { display:flex; align-items:center; gap:4px; padding:8px 14px; border-radius:22px; font-size:18px; font-weight:700; background:#1c1f24; }
-  .levels .ico { fill:currentColor; }
+  .s .ico { fill:currentColor; } /* filled stars */
+  .pic { position:relative; display:block; aspect-ratio:16/9; overflow:hidden; border-radius:12px; background:#000; }
+  .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .bar { display:block; height:8px; border-radius:4px; background:rgba(255,255,255,.28); overflow:hidden; }
+  .bar i { display:block; height:100%; background:#5fd39a; }
+  /* the episode to go on with: the only episode on the first screen */
+  .resume { display:flex; align-items:center; gap:22px; padding:14px; border-radius:20px; background:#1d2127; margin-bottom:26px; }
+  .resume .pic { width:210px; flex:none; }
+  .resume .text { flex:1; min-width:0; }
+  .resume .name { font-size:25px; font-weight:800; line-height:1.2; }
+  .resume .prog { display:flex; align-items:center; gap:12px; max-width:380px; margin-top:12px; font-weight:700; }
+  .resume .bar { flex:1; }
+  .resume button { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:58px; margin-right:10px; padding:0 28px 0 22px;
+                   border:0; border-radius:14px; background:#ffd84d; color:#111; font-size:21px; font-weight:800; white-space:nowrap; }
+  .resume button:hover { background:#ffe27a; }
+  .from { font-size:16px; color:#b6bcc5; }
+  /* the five difficulties; one without any video yet is dimmed */
+  .lvs { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:14px; margin-bottom:28px; }
+  .lvs button { display:flex; align-items:center; justify-content:space-between; padding:13px 18px; border:0; border-radius:16px; background:#1d2127; }
+  .lvs button:hover { background:#2a2f37; }
+  .lvs button:disabled { opacity:.4; cursor:default; background:#1d2127; }
+  .lvs b { display:flex; align-items:center; gap:4px; font-size:28px; line-height:1; }
+  .lvs b .ico { width:.85em; height:.85em; }
+  .lvs small { font-size:16px; color:#b6bcc5; white-space:nowrap; }
+  #q { display:block; cursor:text; width:260px; margin-bottom:22px; background:#1c1f24; }
+  /* top of a list of episodes: back, the show or the difficulty, and in a show a choice of difficulty */
+  .libhead { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
+  .libhead h1 { display:flex; align-items:center; gap:5px; margin:0; font-size:30px; line-height:1.2; }
+  .libhead h1 .ico { width:.9em; height:.9em; }
+  #bShows { display:flex; flex:none; padding:11px; border:0; border-radius:50%; font-size:20px; background:#262b32; }
+  /* one button for each difficulty the show has; the chosen one is white */
+  .levels { display:flex; gap:8px; margin-left:auto; }
+  .levels button { display:flex; align-items:center; gap:4px; padding:8px 14px; border-radius:22px; font-weight:700; background:#1c1f24; }
   .levels [aria-pressed="true"] { background:#fff; color:#111; }
-  .card .from { font-size:16px; color:#b6bcc5; margin-bottom:2px; }
+  /* one kind of card for shows and episodes; the number of columns depends only on the screen, not on how many cards there are */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:24px 20px; align-items:start; }
+  .card { display:block; width:100%; padding:0; border:0; border-radius:12px; background:none; text-align:left; scroll-margin:24px; }
+  .card:hover { background:none; }
+  .card:hover .pic { box-shadow:0 0 0 3px rgba(255,255,255,.55); }
+  #home .card:focus-visible { outline:none; }
+  .card:focus-visible .pic { box-shadow:0 0 0 4px #fff; }
+  .pic .ok { position:absolute; right:8px; top:8px; display:flex; padding:5px; border-radius:50%; background:#5fd39a; color:#0b2416; font-size:17px; }
+  .pic .go { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; padding:13px; border-radius:50%; background:#ffd84d; color:#111; font-size:24px; }
+  .pic .bar { position:absolute; left:8px; right:8px; bottom:8px; height:6px; background:rgba(0,0,0,.65); }
+  .card .cap { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:9px; font-size:20px; font-weight:700; line-height:1.3; }
+  .card .cap small { font-size:16px; font-weight:400; color:#b6bcc5; white-space:nowrap; }
+  .card .from { display:block; margin-top:8px; font-size:15px; }
+  .card .title { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:9px; font-size:18px; font-weight:700; line-height:1.3; }
+  .card .from + .title { margin-top:0; }
+  .meta { display:flex; align-items:center; gap:12px; margin-top:5px; font-size:16px; color:#b6bcc5; white-space:nowrap; }
+  /* difficulty: 1 to 5 stars */
+  .stars { display:flex; gap:1px; font-size:14px; color:#4a515c; }
+  .stars .ico { display:block; }
+  .stars .on { color:#fff; }
   .empty { color:#9aa1ab; padding:30px 0; }
 
-  /* ---------- lesson progress: one bar and a number (library card and player) ---------- */
+  /* ---------- lesson progress: one bar and a number (player) ---------- */
   .track { display:flex; align-items:center; gap:10px; }
   .track .rail { position:relative; flex:1; height:10px; border-radius:5px; background:rgba(255,255,255,.28); }
   .track .rail i { display:block; height:100%; border-radius:5px; background:#5fd39a; }
@@ -105,10 +130,18 @@
   .band.fin { top:0; justify-content:center; gap:24px; background:rgba(0,0,0,.88); }
   .fin .big { display:flex; padding:22px; border-radius:50%; background:#5fd39a; color:#0b2416; font-size:60px; }
   .fin .t { font-size:40px; font-weight:800; line-height:1.1; }
-  @media (prefers-reduced-motion:reduce) { .spin { animation-duration:4s; } .card { transition:none; } }
+  @media (prefers-reduced-motion:reduce) { .spin { animation-duration:4s; } }
 
   /* low screens (TV box, small laptop window): the same column, smaller, to leave the picture free */
   @media (max-height:620px) and (min-aspect-ratio:1/1) {
+    .lib { padding-top:14px; }
+    .resume { padding:10px; margin-bottom:16px; }
+    .resume .pic { width:150px; }
+    .resume .name { font-size:22px; }
+    .resume .prog { margin-top:7px; }
+    .lvs { margin-bottom:16px; }
+    .grid { grid-template-columns:repeat(auto-fill, minmax(205px, 1fr)); gap:18px 16px; }
+    .card .cap { margin-top:6px; font-size:18px; }
     .band { padding:26px 20px 8px; gap:8px; }
     .band::before { height:260px; }
     .now { height:40px; font-size:22px; padding:0 18px; }
@@ -120,9 +153,24 @@
 
   /* ---------- phone (or any tall, narrow window): video on top, instructions below it, nothing over the picture ---------- */
   @media (max-width:700px), (max-aspect-ratio:1/1) {
-    .lib { padding:16px 14px 40px; }
-    .libhead h1 { font-size:22px; }
-    .libhead input { width:100%; }
+    .lib { padding:14px 14px 40px; }
+    .resume { flex-wrap:wrap; gap:12px 14px; padding:12px; margin-bottom:20px; }
+    .resume .pic { width:130px; }
+    .resume .from { font-size:15px; }
+    .resume .name { font-size:19px; }
+    .resume .prog { gap:8px; margin-top:8px; font-size:15px; }
+    .resume button { width:100%; height:52px; margin:0; }
+    .lvs { gap:7px; margin-bottom:22px; }
+    .lvs button { flex-direction:column; justify-content:flex-start; gap:6px; padding:12px 2px 9px; }
+    .lvs b { font-size:23px; }
+    .lvs small { font-size:15px; }
+    #q { width:100%; }
+    .libhead h1 { font-size:24px; }
+    .levels { width:100%; margin:0; }
+    .grid { grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:20px 14px; }
+    .card .cap { display:block; font-size:17px; }
+    .card .cap small { display:block; font-size:15px; }
+    .card .title { font-size:16px; }
     #player { display:flex; flex-direction:column; overflow:auto; }
     #bBack { top:8px; left:8px; padding:9px; }
     #yt { position:relative; inset:auto; width:100%; aspect-ratio:16/9; flex:none; }
@@ -150,11 +198,15 @@
 <body>
 <section id="home">
   <div class="lib">
-    <div class="libhead">
-      <button id="bShows" onclick="goHome()" title="All shows (Esc)" aria-label="All shows" hidden></button>
-      <h1 id="heading" hidden></h1>
-      <div class="levels" id="levels" role="group" aria-label="Difficulty"></div>
-      <input id="q" type="search" placeholder="Search" aria-label="Search videos" autocomplete="off">
+    <div id="first">
+      <div id="resume"></div>
+      <div class="lvs" id="lvs" role="group" aria-label="Difficulty"></div>
+      <input id="q" type="search" placeholder="Search" aria-label="Search shows" autocomplete="off">
+    </div>
+    <div class="libhead" id="libhead">
+      <button id="bShows" onclick="goHome()" title="Back (Esc)" aria-label="Back"></button>
+      <h1 id="heading" class="s"></h1>
+      <div class="levels s" id="levels" role="group" aria-label="Difficulty"></div>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -203,10 +255,10 @@ function trackHtml(n, done, cur) {
     (cur === undefined ? "</span><b>" + pct + "%</b>" : '<em style="left:' + cur / n * 100 + '%"></em></span><b>' + (cur + 1) + "<small>/ " + n + "</small></b>") + "</div>";
 }
 
-// The launcher calls TVNav.back() on the remote's Back: true = handled here (player -> episodes -> shows),
+// The launcher calls TVNav.back() on the remote's Back: true = handled here (player -> episodes -> first screen),
 // false = let the launcher go back to its home screen.
 window.TVNav = { back() {
-  if (level && !$("home").hidden) { setLevel(level); return true; } // first back to the whole list
+  if (pick && !$("home").hidden) { setPick(pick); return true; } // first back to all the episodes of the show
   if (here()) { goHome(); return true; }
   return false;
 } };
@@ -217,69 +269,79 @@ function statusOf(L) {
   const state = done >= L.n ? "done" : (p.at || p.cur ? "going" : "new");
   return { done, state, at: p.at || 0 };
 }
-const starsHtml = n => '<div class="stars">' + [1, 2, 3, 4, 5].map(i => '<span class="' + (i <= n ? "on" : "") + '">' + icon("star") + "</span>").join("") + "</div>";
-// Lists in one grid: the shows, then (address "#show/<name>") the episodes of one show. With a difficulty chosen,
-// the first list is the episodes of that difficulty, from every show.
+const starsHtml = n => '<span class="stars s">' + [1, 2, 3, 4, 5].map(i => '<span class="' + (i <= n ? "on" : "") + '">' + icon("star") + "</span>").join("") + "</span>";
+// The first screen: the episode to go on with, the five difficulties, the shows. No other episodes there: they come
+// after choosing a show (address "#show/<name>") or a difficulty ("#level/<number>").
 const showOf = L => L.show || L.title;
-let show = ""; // the show whose episodes are listed, "" = the list of shows
-let level = 0; // the difficulty chosen, 0 = all
-// one button for each difficulty in the list shown: every video, or the episodes of one show
-function renderLevels() {
-  const ns = [...new Set(LESSON_INDEX.filter(L => !show || showOf(L) === show).map(L => L.level))].sort();
-  $("levels").innerHTML = ns.length < 2 ? "" : ns.map(n => '<button data-level="' + n + '" aria-pressed="' + (n === level) + '" aria-label="Difficulty ' +
-    n + ' of 5">' + n + icon("star") + "</button>").join("");
-  $("levels").hidden = ns.length < 2;
-  document.querySelectorAll("[data-level]").forEach(b => b.onclick = () => setLevel(+b.dataset.level));
-}
-function setLevel(n) { // the same one again = all
-  level = level === n ? 0 : n;
-  document.querySelectorAll("[data-level]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.level === level));
+let show = ""; // the show whose episodes are listed
+let level = 0; // or the difficulty whose episodes are listed; neither = the first screen
+let pick = 0;  // in a show: only the episodes of this difficulty, 0 = all
+const latest = (a, b) => b.st.at - a.st.at;
+const byEpisode = (a, b) => showOf(a.L).localeCompare(showOf(b.L)) || a.L.title.localeCompare(b.L.title, "en", { numeric: true });
+const rank = { going: 0, new: 1, done: 2 }; // started first (the latest on top), then new ones, finished ones last
+const barHtml = x => '<span class="bar"><i style="width:' + x.st.done / x.L.n * 100 + '%"></i></span>';
+const countOf = eps => eps.filter(x => x.st.state === "done").length + " / " + eps.length;
+const imgHtml = (L, i) => '<img src="' + esc(thumbUrl(L)) + '" alt=""' + (i > 7 ? ' loading="lazy"' : "") + ">";
+const TICK = '<span class="ok">' + icon("tick") + "</span>";
+
+function setPick(n) { // the same one again = all
+  pick = pick === n ? 0 : n;
   renderHome();
+  const b = document.querySelector('[data-pick="' + n + '"]');
+  if (b) b.focus();
 }
-function cardHtml(c, i) {
-  return '<button class="card" data-go="' + esc(c.go) + '" aria-label="' + esc(c.label) + '"><div class="thumb">' +
-    '<img src="' + esc(thumbUrl(c.L)) + '" alt=""' + (i > 5 ? ' loading="lazy"' : "") + ">" +
-    (c.state === "done" ? '<span class="mark ok">' + icon("tick") + "</span>" : c.go_on ? '<span class="mark go">' + icon("play") + "</span>" : "") +
-    '<span class="len">' + c.corner + '</span></div><div class="body"><div>' + (c.from ? '<div class="from">' + esc(c.from) + "</div>" : "") + '<div class="title">' + esc(c.title) + "</div></div>" +
-    (c.level ? starsHtml(c.level) : "") + trackHtml(c.n, c.done) + "</div></button>";
+function episodeHtml(x, i, next) {
+  const { L, st } = x;
+  return '<button class="card" data-go="' + esc(L.id) + '"' + (x === next ? " data-next" : "") + ' aria-label="' +
+    esc((show ? "" : showOf(L) + ", ") + L.title + ", " + st.done + " of " + L.n + " lines done, difficulty " + L.level + " of 5") +
+    '"><span class="pic">' + imgHtml(L, i) + (st.state === "done" ? TICK : "") + (st.state === "going" ? barHtml(x) : "") +
+    (x === next ? '<span class="go">' + icon("play") + "</span>" : "") + "</span>" +
+    (show ? "" : '<span class="from">' + esc(showOf(L)) + " · " + L.minutes + " min</span>") + '<span class="title">' + esc(L.title) + "</span>" +
+    (show ? '<span class="meta">' + starsHtml(L.level) + L.minutes + " min</span>" : "") + "</button>";
+}
+function renderFirst(all) {
+  const on = all.filter(x => x.st.state === "going").sort(latest)[0];
+  $("resume").innerHTML = !on ? "" : '<div class="resume"><span class="pic">' + imgHtml(on.L, 0) + '</span><div class="text">' +
+    (showOf(on.L) !== on.L.title ? '<div class="from">' + esc(showOf(on.L)) + "</div>" : "") + '<div class="name">' + esc(on.L.title) +
+    '</div><div class="prog">' + barHtml(on) + Math.floor(on.st.done / on.L.n * 100) + '%</div></div><button data-go="' + esc(on.L.id) + '" data-next>' +
+    icon("play") + "Continue</button></div>";
+  $("lvs").innerHTML = [1, 2, 3, 4, 5].map(n => {
+    const eps = all.filter(x => x.L.level === n);
+    return '<button data-go="level/' + n + '"' + (eps.length ? "" : " disabled") + ' aria-label="Difficulty ' + n + " of 5, " + countOf(eps) +
+      ' episodes done"><b class="s">' + n + icon("star") + "</b><small>" + (eps.length ? countOf(eps) : "0") + "</small></button>";
+  }).join("");
+  const shows = new Map();
+  all.forEach(x => shows.set(showOf(x.L), [...(shows.get(showOf(x.L)) || []), x]));
+  let cards = [...shows].map(([name, eps]) => {
+    const last = [...eps].sort(latest)[0];
+    return { name, eps, at: last.st.at, L: last.L, state: eps.every(x => x.st.state === "done") ? "done" : eps.some(x => x.st.state !== "new") ? "going" : "new" };
+  }).sort((a, b) => rank[a.state] - rank[b.state] || b.at - a.at);
+  // search only once the list is too long to see at a glance
+  const many = cards.length > 8 && !ON_TV, q = many ? $("q").value.trim().toLowerCase() : "";
+  $("q").hidden = !many;
+  cards = cards.filter(c => c.name.toLowerCase().includes(q));
+  return cards.map((c, i) => '<button class="card" data-go="' + esc("show/" + c.name) + '" aria-label="' + esc(c.name + ", " + countOf(c.eps) + " episodes done") +
+    '"><span class="pic">' + imgHtml(c.L, i) + (c.state === "done" ? TICK : "") + '</span><span class="cap">' + esc(c.name) + "<small>" + countOf(c.eps) + "</small></span></button>").join("");
+}
+function renderEpisodes(all) {
+  let eps = all.filter(x => show ? showOf(x.L) === show : x.L.level === level).sort(byEpisode);
+  $("heading").innerHTML = show ? esc(show) : level + icon("star");
+  // a choice of difficulty, where the show has more than one
+  const ns = show ? [...new Set(eps.map(x => x.L.level))].sort() : [];
+  $("levels").hidden = ns.length < 2;
+  $("levels").innerHTML = ns.map(n => '<button data-pick="' + n + '" aria-pressed="' + (n === pick) + '" aria-label="Difficulty ' + n + ' of 5">' + n + icon("star") + "</button>").join("");
+  document.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => setPick(+b.dataset.pick));
+  if (pick) eps = eps.filter(x => x.L.level === pick);
+  // the episodes of a show stay in their own order
+  if (!show) eps.sort((a, b) => rank[a.st.state] - rank[b.st.state] || latest(a, b) || byEpisode(a, b));
+  const next = eps.filter(x => x.st.state === "going").sort(latest)[0] || eps.find(x => x.st.state === "new"); // the one to go on with
+  return eps.map((x, i) => episodeHtml(x, i, next)).join("");
 }
 function renderHome() {
-  const all = LESSON_INDEX.map(L => ({ L, st: statusOf(L) }));
-  const latest = (a, b) => b.st.at - a.st.at;
-  const episode = ({ L, st }) => ({ L, go: L.id, title: L.title, state: st.state, corner: L.minutes + " min", level: L.level, n: L.n, done: st.done,
-    label: L.title + ", " + st.done + " of " + L.n + " lines done, difficulty " + L.level + " of 5" });
-  const rank = { going: 0, new: 1, done: 2 }; // started first (the latest on top), then new ones, finished ones last
-  let cards;
-  if (show) {
-    // episodes in their own order; the yellow mark is on the one to go on with
-    const eps = all.filter(x => showOf(x.L) === show && (!level || x.L.level === level)).sort((a, b) => a.L.title.localeCompare(b.L.title, "en", { numeric: true }));
-    const next = eps.filter(x => x.st.state === "going").sort(latest)[0] || eps.find(x => x.st.state === "new");
-    cards = eps.map(x => ({ ...episode(x), go_on: x === next }));
-  } else if (level) {
-    // started first (the latest on top), then new ones, finished ones last; inside each: by show, then episode order
-    cards = all.filter(x => x.L.level === level).sort((a, b) => rank[a.st.state] - rank[b.st.state] || latest(a, b) ||
-        showOf(a.L).localeCompare(showOf(b.L)) || a.L.title.localeCompare(b.L.title, "en", { numeric: true }))
-      .map(x => ({ ...episode(x), from: showOf(x.L) !== x.L.title && showOf(x.L), go_on: false }));
-    if (cards[0].state === "going") cards[0].go_on = true;
-  } else {
-    const shows = new Map();
-    all.forEach(x => shows.set(showOf(x.L), [...(shows.get(showOf(x.L)) || []), x]));
-    cards = [...shows].map(([name, eps]) => {
-      const n = eps.reduce((s, x) => s + x.L.n, 0), done = eps.reduce((s, x) => s + x.st.done, 0), last = [...eps].sort(latest)[0];
-      const state = eps.every(x => x.st.state === "done") ? "done" : eps.some(x => x.st.state !== "new") ? "going" : "new";
-      return { L: last.L, at: last.st.at, go: "show/" + name, title: name, state, n, done, corner: eps.length + (eps.length > 1 ? " episodes" : " episode"),
-        label: name + ", " + eps.length + (eps.length > 1 ? " episodes" : " episode") + ", " + Math.floor(done / n * 100) + "% done" };
-    }).sort((a, b) => rank[a.state] - rank[b.state] || b.at - a.at);
-    if (cards[0] && cards[0].state === "going") cards[0].go_on = true;
-    // search only once the list is too long to see at a glance
-    const many = cards.length > 8, q = many ? $("q").value.trim().toLowerCase() : "";
-    $("q").hidden = ON_TV || !many;
-    cards = cards.filter(c => c.title.toLowerCase().includes(q));
-  }
-  if (show || level) $("q").hidden = true;
-  $("bShows").hidden = !show || ON_TV; // the remote has its own Back key
-  $("heading").textContent = show; $("heading").hidden = !show;
-  $("grid").innerHTML = cards.map(cardHtml).join("") || '<div class="empty">No videos found.</div>';
+  const all = LESSON_INDEX.map(L => ({ L, st: statusOf(L) })), first = !show && !level;
+  $("first").hidden = !first; $("libhead").hidden = first;
+  $("bShows").hidden = ON_TV; // the remote has its own Back key
+  $("grid").innerHTML = (first ? renderFirst(all) : renderEpisodes(all)) || '<div class="empty">No shows found.</div>';
   document.querySelectorAll("#home [data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 }
 $("q").oninput = renderHome;
@@ -288,11 +350,11 @@ $("q").oninput = renderHome;
 // Left / Right only within the same row
 document.addEventListener("keydown", e => {
   if ($("home").hidden || !e.key.startsWith("Arrow") || document.activeElement === $("q")) return;
-  const items = [...document.querySelectorAll("#home [data-go], #levels:not([hidden]) [data-level]")];
+  const items = [...document.querySelectorAll("#home [data-go]:not(:disabled), #home [data-pick]")].filter(x => x.offsetParent);
   if (!items.length) return;
   e.preventDefault();
   const now = document.activeElement;
-  if (!items.includes(now)) { items.find(x => x.dataset.go).focus(); return; }
+  if (!items.includes(now)) { (items.find(x => "next" in x.dataset) || items.find(x => x.dataset.go)).focus(); return; }
   const a = now.getBoundingClientRect(), side = e.key === "ArrowLeft" || e.key === "ArrowRight";
   let best = null, bestD = Infinity;
   items.forEach(el => {
@@ -304,11 +366,13 @@ document.addEventListener("keydown", e => {
     const d = gap + (side ? 0 : 2 * Math.max(0, b.left - a.right, a.left - b.right));
     if (d < bestD) { best = el; bestD = d; }
   });
+  // the Continue button is at the far right: Down goes to the start of what is below it
+  if (e.key === "ArrowDown" && now.parentNode.className === "resume") best = document.querySelector("#lvs button:not(:disabled)");
   if (best) { best.focus(); best.scrollIntoView({ block: "nearest" }); }
 });
 
 // ---------- screens ----------
-// shows -> episodes -> player. Going back is a real step back in the history when the page before is the one wanted:
+// first screen -> episodes -> player. Going back is a real step back in the history when the page before is the one wanted:
 // otherwise the remote's Back would open the lesson again instead of leaving to the TV's home screen.
 const here = () => decodeURIComponent(location.hash.slice(1));
 let trail = []; // addresses opened from the lists, the current one last
@@ -335,17 +399,17 @@ function route() {
     else trail.length = trail.indexOf(at) + 1; // the browser's own Back was used
     Dictation.close();
     $("player").hidden = true; $("home").hidden = false;
-    const name = at.startsWith("show/") ? at.slice(5) : "";
+    const name = at.startsWith("show/") ? at.slice(5) : "", n = at.startsWith("level/") ? +at.slice(6) : 0;
     const was = show;
     show = LESSON_INDEX.some(x => showOf(x) === name) ? name : "";
-    if (show !== was) level = 0; // a difficulty chosen in one list is not kept in the next
-    renderLevels();
-    document.title = show || "English Dictation";
+    level = LESSON_INDEX.some(x => x.level === n) ? n : 0;
+    if (show !== was) pick = 0; // a difficulty chosen in one show is not kept in the next
+    document.title = show || (level ? "Difficulty " + level : "English Dictation");
     renderHome();
     window.scrollTo(0, 0);
     // ready for the remote or the keyboard; a touch screen has no use for a selected card
-    const cards = [...document.querySelectorAll("#home [data-go]")];
-    const first = cards.find(b => b.dataset.go === lastGo) || cards.find(b => b.querySelector(".mark.go")) || cards[0];
+    const cards = [...document.querySelectorAll("#home [data-go]:not(:disabled)")].filter(x => x.offsetParent);
+    const first = cards.find(b => b.dataset.go === lastGo) || cards.find(b => "next" in b.dataset) || cards[0];
     if (first && (ON_TV || !matchMedia("(hover:none)").matches)) first.focus();
   }
 }
