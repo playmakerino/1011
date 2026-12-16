@@ -130,7 +130,8 @@
   .now .bar-fill { position:absolute; left:0; top:0; bottom:0; background:rgba(255,255,255,.28); }
   .now.rec .bar-fill { background:#d63a32; }
   .now.good .ico { color:#5fd39a; }
-  .act.mic .ico { color:#ff6b61; }
+  .act.mic.on { background:#d63a32; } /* recording on */
+  .act.mic.on:hover { background:#e0504a; }
   .off { visibility:hidden; }
   .act.off { visibility:visible; opacity:.35; cursor:default; } /* a button not usable at the moment: dimmed, not clickable */
   .act.off:hover { background:rgba(0,0,0,.35); }
@@ -473,7 +474,8 @@ Dictation.start($("yt"), s => {
       '<div class="glass pill now' + (s.error && s.phase === "loading" ? " off" : "") + (timed ? " timed" : "") + (s.phase === "recording" ? " rec" : s.phase === "done" ? " good" : "") + '">' +
         (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div>" +
       '<div class="side r">' + btn("replay", "circle" + (stepDone ? "" : " off"), "replay()", "replay", "", "Replay") +
-      (ON_TV ? "" : btn("record", "circle mic" + (s.phase === "done" ? "" : " off"), "record()", "mic", "", "Record your voice")) + // the TV has no microphone
+      // recording on or off (on: the turn to speak is recorded and played back); the TV has no microphone
+      (ON_TV ? "" : btn("record", "circle mic" + (s.rec ? " on" : ""), "toggleRec()", "mic", "", s.rec ? "Recording on" : "Recording off")) +
       btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", c.primary + (s.phase === "blocked" ? "" : icon("next")), c.primary) +
       "</div></div>";
   }

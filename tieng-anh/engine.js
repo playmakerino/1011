@@ -11,7 +11,7 @@
 //              "write"     step 1, line finished, learner writes on paper
 //              "check"     step 2, answer shown
 //              "yourturn"  step 3, learner says the line (progress 0..1)
-//              "recording" step 3, recording the learner (progress 0..1)
+//              "recording" step 3, the learner's turn while recording is on (progress 0..1)
 //              "playback"  step 3, playing the learner's recording
 //              "done"      step 3 finished
 //              "finished"  the last line of the lesson is done
@@ -150,7 +150,7 @@
   function emit(progressOnly) {
     const L = lesson.lines[cur];
     render({ progressOnly: !!progressOnly, lesson, cur, n: lesson.lines.length,
-             step, phase, progress, error, text: step === 1 ? null : L.t });
+             step, phase, progress, error, rec: recOn, text: step === 1 ? null : L.t });
   }
   function set(p, prog) { phase = p; progress = prog || 0; emit(); }
   // The learner's recording in progress: { stream, rec, audio, dead }. Moving on at any moment drops it:
@@ -202,7 +202,36 @@
   function runStep(lead) {
     if (step === 1) playLine(() => set("write"), lead && cur > 0 ? lesson.lines[cur - 1].e : undefined);
     else if (step === 2) { stopAll(); set("check"); }
-    else playLine(() => countdown("yourturn", Math.max(1500, lineMs() * 1.5), () => { save(true); set("done"); }));
+    else playLine(yourTurn);
+  }
+
+  // Step 3, the learner's turn: said once. With recording on it is recorded at the same time, then their voice plays
+  // back, then the line again; without (or with no microphone) only the time is counted down.
+  let recOn = localStorage.getItem("ta:rec") === "1";
+  const plainTurn = () => countdown("yourturn", Math.max(1500, lineMs() * 1.5), () => { save(true); set("done"); });
+  async function yourTurn() {
+    if (!recOn) { plainTurn(); return; }
+    const ask = micAsk;
+    set("recording", 0);
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { if (ask === micAsk) { error = "Microphone not available."; plainTurn(); } return; }
+    if (ask !== micAsk) { stream.getTracks().forEach(t => t.stop()); return; } // the learner moved on meanwhile
+    error = "";
+    const chunks = [], rec = new MediaRecorder(stream), v = voice = { stream, rec, audio: null, dead: false };
+    rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = () => {
+      if (v.dead) return;
+      stream.getTracks().forEach(t => t.stop());
+      save(true);
+      const original = () => { if (!v.dead) playLine(() => set("done")); };
+      v.audio = new Audio(URL.createObjectURL(new Blob(chunks)));
+      v.audio.onended = original;
+      set("playback");
+      v.audio.play().catch(original);
+    };
+    rec.start();
+    countdown("recording", Math.max(2000, lineMs() * 1.5 + 800), () => rec.stop());
   }
 
   // What to tell the learner right now: icon (a name in the page's ICONS), two or three words, label of the main button.
@@ -304,28 +333,7 @@
         else D.nextLine();
       }
     },
-    async record() {
-      if (phase !== "done") return;
-      stopAll();
-      const ask = micAsk;
-      let stream;
-      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-      catch (e) { if (ask === micAsk) { error = "Microphone not available."; emit(); } return; }
-      if (ask !== micAsk) { stream.getTracks().forEach(t => t.stop()); return; } // the learner moved on meanwhile
-      error = "";
-      const chunks = [], rec = new MediaRecorder(stream), v = voice = { stream, rec, audio: null, dead: false };
-      rec.ondataavailable = e => chunks.push(e.data);
-      rec.onstop = () => {
-        if (v.dead) return;
-        stream.getTracks().forEach(t => t.stop());
-        const original = () => { if (!v.dead) playLine(() => set("done")); };
-        v.audio = new Audio(URL.createObjectURL(new Blob(chunks)));
-        v.audio.onended = original;
-        set("playback");
-        v.audio.play().catch(original);
-      };
-      rec.start();
-      countdown("recording", Math.max(2000, lineMs() * 1.5 + 800), () => rec.stop());
-    },
+    // The record button: on = the learner's turn in step 3 is recorded, then plays back (kept between visits).
+    toggleRec() { recOn = !recOn; localStorage.setItem("ta:rec", recOn ? "1" : "0"); emit(); },
   };
 })();
