@@ -22,6 +22,9 @@
   function ytSource(host) {
     let p = null, apiP = null, ready = false, onReady = null, onFail = null, state = -1;
     let lastT = 0, lastAt = 0, waitPlay = null;
+    // A pause asked for takes effect a little later (a phone can run on 0.5 s into the next line): how much later
+    // is measured at every stop at a line's end, kept between visits, and the next stop is asked for that much earlier.
+    let lag = Math.min(1, +localStorage.getItem("ta:lag") || 0), stopAsked = null;
     const YT_ERR = { 2: "bad video id", 5: "cannot play in this player", 100: "video removed or private",
                      101: "the owner does not allow embedding", 150: "the owner does not allow embedding" };
     const api = () => apiP || (apiP = new Promise((ok, no) => {
@@ -34,6 +37,10 @@
     function onState(e) {
       state = e.data;
       if (state === 5 && !ready) { ready = true; onReady && onReady(); }      // cued (second video onwards)
+      if (state === 2 && stopAsked !== null) {
+        const over = p.getCurrentTime() - stopAsked; stopAsked = null;
+        if (over >= 0 && over < 2) { lag = Math.min(1, lag * 0.5 + over * 0.5); localStorage.setItem("ta:lag", lag.toFixed(3)); }
+      }
       if (state === 1) {
         lastT = p.getCurrentTime(); lastAt = performance.now(); noCaptions();
         if (waitPlay) { const w = waitPlay; waitPlay = null; clearInterval(w.timer); w.ok(); }
@@ -79,7 +86,7 @@
         if (t !== lastT) { lastT = t; lastAt = now; }
         return state === 1 ? lastT + Math.min(0.5, (now - lastAt) / 1000) : t;
       },
-      seek(t) { p.seekTo(t, true); lastT = t; lastAt = performance.now(); },
+      seek(t) { stopAsked = null; p.seekTo(t, true); lastT = t; lastAt = performance.now(); },
       // Resolves when the video really plays. Rejects (= sound blocked, needs a click) if it is still not playing
       // or loading after 3 s; while YouTube buffers or shows an ad it keeps waiting.
       play() {
@@ -94,6 +101,9 @@
           }, 300) };
         });
       },
+      lag: () => lag,
+      // stop at the end of a line: also measures how late the pause comes
+      stop() { if (p && ready && state === 1) stopAsked = this.time(); this.pause(); },
       pause() { if (waitPlay) { clearInterval(waitPlay.timer); waitPlay = null; } if (p && ready) p.pauseVideo(); },
       show(on) { host.hidden = !on; if (!on && p && ready) p.pauseVideo(); },
     };
@@ -153,7 +163,7 @@
       if (playLine.token !== me) return;          // another line was started meanwhile
       const tick = () => {
         const t = src.time();
-        if (t >= L.e) { src.pause(); after(); return; }
+        if (t >= L.e - src.lag()) { src.stop(); after(); return; }
         progress = Math.max(0, Math.min(1, (t - L.s) / (L.e - L.s))); emit(progress > 0);
         raf = requestAnimationFrame(tick);
       };
