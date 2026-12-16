@@ -183,7 +183,7 @@ const LESSON_INDEX = [
   "id": "topsy-tim-strange-beds",
   "show": "Topsy and Tim",
   "title": "S1E2: Strange Beds",
-  "n": 188,
+  "n": 190,
   "minutes": 11,
   "level": 3,
   "thumb": "topsy-tim-strange-beds.jpg",

@@ -32,30 +32,30 @@ LESSONS.push({
   {
    "s": 79.98,
    "e": 82.37,
-   "t": "Oh, silly me, how could I forget?"
+   "t": "Oh, yes, silly me, how could I forget?"
   },
   {
    "s": 83.83,
    "e": 85.89,
-   "t": "No, no, the other way around."
+   "t": "No, no, the other way round."
   },
   {
    "s": 85.89,
    "e": 86.78,
-   "t": "Oh, the other way around."
+   "t": "Oh, the other way round."
   },
   {
    "s": 86.78,
    "e": 88.8,
-   "t": "You mean Topsy and Tim."
+   "t": "You mean Topsy and Tim,"
   },
   {
    "s": 88.8,
-   "e": 90.05,
-   "t": "That way around, you mean?"
+   "e": 89.5,
+   "t": "That way round?"
   },
   {
-   "s": 90.21,
+   "s": 90.12,
    "e": 91.17,
    "t": "That's not what you meant, was it?"
   },
@@ -271,26 +271,26 @@ LESSONS.push({
   },
   {
    "s": 165.51,
-   "e": 166.69,
+   "e": 166.66,
    "t": "No, I'm afraid I'm gonna have to come back"
   },
   {
-   "s": 166.69,
-   "e": 167.11,
+   "s": 166.66,
+   "e": 167.09,
    "t": "in the morning"
   },
   {
-   "s": 167.11,
+   "s": 167.09,
    "e": 168.86,
    "t": "and give the ceiling another coat of paint."
   },
   {
    "s": 168.86,
-   "e": 170.47,
+   "e": 170.43,
    "t": "Oh, so the twins can't sleep"
   },
   {
-   "s": 170.47,
+   "s": 170.43,
    "e": 171.37,
    "t": "in here tonight then?"
   },
@@ -467,7 +467,7 @@ LESSONS.push({
   {
    "s": 259.62,
    "e": 260.52,
-   "t": "Aren't you comfy?"
+   "t": "You comfy?"
   },
   {
    "s": 262.4,
@@ -615,7 +615,17 @@ LESSONS.push({
    "t": "I've got Little Moon Bunny."
   },
   {
-   "s": 370.05,
+   "s": 360.62,
+   "e": 363.75,
+   "t": "I'm getting Eddy Teddy and Doctor Sausage Dog."
+  },
+  {
+   "s": 368.32,
+   "e": 370.0,
+   "t": "And I've got your books, twins."
+  },
+  {
+   "s": 370.04,
    "e": 370.96,
    "t": "Thank you."
   },
@@ -635,7 +645,7 @@ LESSONS.push({
    "t": "There's two of them."
   },
   {
-   "s": 396.01,
+   "s": 396.9,
    "e": 398.54,
    "t": "No, no, they're eating me up."
   },
@@ -672,7 +682,7 @@ LESSONS.push({
   {
    "s": 411.83,
    "e": 412.44,
-   "t": "Go and get him."
+   "t": "Go on, get him."
   },
   {
    "s": 412.44,
@@ -851,11 +861,11 @@ LESSONS.push({
   },
   {
    "s": 530.07,
-   "e": 530.35,
+   "e": 530.51,
    "t": "This one?"
   },
   {
-   "s": 530.35,
+   "s": 530.51,
    "e": 530.8,
    "t": "This one."
   },
@@ -870,9 +880,9 @@ LESSONS.push({
    "t": "Okay, twintastic Tim and twintabulous Topsy."
   },
   {
-   "s": 539.67,
-   "e": 541.54,
-   "t": "What was that?"
+   "s": 538.05,
+   "e": 541.35,
+   "t": "\"And that,\" said Mummy, \"was that!\""
   },
   {
    "s": 553.13,
