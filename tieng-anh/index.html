@@ -75,14 +75,13 @@
   .stars .on { color:#fff; }
   .empty { color:#9aa1ab; padding:30px 0; }
 
-  /* ---------- lesson progress: one bar and a number (player) ---------- */
-  .track { display:flex; align-items:center; gap:10px; }
-  .track .rail { position:relative; flex:1; height:10px; border-radius:5px; background:rgba(255,255,255,.28); }
-  .track .rail i { display:block; height:100%; border-radius:5px; background:#f00; }
-  .track .rail em { position:absolute; top:50%; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%;
-                    background:#fff; border:3px solid #111; }
-  .track b { font-size:20px; white-space:nowrap; min-width:46px; text-align:right; }
-  .track small { font-size:.8em; font-weight:600; color:#aaa; margin-left:5px; }
+  /* ---------- lesson progress: a thin red bar (red = lines done, dot = the line now) ---------- */
+  .rail { position:relative; display:block; height:5px; background:rgba(255,255,255,.3); }
+  .rail i { position:absolute; left:0; top:0; bottom:0; background:#f00; }
+  .rail em { position:absolute; top:50%; width:15px; height:15px; margin:-7.5px 0 0 -7.5px; border-radius:50%; background:#f00; }
+  .track { display:flex; align-items:center; gap:14px; }
+  .track .rail { flex:1; }
+  .track b { font-size:20px; font-weight:500; white-space:nowrap; }
 
   /* ---------- player ---------- */
   #player { position:fixed; inset:0; overflow:hidden; background:#000; }
@@ -99,43 +98,42 @@
     height:calc(min(100vh, 56.25vw) * (var(--cover-bottom, 1) - var(--cover-top, 1))); background:#000; pointer-events:none; }
   #bBack { position:absolute; top:16px; left:16px; z-index:3; display:flex; padding:12px; border-radius:50%; font-size:20px; background:rgba(0,0,0,.55); }
   .tv #bBack { display:none; } /* the remote has its own Back key */
-  /* Everything else is one centred column, built up from the bottom edge: progress, buttons, what to do now. These three
-     have a fixed height, so they never move. The sentence (or an error) is on top, the only part that grows, upwards.
-     Looks like YouTube's own player: round see-through dark pieces, the sentence on a dark box per line like YouTube's
-     captions, a thin red bar. White = where the focus is, red = recording your voice. */
-  .band { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:50px 24px 14px; display:flex; flex-direction:column; align-items:center; gap:12px; }
-  .now { position:relative; overflow:hidden; display:flex; align-items:center; gap:12px; height:52px; flex:none; padding:0 24px; border-radius:26px; white-space:nowrap;
-         font-size:28px; font-weight:500; line-height:1.3; background:rgba(0,0,0,.35); backdrop-filter:blur(12px); }
-  .now > * { position:relative; }
-  .now .bar-fill { position:absolute; left:0; top:0; bottom:0; background:rgba(255,255,255,.28); }
-  .now.rec .bar-fill { background:#d63a32; }
+  /* Laid out like YouTube's own player, along the bottom edge: the sentence where YouTube puts its captions (a dark box
+     per line), the progress bar across the whole width, then one row of controls: line before / after, the line number,
+     what to do now, and at the right replay and record (one piece) and the main button. Round see-through dark pieces;
+     white = where the focus is, red = recording your voice. */
+  .band { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:0 28px 22px; display:flex; flex-direction:column; }
   .stage { display:contents; } /* a box of its own only on the phone */
   .art { display:none; }
-  .answer { text-align:center; font-size:38px; line-height:1.55; font-weight:400; max-width:1100px; padding:0 18px; }
+  .answer { align-self:center; text-align:center; font-size:38px; line-height:1.55; max-width:1300px; margin-bottom:30px; }
   .answer span { background:rgba(8,8,8,.75); padding:0 .25em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .err { align-self:center; display:flex; align-items:center; gap:10px; margin-bottom:30px; padding:8px 22px; border-radius:999px; font-weight:600; background:rgba(0,0,0,.6); }
   .spin { width:1em; height:1em; border-radius:50%; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; animation:spin 1s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
-  .row { display:flex; align-items:center; justify-content:center; gap:12px; }
-  .act { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:60px; min-width:60px; padding:0 14px; font-size:20px;
-         font-weight:500; border:0; border-radius:999px; white-space:nowrap; background:rgba(0,0,0,.35); backdrop-filter:blur(12px); }
+  .ctl { display:flex; align-items:center; gap:12px; margin-top:14px; }
+  .glass { background:rgba(0,0,0,.35); backdrop-filter:blur(12px); }
+  .act, .pill { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:60px; padding:0 24px; border:0; border-radius:999px;
+                font-size:22px; font-weight:500; white-space:nowrap; }
+  .act { background:rgba(0,0,0,.35); backdrop-filter:blur(12px); }
   .act:hover { background:rgba(40,40,40,.6); }
-  .act .ico { font-size:22px; }
-  /* bottom line: moving through the lesson (line before / after) around the progress bar */
-  .nav { display:flex; align-items:center; gap:8px; width:100%; max-width:700px; }
-  .nav .act { height:46px; width:46px; min-width:46px; padding:0; }
-  .act.primary { padding:0 26px; min-width:200px; }
-  .off { visibility:hidden; }
-  .band .track { flex:1; padding:4px 18px; border-radius:999px; background:rgba(0,0,0,.35); backdrop-filter:blur(12px); }
-  .band .track .rail { height:5px; background:rgba(255,255,255,.3); }
-  .band .track .rail i { background:#f00; }
-  .band .track .rail em { width:15px; height:15px; margin:-7.5px 0 0 -7.5px; background:#f00; border:0; }
-  .band .track b { font-weight:500; }
-  .fin .track { flex:none; width:100%; max-width:560px; }
-  .act.mic .ico { color:#ff6b61; }
+  .act .ico { font-size:24px; }
+  .act.circle { width:60px; padding:0; }
+  .act.primary { padding:0 18px 0 28px; }
+  .pill { position:relative; overflow:hidden; flex:none; }
+  .pill > * { position:relative; }
+  .pill small { margin-left:-4px; font-size:.85em; color:#ddd; }
+  .now .bar-fill { position:absolute; left:0; top:0; bottom:0; background:rgba(255,255,255,.28); }
+  .now.rec .bar-fill { background:#d63a32; }
   .now.good .ico { color:#5fd39a; }
-  .err { display:flex; align-items:center; gap:10px; font-weight:600; }
+  .spacer { flex:1; }
+  .group { display:flex; border-radius:999px; }
+  .group .act { background:none; backdrop-filter:none; }
+  .act.mic .ico { color:#ff6b61; }
+  .off { visibility:hidden; }
   /* end of the lesson */
-  .band.fin { top:0; justify-content:center; gap:24px; background:rgba(0,0,0,.88); }
+  .row { display:flex; align-items:center; justify-content:center; gap:12px; }
+  .band.fin { top:0; align-items:center; justify-content:center; gap:24px; padding:24px; background:rgba(0,0,0,.88); }
+  .fin .track { width:100%; max-width:560px; }
   .fin .big { display:flex; padding:22px; border-radius:50%; background:#5fd39a; color:#0b2416; font-size:60px; }
   .fin .t { font-size:40px; font-weight:800; line-height:1.1; }
   @media (prefers-reduced-motion:reduce) { .spin { animation-duration:4s; } }
@@ -150,11 +148,14 @@
     .lvs { margin-bottom:16px; }
     .grid { grid-template-columns:repeat(auto-fill, minmax(205px, 1fr)); gap:18px 16px; }
     .card .cap { margin-top:6px; font-size:18px; }
-    .band { padding:26px 20px 8px; gap:8px; }
-    .now { height:40px; font-size:22px; padding:0 18px; }
+    .band { padding:0 20px 14px; }
+    .answer, .err { margin-bottom:18px; }
     .answer { font-size:28px; }
-    .act { height:46px; font-size:18px; }
-    .nav .act { height:36px; width:36px; min-width:36px; }
+    .ctl { gap:10px; margin-top:10px; }
+    .act, .pill { height:44px; padding:0 18px; font-size:18px; }
+    .act .ico { font-size:20px; }
+    .act.circle { width:44px; }
+    .act.primary { padding:0 12px 0 20px; }
     .band.fin { gap:16px; }
   }
 
@@ -185,21 +186,23 @@
     #yt::after { left:calc(100% * var(--cover-left, 0)); width:calc(100% * (var(--cover-right, 1) - var(--cover-left, 0))); top:calc(100% * var(--cover-top, 1));
       height:calc(100% * (var(--cover-bottom, 1) - var(--cover-top, 1))); }
     .band { position:static; flex:1; background:#000; padding:12px; }
-    /* the space between video and buttons is one card: what to do on top, the sentence (or a large icon) in the middle */
-    .stage { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; padding:14px 12px; border-radius:18px; background:#1a1d22; }
-    .stage .now { order:-1; }
-    .stage .now:not(.timed):not(.good) > :first-child { display:none; } /* its icon is the large one */
+    /* the space between video and controls is one card: the sentence (or a large icon) in the middle */
+    .stage { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; margin-bottom:12px; padding:14px 12px; border-radius:18px; background:#1a1d22; }
     .art { display:flex; margin:auto; font-size:88px; color:#59616d; }
     .art .spin { border-width:8px; }
     .stage .answer, .stage .err { margin:auto 0; }
-    .band.fin { position:fixed; inset:0; justify-content:center; }
-    .now { font-size:24px; }
-    .answer { font-size:30px; padding:0; }
+    .answer { font-size:30px; }
+    /* what to do now gets a line of its own above the buttons; the main button takes the free width */
+    .ctl { flex-wrap:wrap; gap:8px; }
+    .ctl .now { order:-1; width:100%; }
+    .ctl .now:not(.timed):not(.good) > :first-child { display:none; } /* its icon is the large one */
+    .ctl .spacer, .ctl .off:not(.primary) { display:none; }
+    .act, .pill { height:48px; padding:0 14px; font-size:18px; }
+    .act.circle { width:48px; }
+    .act.primary { flex:1; min-width:0; padding:0 8px 0 16px; }
+    .band.fin { position:fixed; inset:0; }
     .row { width:100%; gap:6px; }
-    .act { min-width:48px; padding:0 8px; }
-    .act.primary { flex:1; min-width:0; padding:0 10px; }
     .fin .act { flex:1; }
-    .row .off:not(.primary) { display:none; } /* the main button takes the free width */
   }
 </style>
 </head>
@@ -255,14 +258,12 @@ const ICONS = {
 const icon = k => k === "wait" ? '<span class="spin"></span>' : '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + "</svg>";
 $("bBack").innerHTML = $("bShows").innerHTML = icon("back");
 
-// Lesson progress: green = the share of lines done. In the player (cur given) the white dot and the number are the
-// line being played, so they follow every line change; elsewhere the number is the share done.
-function trackHtml(n, done, cur) {
-  const pct = Math.floor(done / n * 100);
-  return '<div class="track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct +
-    '"><span class="rail"><i style="width:' + done / n * 100 + '%"></i>' +
-    (cur === undefined ? "</span><b>" + pct + "%</b>" : '<em style="left:' + cur / n * 100 + '%"></em></span><b>' + (cur + 1) + "<small>/ " + n + "</small></b>") + "</div>";
+// Lesson progress: red = the share of lines done; in the player (cur given) the dot is the line being played.
+function railHtml(n, done, cur) {
+  return '<span class="rail" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+    Math.floor(done / n * 100) + '"><i style="width:' + done / n * 100 + '%"></i>' + (cur === undefined ? "" : '<em style="left:' + cur / n * 100 + '%"></em>') + "</span>";
 }
+const trackHtml = (n, done) => '<div class="track">' + railHtml(n, done) + "<b>" + Math.floor(done / n * 100) + "%</b></div>";
 
 // The launcher calls TVNav.back() on the remote's Back: true = handled here (player -> episodes -> first screen),
 // false = let the launcher go back to its home screen.
@@ -446,17 +447,20 @@ Dictation.start($("yt"), s => {
     const timed = s.phase === "yourturn" || s.phase === "recording"; // only the learner's own time is counted down
     const noMain = s.phase === "loading" || (s.phase === "playing" && s.step === 1);
     const stepDone = ["write", "check", "done"].includes(s.phase); // nothing is playing, waiting for the learner
+    const extra = (stepDone ? btn("replay", "circle", "replay()", "replay", "", "Replay") : "") +
+      (s.phase === "done" && !ON_TV ? btn("record", "circle mic", "record()", "mic", "", "Record your voice") : "");
     band.innerHTML = '<div class="stage">' + (s.error ? '<div class="err" role="alert">' + icon("warn") + esc(s.error) + "</div>" : "") +
-      (s.text ? '<div class="answer"><span>' + esc(s.text) + "</span></div>" : s.error ? "" : '<div class="art">' + icon(c.icon) + "</div>") +
-      '<div class="now' + (s.error && s.phase === "loading" ? " off" : "") + (timed ? " timed" : "") + (s.phase === "recording" ? " rec" : s.phase === "done" ? " good" : "") + '">' +
-        (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div></div>" +
-      '<div class="row">' +
-      btn("replay", stepDone ? "" : "off", "replay()", "replay", "", "Replay") +
-      btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", c.primary, c.primary) +
-      btn("record", "mic" + (s.phase === "done" && !ON_TV ? "" : " off"), "record()", "mic", "", "Record your voice") + "</div>" +
-      '<div class="nav">' + btn("prev", s.cur === 0 ? "off" : "", "prevLine()", "prev", "", "Previous line") +
-      trackHtml(s.n, done, s.cur) +
-      btn("next", s.cur === s.n - 1 ? "off" : "", "nextLine()", "next", "", "Next line") + "</div>";
+      (s.text ? '<div class="answer"><span>' + esc(s.text) + "</span></div>" : s.error ? "" : '<div class="art">' + icon(c.icon) + "</div>") + "</div>" +
+      railHtml(s.n, done, s.cur) +
+      '<div class="ctl">' +
+      btn("prev", "circle" + (s.cur === 0 ? " off" : ""), "prevLine()", "prev", "", "Previous line") +
+      btn("next", "circle" + (s.cur === s.n - 1 ? " off" : ""), "nextLine()", "next", "", "Next line") +
+      '<div class="glass pill">' + (s.cur + 1) + "<small>/ " + s.n + "</small></div>" +
+      '<div class="glass pill now' + (s.error && s.phase === "loading" ? " off" : "") + (timed ? " timed" : "") + (s.phase === "recording" ? " rec" : s.phase === "done" ? " good" : "") + '">' +
+        (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div>" +
+      '<span class="spacer"></span>' + (extra ? '<div class="glass group">' + extra + "</div>" : "") +
+      btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", c.primary + (s.phase === "blocked" ? "" : icon("next")), c.primary) +
+      "</div>";
   }
   const again = keep && band.querySelector('[data-k="' + keep + '"]:not(.off)'); if (again) again.focus();
 });
