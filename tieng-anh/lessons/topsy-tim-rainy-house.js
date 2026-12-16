@@ -20,9 +20,9 @@ LESSONS.push({
    "t": "Quickly, Topsy!"
   },
   {
-   "s": 71.75,
+   "s": 71.5,
    "e": 73.59,
-   "t": "Coming as fast as I can!"
+   "t": "I'm coming as fast as I can!"
   },
   {
    "s": 75.78,
@@ -170,9 +170,9 @@ LESSONS.push({
    "t": "and now he's all wet."
   },
   {
-   "s": 139.65,
+   "s": 139.24,
    "e": 142.03,
-   "t": "Help me dry Little Moon Bunny, please, Mummy."
+   "t": "Will you help me dry Little Moon Bunny, please, Mummy?"
   },
   {
    "s": 142.06,
@@ -198,6 +198,26 @@ LESSONS.push({
    "s": 147.27,
    "e": 148.65,
    "t": "through the roof can be dirty."
+  },
+  {
+   "s": 149.42,
+   "e": 150.98,
+   "t": "Please will you help me put him in the washing machine?"
+  },
+  {
+   "s": 150.98,
+   "e": 152.93,
+   "t": "Yeah, he can have a nice ride."
+  },
+  {
+   "s": 153.18,
+   "e": 154.3,
+   "t": "Come on."
+  },
+  {
+   "s": 154.52,
+   "e": 155.89,
+   "t": "After you, good girl."
   },
   {
    "s": 161.94,
@@ -241,11 +261,11 @@ LESSONS.push({
   },
   {
    "s": 194.12,
-   "e": 195.39,
+   "e": 195.4,
    "t": "Her mummy's dropping her off"
   },
   {
-   "s": 195.39,
+   "s": 195.4,
    "e": 196.51,
    "t": "for a play date."
   },
@@ -298,6 +318,11 @@ LESSONS.push({
    "s": 223.18,
    "e": 224.43,
    "t": "I'm ready for it."
+  },
+  {
+   "s": 228.94,
+   "e": 230.25,
+   "t": "Where's Topsy?"
   },
   {
    "s": 231.2,
@@ -405,6 +430,11 @@ LESSONS.push({
    "t": "Hello, gang!"
   },
   {
+   "s": 316.14,
+   "e": 321.17,
+   "t": "What a lot of rain!"
+  },
+  {
    "s": 328.1,
    "e": 329.63,
    "t": "Where's this leak then?"
@@ -435,9 +465,9 @@ LESSONS.push({
    "t": "Ah, well done, Tim."
   },
   {
-   "s": 349.9,
+   "s": 349.1,
    "e": 351.21,
-   "t": "Let's have a look out here."
+   "t": "Now, let's have a look out here."
   },
   {
    "s": 353.1,
@@ -502,7 +532,7 @@ LESSONS.push({
   {
    "s": 384.09,
    "e": 387.06,
-   "t": "Look, there's Carson and his long ladder."
+   "t": "Look, it's Carson and his long ladder."
   },
   {
    "s": 387.55,
@@ -585,6 +615,11 @@ LESSONS.push({
    "t": "I can see the tile that's slipped."
   },
   {
+   "s": 448.85,
+   "e": 451.88,
+   "t": "Dad can see the tile that's slipped, Carson."
+  },
+  {
    "s": 451.99,
    "e": 453.06,
    "t": "Can you fix it?"
@@ -658,6 +693,11 @@ LESSONS.push({
    "s": 496.61,
    "e": 497.92,
    "t": "Did I hear a cheer?"
+  },
+  {
+   "s": 498.13,
+   "e": 500.44,
+   "t": "Yes, we fixed the roof, Mummy."
   },
   {
    "s": 500.73,
@@ -771,7 +811,7 @@ LESSONS.push({
   },
   {
    "s": 556.65,
-   "e": 557.85,
+   "e": 559.27,
    "t": "from this house to a different house?"
   },
   {
@@ -823,6 +863,11 @@ LESSONS.push({
    "s": 582.55,
    "e": 583.46,
    "t": "Come on!"
+  },
+  {
+   "s": 583.99,
+   "e": 587.08,
+   "t": "\"And that,\" said Dad, \"was that.\""
   },
   {
    "s": 597.69,

@@ -100,6 +100,11 @@ LESSONS.push({
    "t": "I'm gonna get you."
   },
   {
+   "s": 59.86,
+   "e": 61.42,
+   "t": "Can't catch me."
+  },
+  {
    "s": 71.12,
    "e": 73.32,
    "t": "Hongbi, I'm hungry."
@@ -423,6 +428,16 @@ LESSONS.push({
    "s": 275.65,
    "e": 277.55,
    "t": "We've seen each other before, right?"
+  },
+  {
+   "s": 277.72,
+   "e": 279.6,
+   "t": "I'm Hongbi. And I'm Hongshi."
+  },
+  {
+   "s": 280.72,
+   "e": 282.83,
+   "t": "I'm Wooly."
   },
   {
    "s": 285.68,

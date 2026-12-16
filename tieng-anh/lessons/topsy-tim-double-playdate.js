@@ -71,11 +71,11 @@ LESSONS.push({
   },
   {
    "s": 96.58,
-   "e": 97.14,
+   "e": 97.08,
    "t": "Brilliant."
   },
   {
-   "s": 97.01,
+   "s": 97.08,
    "e": 97.87,
    "t": "Off you go."
   },
@@ -221,12 +221,12 @@ LESSONS.push({
   },
   {
    "s": 172.12,
-   "e": 172.93,
+   "e": 173.31,
    "t": "I'll be back about five."
   },
   {
    "s": 173.34,
-   "e": 173.93,
+   "e": 174.18,
    "t": "Is that okay, Joy?"
   },
   {
@@ -237,7 +237,7 @@ LESSONS.push({
   {
    "s": 174.98,
    "e": 175.87,
-   "t": "I'll see you later, Elaine."
+   "t": "See you later, Elaine."
   },
   {
    "s": 183.14,
@@ -512,7 +512,7 @@ LESSONS.push({
   {
    "s": 327.96,
    "e": 329.83,
-   "t": "I'm going to take this one."
+   "t": "I'm gonna take this one."
   },
   {
    "s": 331.0,
@@ -537,7 +537,7 @@ LESSONS.push({
   {
    "s": 340.68,
    "e": 341.71,
-   "t": "Okay, I'll go after you."
+   "t": "Okay, I'm driving to you."
   },
   {
    "s": 344.62,
@@ -570,9 +570,9 @@ LESSONS.push({
    "t": "It just needs charging."
   },
   {
-   "s": 359.48,
+   "s": 359.52,
    "e": 361.01,
-   "t": "That'll take ages."
+   "t": "Tony, it's ages."
   },
   {
    "s": 361.01,
@@ -795,9 +795,9 @@ LESSONS.push({
    "t": "It's home time."
   },
   {
-   "s": 475.16,
+   "s": 474.57,
    "e": 477.21,
-   "t": "Please, I want to stay a bit longer."
+   "t": "Mum, please can I just stay a bit longer?"
   },
   {
    "s": 480.94,
@@ -916,13 +916,8 @@ LESSONS.push({
   },
   {
    "s": 536.06,
-   "e": 537.59,
-   "t": "And that's when Mummy..."
-  },
-  {
-   "s": 537.8,
-   "e": 538.67,
-   "t": "What was that?"
+   "e": 538.9,
+   "t": "\"And that,\" said Mummy, \"was that.\""
   },
   {
    "s": 547.52,

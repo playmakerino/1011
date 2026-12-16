@@ -240,6 +240,11 @@ LESSONS.push({
    "t": "I hear you loud and clear, Ryder."
   },
   {
+   "s": 168.9,
+   "e": 170.59,
+   "t": "Green means glow!"
+  },
+  {
    "s": 174.72,
    "e": 177.29,
    "t": "Green means no go for you, Harold."
@@ -283,6 +288,11 @@ LESSONS.push({
    "s": 214.32,
    "e": 216.29,
    "t": "to blast Harold's sound system."
+  },
+  {
+   "s": 216.48,
+   "e": 217.57,
+   "t": "On it, Ryder!"
   },
   {
    "s": 248.59,

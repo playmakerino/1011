@@ -120,9 +120,19 @@ LESSONS.push({
    "t": "Santa comes quietly when we're sleeping, and Oof."
   },
   {
+   "s": 73.76,
+   "e": 75.39,
+   "t": "It's a burglar!"
+  },
+  {
    "s": 76.36,
    "e": 79.12,
    "t": "No, no, uh, uh, I'm not a burglar."
+  },
+  {
+   "s": 79.18,
+   "e": 80.45,
+   "t": "I'm Santa."
   },
   {
    "s": 81.87,

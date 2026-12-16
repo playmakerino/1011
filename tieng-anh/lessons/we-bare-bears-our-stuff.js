@@ -225,6 +225,16 @@ LESSONS.push({
    "t": "we do it together."
   },
   {
+   "s": 179.2,
+   "e": 182.11,
+   "t": "I repeat, do not jump all at once."
+  },
+  {
+   "s": 209.16,
+   "e": 210.49,
+   "t": "Is this your bag?"
+  },
+  {
    "s": 211.46,
    "e": 213.51,
    "t": "My phone! My wallet!"
