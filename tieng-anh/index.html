@@ -256,7 +256,9 @@ function renderHome() {
     const next = eps.filter(x => x.st.state === "going").sort(latest)[0] || eps.find(x => x.st.state === "new");
     cards = eps.map(x => ({ ...episode(x), go_on: x === next }));
   } else if (level) {
-    cards = all.filter(x => x.L.level === level).sort((a, b) => rank[a.st.state] - rank[b.st.state] || latest(a, b))
+    // started first (the latest on top), then new ones, finished ones last; inside each: by show, then episode order
+    cards = all.filter(x => x.L.level === level).sort((a, b) => rank[a.st.state] - rank[b.st.state] || latest(a, b) ||
+        showOf(a.L).localeCompare(showOf(b.L)) || a.L.title.localeCompare(b.L.title, "en", { numeric: true }))
       .map(x => ({ ...episode(x), from: showOf(x.L) !== x.L.title && showOf(x.L), go_on: false }));
     if (cards[0].state === "going") cards[0].go_on = true;
   } else {
