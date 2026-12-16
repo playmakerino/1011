@@ -5,7 +5,7 @@ const LESSON_INDEX = [
   "title": "S1E3: Best Friend",
   "n": 62,
   "minutes": 5,
-  "level": 3,
+  "level": 2,
   "thumb": "https://i.ytimg.com/vi/E2MPOr2g0zg/hqdefault.jpg",
   "added": 1797411457131
  },
@@ -15,7 +15,7 @@ const LESSON_INDEX = [
   "title": "S1E2: Mr Dinosaur Is Lost",
   "n": 76,
   "minutes": 5,
-  "level": 2,
+  "level": 1,
   "thumb": "https://i.ytimg.com/vi/tvd7t9dYOr4/hqdefault.jpg",
   "added": 1797411424108
  },
@@ -65,7 +65,7 @@ const LESSON_INDEX = [
   "title": "S1E1a: Rollercoaster",
   "n": 266,
   "minutes": 13,
-  "level": 5,
+  "level": 4,
   "thumb": "https://i.ytimg.com/vi/fLWBx37eKBM/hqdefault.jpg",
   "added": 1797407581810
  },

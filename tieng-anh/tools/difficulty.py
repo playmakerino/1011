@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 COMMON = set((HERE / "common_words.txt").read_text(encoding="utf-8").split())
 STEPS = (0.08, 0.16, 0.24, 0.34)   # under 8% hard words: 1 star ... 34% and more: 5 stars
-SOUND = re.compile(r"^(?:a+r*g*h+|g+r+|h*m+|o+h+|u+h+|h+u+h+|n+|y|w+o+w+|yaha|unh|(?:ha)+|(?:la)+|bum(?:da)?|ding|dongs?|blub|beep)$")
+SOUND = re.compile(r"^(?:a+r*g*h+|g+r+|h*m+|o+h+|u+h+|h+u+h+|n+|y|w+o+w+|yaha|unh|(?:ha)+|(?:la)+|bum(?:da)?|ding|dongs?|blub|beep|e+w+|(?:ho)+|e+k+|whe+|h[ae]+h|u+m+|o+p+)$")
 
 
 def is_common(w):
@@ -31,6 +31,7 @@ def hard_words(texts):
     words, names, lower = set(), set(), set()
     for t in texts:
         t = re.sub(r"\b(Mr|Mrs|Ms|Dr)\.", r"\1", t.replace("’", "'"))
+        t = re.sub(r"\b([A-Z][a-z]*)([a-z])-\2([a-z]+)\b", r"\1\2\3", t)   # a name called out long: Geo-orge -> George
         for m in re.finditer(r"[A-Za-z]+(?:'[a-z]+)?", t):
             w = m.group()
             first = not re.search(r"[A-Za-z][^.!?]*$", t[:m.start()])  # first word of a sentence: its capital says nothing
