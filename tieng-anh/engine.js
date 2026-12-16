@@ -27,10 +27,7 @@
     let lag = Math.min(1, +localStorage.getItem("ta:lag") || 0), stopAsked = null, stopWait = 0;
     // On an iPhone or iPad the sound runs on about half a second after YouTube says the video stopped (measured on an
     // iPhone: stopped at 35.70 by YouTube's time, heard up to about 36.25), and nothing in the page can see it. The same
-    // half second is used on the TV box (the launcher's WebView, "TVApp" in its user agent) and on computers (a laptop
-    // needed it too). Only Android phones and tablets are left at 0: not tried there yet.
-    const UA = navigator.userAgent;
-    const EARLY = /TVApp/.test(UA) || !/Android/.test(UA) ? 0.5 : 0;
+    // half second is used everywhere (TV box and laptop needed it too).
     const YT_ERR = { 2: "bad video id", 5: "cannot play in this player", 100: "video removed or private",
                      101: "the owner does not allow embedding", 150: "the owner does not allow embedding" };
     const api = () => apiP || (apiP = new Promise((ok, no) => {
@@ -117,7 +114,7 @@
           }, 300) };
         });
       },
-      lag: () => lag + EARLY,
+      lag: () => lag + 0.5,
       // stop at the end of a line: also measures how late the pause comes
       stop() { if (p && ready && state === 1) stopAsked = this.time(); this.pause(); },
       pause() { if (waitPlay) { clearInterval(waitPlay.timer); waitPlay = null; } if (p && ready) p.pauseVideo(); },
