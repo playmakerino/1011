@@ -23,7 +23,7 @@ const LESSON_INDEX = [
   "id": "peppa-pig-s1e1",
   "show": "Peppa Pig",
   "title": "S1E1: Muddy Puddles",
-  "n": 55,
+  "n": 53,
   "minutes": 5,
   "level": 1,
   "thumb": "https://i.ytimg.com/vi/QFdLgfy63cc/hqdefault.jpg",

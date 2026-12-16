@@ -19,16 +19,6 @@
   window.LESSONS = [];   // lessons/<id>.js files push themselves here when loaded
 
   // ---------- YouTube: load(lesson, onReady, onError), time(), seek(t), play() -> Promise, pause(), show(on) ----------
-  // Debug line (bottom of the screen) until stopping on time is confirmed on the phone: line end, time the stop was
-  // asked at, time the video really stopped, the delay learnt, how often YouTube reports the time.
-  const dbg = { gap: 0, last: "" };
-  function showDbg(text) {
-    let d = document.getElementById("dbg");
-    if (!d) { d = document.createElement("div"); d.id = "dbg";
-      d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;font:12px monospace;color:#9aa;background:#000c;padding:2px 6px;pointer-events:none";
-      document.body.appendChild(d); }
-    d.textContent = "v5 " + text;
-  }
   function ytSource(host) {
     let p = null, apiP = null, ready = false, onReady = null, onFail = null, state = -1;
     let lastT = 0, lastAt = 0, waitPlay = null;
@@ -36,9 +26,10 @@
     // is measured at every stop at a line's end, kept between visits, and the next stop is asked for that much earlier.
     let lag = Math.min(1, +localStorage.getItem("ta:lag") || 0), stopAsked = null, stopWait = 0;
     // On an iPhone or iPad the sound runs on about half a second after YouTube says the video stopped (measured on an
-    // iPhone: stopped at 35.70 by YouTube's time, heard up to about 36.25), and nothing in the page can see it.
+    // iPhone: stopped at 35.70 by YouTube's time, heard up to about 36.25), and nothing in the page can see it. The same
+    // half second is used on the TV box (the launcher's WebView, "TVApp" in its user agent).
     const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const EARLY = IOS ? 0.5 : 0;
+    const EARLY = IOS || /TVApp/.test(navigator.userAgent) ? 0.5 : 0;
     const YT_ERR = { 2: "bad video id", 5: "cannot play in this player", 100: "video removed or private",
                      101: "the owner does not allow embedding", 150: "the owner does not allow embedding" };
     const api = () => apiP || (apiP = new Promise((ok, no) => {
@@ -52,15 +43,12 @@
       state = e.data;
       if (state === 5 && !ready) { ready = true; onReady && onReady(); }      // cued (second video onwards)
       if (state === 2 && stopAsked !== null) {
-        // the time YouTube reports at this moment can still be an old one: read it again a second later
-        const asked = stopAsked, first = p.getCurrentTime(); stopAsked = null;
-        showDbg(dbg.last + " dừng " + first.toFixed(2) + " ...");
+        const asked = stopAsked; stopAsked = null;
+        // the time YouTube reports right at the stop can still be an old one: read it a second later
         const mine = stopWait = setTimeout(() => {
           if (stopWait !== mine || state !== 2) return;
-          const real = p.getCurrentTime(), over = real - asked;
+          const over = p.getCurrentTime() - asked;
           if (over >= 0 && over < 2) { lag = Math.min(1, lag * 0.5 + over * 0.5); localStorage.setItem("ta:lag", lag.toFixed(3)); }
-          showDbg(dbg.last + " dừng " + first.toFixed(2) + ", 1 giây sau " + real.toFixed(2) + " trễ " + over.toFixed(2) +
-                  " học " + lag.toFixed(2) + (EARLY ? " + iPhone " + EARLY.toFixed(2) : "") + " | báo giờ mỗi " + Math.round(dbg.gap) + "ms");
         }, 1000);
       }
       if (state === 1) {
@@ -105,7 +93,7 @@
       time() {
         if (!p || !ready) return 0;
         const t = p.getCurrentTime(), now = performance.now();
-        if (t !== lastT) { if (state === 1 && now - lastAt < 3000) dbg.gap = dbg.gap ? dbg.gap * 0.8 + (now - lastAt) * 0.2 : now - lastAt; lastT = t; lastAt = now; }
+        if (t !== lastT) { lastT = t; lastAt = now; }
         return state === 1 ? lastT + Math.min(0.5, (now - lastAt) / 1000) : t;
       },
       seek(t) { stopAsked = null; stopWait = 0; p.seekTo(t, true); lastT = t; lastAt = performance.now(); },
@@ -125,14 +113,7 @@
       },
       lag: () => lag + EARLY,
       // stop at the end of a line: also measures how late the pause comes
-      stop(end) {
-        if (p && ready && state === 1) {
-          stopAsked = this.time();
-          dbg.last = "cắt " + end.toFixed(2) + " lệnh " + stopAsked.toFixed(2) + " (youtube báo " + p.getCurrentTime().toFixed(2) + ")";
-          showDbg(dbg.last + " ...");
-        }
-        this.pause();
-      },
+      stop() { if (p && ready && state === 1) stopAsked = this.time(); this.pause(); },
       pause() { if (waitPlay) { clearInterval(waitPlay.timer); waitPlay = null; } if (p && ready) p.pauseVideo(); },
       show(on) { host.hidden = !on; if (!on && p && ready) p.pauseVideo(); },
     };
@@ -192,7 +173,7 @@
       if (playLine.token !== me) return;          // another line was started meanwhile
       const tick = () => {
         const t = src.time();
-        if (t >= L.e - src.lag()) { src.stop(L.e); after(); return; }
+        if (t >= L.e - src.lag()) { src.stop(); after(); return; }
         progress = Math.max(0, Math.min(1, (t - L.s) / (L.e - L.s))); emit(progress > 0);
         raf = requestAnimationFrame(tick);
       };

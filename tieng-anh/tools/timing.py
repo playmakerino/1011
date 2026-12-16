@@ -15,6 +15,19 @@ LEAD = set("a an the of to in on at for from with by my your his her our their i
 STRICT = set("a an the my your his her our their its i'm i you we they he she to of".split())   # not even when nothing better is left
 JOIN = set("or and but because if when so while until then where".split())
 PREP = set("to from on in at with for about through into onto like by of after before that than as".split())
+# a verb and its little word mean one thing together ("look after" = take care of): never cut between them
+PHRASAL = set("""look:after,at,for,out get:up,on,off,out give:up,back pick:up put:on,away,back take:off,care turn:on,off
+wake:up calm:down clean:up tidy:up find:out hurry:up sit:down stand:up come:on,back,in go:on,away watch:out
+cheer:up hold:on hang:on""".replace("\n", " ").split())
+PHRASAL = {(v, x) for item in PHRASAL for v, xs in [item.split(":")] for x in xs.split(",")}
+
+
+def phrasal(left, word):
+    """left: a verb in any form (looks, looked, looking, woke), word: the little word after it."""
+    v = norm(left)
+    forms = {v, v[:-1], v[:-2], v[:-3], v[:-3] + "e", v[:-2] + "e", {"woke": "wake", "got": "get", "gave": "give", "took": "take",
+             "came": "come", "went": "go", "sat": "sit", "stood": "stand", "held": "hold", "hung": "hang", "found": "find"}.get(v, v)}
+    return any((f, word) in PHRASAL for f in forms)
 
 
 def norm(word):
@@ -90,7 +103,7 @@ def cut_long(tokens, gap, marks=()):
         for i in range(lo + 2, hi - 1):
             left, word, g = tokens[i - 1], norm(tokens[i]), min(gap(i), 0.5)
             sentence = re.search(r"[.!?][\"”]?$", left) and not re.match(r"(Mr|Mrs|Ms|Dr|Mt)\.$", left)
-            if not sentence and (i - lo < 3 or hi - i < 3 or (norm(left) in never_last and not left.endswith(","))):
+            if not sentence and (i - lo < 3 or hi - i < 3 or phrasal(left, word) or (norm(left) in never_last and not left.endswith(","))):
                 continue
             kind = 0 if sentence else 1 if re.search(r"[,;:]$|--$|\.\.\.$", left) else 2 if word in JOIN else 3 if word in PREP else 4.5
             if g < least_gap and (kind > 4 or (kind == 3 and hi - lo <= BREATH and min(i - lo, hi - i) < 4)):

@@ -42,7 +42,7 @@ LESSONS.push({
   },
   {
    "s": 60.14,
-   "e": 63.38,
+   "e": 63.37,
    "t": "Peppa! If you jump in muddy puddles,"
   },
   {
@@ -56,13 +56,13 @@ LESSONS.push({
    "t": "Sorry, Mummy."
   },
   {
-   "s": 76.94,
+   "s": 76.92,
    "e": 79.43,
    "t": "George likes to jump in muddy puddles, too."
   },
   {
    "s": 81.6,
-   "e": 84.94,
+   "e": 84.93,
    "t": "George! If you jump in muddy puddles,"
   },
   {
@@ -72,13 +72,8 @@ LESSONS.push({
   },
   {
    "s": 90.02,
-   "e": 91.04,
-   "t": "Peppa likes to look"
-  },
-  {
-   "s": 91.04,
    "e": 92.75,
-   "t": "after her little brother George."
+   "t": "Peppa likes to look after her little brother George."
   },
   {
    "s": 100.94,
@@ -101,8 +96,8 @@ LESSONS.push({
    "t": "George has found a big puddle."
   },
   {
-   "s": 129.96,
-   "e": 131.13,
+   "s": 129.98,
+   "e": 131.15,
    "t": "Look, George!"
   },
   {
@@ -117,7 +112,7 @@ LESSONS.push({
   },
   {
    "s": 138.58,
-   "e": 140.13,
+   "e": 140.11,
    "t": "into the big puddle first."
   },
   {
@@ -152,7 +147,7 @@ LESSONS.push({
   },
   {
    "s": 187.44,
-   "e": 190.42,
+   "e": 190.28,
    "t": "Goodness me! Daddy! Daddy!"
   },
   {
@@ -186,13 +181,8 @@ LESSONS.push({
    "t": "You have been jumping in muddy puddles."
   },
   {
-   "s": 210.28,
-   "e": 211.79,
-   "t": "Yes, yes, Daddy!"
-  },
-  {
    "s": 211.82,
-   "e": 214.33,
+   "e": 212.84,
    "t": "We've been jumping in muddy puddles!"
   },
   {
@@ -202,7 +192,7 @@ LESSONS.push({
   },
   {
    "s": 218.15,
-   "e": 220.96,
+   "e": 220.97,
    "t": "Ew! Oh, well."
   },
   {
@@ -247,11 +237,11 @@ LESSONS.push({
   },
   {
    "s": 249.16,
-   "e": 250.56,
+   "e": 250.55,
    "t": "Peppa loves jumping up"
   },
   {
-   "s": 250.56,
+   "s": 250.55,
    "e": 252.07,
    "t": "and down in muddy puddles."
   },
@@ -266,7 +256,7 @@ LESSONS.push({
    "t": "and down in muddy puddles."
   },
   {
-   "s": 265.04,
+   "s": 265.18,
    "e": 266.73,
    "t": "Oh, Daddy pig."
   },
@@ -276,7 +266,7 @@ LESSONS.push({
    "t": "Look at the mess you are in."
   },
   {
-   "s": 269.34,
+   "s": 269.32,
    "e": 270.99,
    "t": "It's only mud."
   }
