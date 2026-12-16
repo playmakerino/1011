@@ -1,9 +1,39 @@
 const LESSON_INDEX = [
  {
+  "id": "phineas-and-ferb-s1e1",
+  "show": "Phineas and Ferb",
+  "title": "S1E1: Rollercoaster",
+  "n": 420,
+  "minutes": 22,
+  "level": 5,
+  "thumb": "https://i.ytimg.com/vi/fLWBx37eKBM/hqdefault.jpg",
+  "added": 1797407581810
+ },
+ {
+  "id": "paw-patrol-mighty-pups-1",
+  "show": "PAW Patrol",
+  "title": "Mighty Pups: Charged Up, Episode 1",
+  "n": 70,
+  "minutes": 5,
+  "level": 4,
+  "thumb": "https://i.ytimg.com/vi/vRZa8CnrCG8/hqdefault.jpg",
+  "added": 1797406701815
+ },
+ {
+  "id": "we-bare-bears-our-stuff",
+  "show": "We Bare Bears",
+  "title": "Our Stuff",
+  "n": 60,
+  "minutes": 4,
+  "level": 4,
+  "thumb": "https://i.ytimg.com/vi/wfGV0ealIvo/hqdefault.jpg",
+  "added": 1797406701788
+ },
+ {
   "id": "topsy-tim-rainy-house",
   "show": "Topsy and Tim",
   "title": "S1E1: Rainy House",
-  "n": 167,
+  "n": 178,
   "minutes": 11,
   "level": 2,
   "thumb": "https://i.ytimg.com/vi/zWGoTHvjDRc/hqdefault.jpg",
@@ -13,7 +43,7 @@ const LESSON_INDEX = [
   "id": "babybus-golden-scissors",
   "show": "Sheriff Labrador",
   "title": "Who Stole My Golden Scissors",
-  "n": 74,
+  "n": 80,
   "minutes": 6,
   "level": 3,
   "thumb": "babybus-golden-scissors.jpg",
@@ -23,7 +53,7 @@ const LESSON_INDEX = [
   "id": "bluey-s1e1",
   "show": "Bluey",
   "title": "S1E1: The Magic Xylophone",
-  "n": 117,
+  "n": 113,
   "minutes": 7,
   "level": 3,
   "thumb": "bluey-s1e1.jpg",

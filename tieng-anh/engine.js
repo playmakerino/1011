@@ -176,7 +176,7 @@
   function runStep() {
     if (step === 1) playLine(() => set("write"));
     else if (step === 2) { stopAll(); set("check"); }
-    else playLine(() => countdown("yourturn", Math.max(1500, lineMs() * 1.3), () => { save(true); set("done"); }));
+    else playLine(() => countdown("yourturn", Math.max(1500, lineMs() * 1.5), () => { save(true); set("done"); }));
   }
 
   // What to tell the learner right now: icon (a name in the page's ICONS), two or three words, label of the main button.

@@ -3,7 +3,6 @@ common_words.txt (about 1000 words children learn first). Names and sounds (Aaah
 
 Usage: python difficulty.py [lesson id]      prints the level and the words that count as hard
 """
-import json
 import re
 import sys
 from pathlib import Path

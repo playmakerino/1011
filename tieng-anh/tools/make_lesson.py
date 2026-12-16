@@ -13,17 +13,15 @@ Usage:
   --force  overwrite an existing lesson (hand edits in it are lost)
 
 Subtitles written by people are used when the video has them (YouTube's automatic ones repeat words and have
-no punctuation). Otherwise the sound is downloaded to a temp folder and whisper (ffmpeg filter, model in
-~/whisper-models) writes them; whisper mishears names and songs, so read the printed lines.
+no punctuation), else the words heard by speech-to-text, which mishears names and songs: read the printed lines.
+The sound is always downloaded (to a temp folder) and sent to speech-to-text (words.py, costs a little credit),
+because the start and end of every line come from the time of each spoken word (timing.py), not from the subtitles.
 Steps: drop sound tags ([ ... ], music notes), speaker labels ("Dad:"), duplicate cues; merge cues that share
 a time range; join a cue with the next when the line is not finished (no . ! ? at the end) and the gap is short;
 drop lines that are only noises (Aaah, Nnnn, Hmm), one casual word (Yeah, Huh, Okay) or character names
-(Topsy!, Hi, Kerry.); split lines longer than
-MAX_WORDS words, only where the voice really pauses (pauses.py listens to the sound, downloaded to a temp folder);
-a line said in one breath stays long.
+(Topsy!, Hi, Kerry.); cut long lines (timing.py; to choose a cut yourself put " | " in the text and run --tidy).
 """
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -31,7 +29,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from pauses import WHISPER_MODEL, Sound, split_line
+from timing import time_lines
+from words import spoken_words
 
 
 def ts(s):
@@ -95,12 +94,6 @@ def build(cues):
 # Lines made only of these carry nothing to learn ("Yeah!", "Ooh, wow!", "Oh, okay."): dropped. Real words alone stay ("Freeze!").
 CASUAL = {"yeah", "yes", "yep", "yup", "no", "nope", "huh", "what", "okay", "ok", "oh", "ooh", "wow", "whoa", "hey",
           "hi", "hello", "hooray", "yay", "ha", "haha", "yaha", "aw", "ah", "um", "uh", "hmm", "eh", "oops", "ouch", "woof", "bye"}
-MAX_WORDS = 8           # longer lines are split for dictation
-JOINERS = r" (?=(?:or|and|but|because|if|when|so) )"   # split before these when there is no punctuation
-# last resort: before a word that starts a phrase ("Would you like to move / from this house ...")
-PHRASE = r"(?<!\b(?:to|on|in|up|of|at|go|be)) (?=(?:to|from|on|in|at|with|for|about|through|into|onto|until|while|like) )"
-
-
 def words(text):
     return re.findall(r"[A-Za-z0-9']+", text)
 
@@ -109,21 +102,6 @@ def is_casual(text):
     """Only exclamations and small talk: "Yeah!", "Ooh, wow!", "Oh, okay." """
     w = [x.lower() for x in words(text)]
     return bool(w) and all(x in CASUAL or NOISE.match(x) for x in w)
-
-
-def split_text(text):
-    """Split a line of more than MAX_WORDS words in two, then again if needed: at the end of a sentence if there
-    is one, else at a comma, else before a joining word; the cut nearest the middle, each side 3 words or more."""
-    n = len(words(text))
-    if n <= MAX_WORDS:
-        return [text]
-    for pattern in (r"(?<=[.!?]) ", r"(?<=,) ", JOINERS, PHRASE):
-        cuts = [m.start() for m in re.finditer(pattern, text)]
-        cuts = [c for c in cuts if min(len(words(text[:c])), len(words(text[c:]))) >= 3]
-        if cuts:
-            c = min(cuts, key=lambda c: abs(len(words(text[:c])) - n / 2))
-            return split_text(text[:c].strip()) + split_text(text[c:].strip())
-    return [text]
 
 
 def names_in(items):
@@ -150,23 +128,26 @@ def only_names(text, names):
     return any(x in names for x in w) and all(x in names or x in CASUAL or x == "and" for x in w)
 
 
-def tidy(items, vid, folder):
-    """Drop casual one-word lines and lines that are only character names; split long ones at pauses in the voice."""
-    out, names, sound = [], names_in(items), None
-    for it in items:
-        if is_casual(it["t"]) or only_names(it["t"], names):
-            continue
-        parts = split_text(it["t"])
-        if len(parts) == 1:
-            out.append(it)
-            continue
-        if sound is None:
-            print("Looking for the pauses in the long lines (about 20 seconds each)...", flush=True)
-            sound = Sound(download_sound(vid, folder))
-        out += split_line(sound, it["s"], it["e"], parts, MAX_WORDS)
-    if sound:
-        sound.close()
+def tidy(items, heard):
+    """Drop casual one-word lines and lines that are only character names; cut long ones; set every start and end.
+    heard: the spoken words from words.py."""
+    names = names_in(items)
+    out = time_lines([x for x in items if not is_casual(x["t"]) and not only_names(x["t"], names)], heard)
+    for x in out:
+        if x.pop("unsure", False):
+            print(f'  listen to this one, not all its words were recognised: {x["s"]:.2f}-{x["e"]:.2f} {x["t"]}')
     return out
+
+
+def cues_from(heard):
+    """Subtitles from the spoken words: a new one after the end of a sentence or a silence."""
+    cues = []
+    for s, e, w in heard:
+        if cues and s - cues[-1][1] < 0.8 and not re.search(r"[.!?]$", cues[-1][2]):
+            cues[-1][1:] = [e, cues[-1][2] + " " + w]
+        else:
+            cues.append([s, e, w])
+    return cues
 
 
 def yt_id(arg):
@@ -184,7 +165,7 @@ def slug(title):
 
 
 def download_subs(vid, folder):
-    """The video title and an English .srt: the one written by people if the video has it, else whisper's."""
+    """The video title and the English .srt written by people, or None."""
     ytdlp = shutil.which("yt-dlp") or sys.exit("yt-dlp not found (winget install yt-dlp.yt-dlp)")
     url = "https://www.youtube.com/watch?v=" + vid
     title = subprocess.run([ytdlp, "--skip-download", "--print", "%(title)s", url], capture_output=True,
@@ -193,10 +174,7 @@ def download_subs(vid, folder):
                     "--convert-subs", "srt", "-o", str(Path(folder) / "sub.%(ext)s"), url],
                    capture_output=True, text=True, encoding="utf-8")
     subs = sorted(Path(folder).glob("sub*.srt"))
-    if subs:
-        return title, subs[0]
-    print("No English subtitles written by people: making them with whisper (about 3/4 of the video's length)...")
-    return title, whisper_subs(vid, folder)
+    return title, subs[0] if subs else None
 
 
 def download_sound(vid, folder):
@@ -208,29 +186,13 @@ def download_sound(vid, folder):
     return next(Path(folder).glob("audio.*"), None) or sys.exit("Could not download the sound of the video.")
 
 
-def whisper_subs(vid, folder):
-    """ffmpeg's whisper filter writes an .srt.
-    Whisper mishears names and song lines: read the printed lines and fix the lesson file by hand."""
-    if not WHISPER_MODEL.exists():
-        sys.exit(f"whisper model not found: {WHISPER_MODEL}")
-    ffmpeg = shutil.which("ffmpeg") or sys.exit("ffmpeg not found")
-    audio = download_sound(vid, folder)
-    # the filter cannot take "C:\..." (the colon splits its options): run in the temp folder with a relative path
-    model = os.path.relpath(WHISPER_MODEL, folder).replace("\\", "/")
-    subprocess.run([ffmpeg, "-v", "error", "-i", audio.name, "-vn", "-af",
-                    f"whisper=model={model}:language=en:queue=10:destination=whisper.srt:format=srt", "-f", "null", "-"],
-                   cwd=folder, check=True)
-    print("(subtitles made by whisper: check the lines below for misheard words)")
-    return Path(folder) / "whisper.srt"
-
-
 def tidy_existing(lesson_id):
     path = Path(__file__).resolve().parent.parent / "lessons" / f"{lesson_id}.js"
     text = path.read_text(encoding="utf-8").strip()
     lesson = json.loads(text[len("LESSONS.push("):].rstrip(";").rstrip(")"))
     before = len(lesson["lines"])
     with tempfile.TemporaryDirectory() as tmp:
-        lesson["lines"] = tidy(lesson["lines"], lesson["yt"], tmp)
+        lesson["lines"] = tidy(lesson["lines"], spoken_words(download_sound(lesson["yt"], tmp)))
     path.write_text("LESSONS.push(" + json.dumps(lesson, ensure_ascii=False, indent=1) + ");\n", encoding="utf-8")
     print(f"{lesson_id}: {before} -> {len(lesson['lines'])} lines")
 
@@ -262,15 +224,12 @@ def main():
         out = Path(__file__).resolve().parent.parent / "lessons" / f"{lesson_id}.js"
         if out.exists() and "--force" not in opt:
             sys.exit(f"{out.name} already exists (add --force to overwrite, or pick another --id)")
-        lines = [c for c in build(read_srt(srt)) if c[0] >= start_from]
-        items = []
-        for i, (a, b, t) in enumerate(lines):
-            nxt = lines[i + 1][0] if i + 1 < len(lines) else b + 1
-            prev = lines[i - 1][1] if i else 0
-            start = max(prev, a - 0.15)
-            end = min(nxt, b + 0.25)
-            items.append({"s": round(start, 2), "e": round(end, 2), "t": t})
-        items = tidy(items, vid, tmp)
+        heard = spoken_words(download_sound(vid, tmp))
+        if not srt:
+            print("No English subtitles written by people: these lines are what speech-to-text heard, check them.")
+        lines = [c for c in build(read_srt(srt) if srt else cues_from(heard)) if c[0] >= start_from]
+        items = [{"s": a, "e": b, "t": t} for a, b, t in lines]
+        items = tidy(items, heard)
     lesson = {"id": lesson_id, "title": title, "yt": vid}
     if "--show" in opt:
         lesson["show"] = opt["--show"]
