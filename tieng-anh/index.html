@@ -246,14 +246,14 @@
     .ctl .now { grid-area:1 / 1 / 2 / -1; width:auto; height:40px; padding:0; overflow:visible; justify-content:flex-start; gap:16px; border-radius:0;
       background:none; backdrop-filter:none; font-size:19px; color:rgba(255,255,255,.85); }
     .ctl .now .ico { width:24px; height:24px; }
-    /* in the learner's own time a ring closes around the icon, where the eyes are (red while recording), and the icon
-       stands still */
+    /* in the learner's own time a ring closes around the icon, where the eyes are (red while recording) */
     .now .bar-fill { display:none; }
     .ctl .now.timed::before { content:""; position:absolute; left:-8px; top:0; width:40px; height:40px; border-radius:50%;
       background:conic-gradient(var(--ring, #fff) calc(var(--p, 0) * 1turn), #555 0);
       -webkit-mask:radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask:radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); }
     .ctl .now.rec { --ring:#ff5a50; }
-    .ctl .now.timed .ico { animation:none; }
+    .ctl .now.timed .ico { animation-name:pulse-s; } /* still beating, smaller: it stays inside the ring */
+    @keyframes pulse-s { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.2); } }
     .band:not(.fin) > .rail { grid-area:3 / 1 / 4 / -1; height:4px; margin:8px 0 0; border-radius:2px; }
     .band:not(.fin) > .rail i { background:#fff; border-radius:2px; }
     .band:not(.fin) > .rail em { width:12px; height:12px; margin:-6px 0 0 -6px; background:#fff; }
