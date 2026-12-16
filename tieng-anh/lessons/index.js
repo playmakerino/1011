@@ -50,26 +50,6 @@ const LESSON_INDEX = [
   "added": 1797410675100
  },
  {
-  "id": "phineas-and-ferb-s1e1b",
-  "show": "Phineas and Ferb",
-  "title": "S1E1b: Candace Loses Her Head",
-  "n": 154,
-  "minutes": 9,
-  "level": 4,
-  "thumb": "phineas-and-ferb-s1e1b.jpg",
-  "added": 1797409937200
- },
- {
-  "id": "phineas-and-ferb-s1e1",
-  "show": "Phineas and Ferb",
-  "title": "S1E1a: Rollercoaster",
-  "n": 266,
-  "minutes": 13,
-  "level": 4,
-  "thumb": "https://i.ytimg.com/vi/fLWBx37eKBM/hqdefault.jpg",
-  "added": 1797407581810
- },
- {
   "id": "paw-patrol-mighty-pups-1",
   "show": "PAW Patrol",
   "title": "Mighty Pups: Charged Up, Episode 1",
