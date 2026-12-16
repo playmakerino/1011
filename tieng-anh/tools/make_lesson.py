@@ -143,7 +143,8 @@ def cues_from(heard):
     """Subtitles from the spoken words: a new one after the end of a sentence or a silence."""
     cues = []
     for s, e, w in heard:
-        if cues and s - cues[-1][1] < 0.8 and not re.search(r"[.!?]$", cues[-1][2]):
+        if cues and s - cues[-1][1] < 0.8 and (not re.search(r"[.!?]$", cues[-1][2])
+                                               or re.search(r"\b(Mr|Mrs|Ms|Dr|Mt)\.$", cues[-1][2])):
             cues[-1][1:] = [e, cues[-1][2] + " " + w]
         else:
             cues.append([s, e, w])

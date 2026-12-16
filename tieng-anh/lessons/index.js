@@ -1,5 +1,65 @@
 const LESSON_INDEX = [
  {
+  "id": "cloud-bread-dinosaur-hunt",
+  "show": "Cloud Bread",
+  "title": "Dinosaur Hunt",
+  "n": 131,
+  "minutes": 7,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/ooF2N0PO888/hqdefault.jpg",
+  "added": 1797417912525
+ },
+ {
+  "id": "cloud-bread-christmas-present",
+  "show": "Cloud Bread",
+  "title": "Christmas Present",
+  "n": 154,
+  "minutes": 7,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/0U3llFGbrm4/hqdefault.jpg",
+  "added": 1797417911649
+ },
+ {
+  "id": "cloud-bread-s2e3",
+  "show": "Cloud Bread",
+  "title": "S2E3: Where Is Mori",
+  "n": 161,
+  "minutes": 7,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/nvf5O8nBBZU/hqdefault.jpg",
+  "added": 1797417910765
+ },
+ {
+  "id": "cloud-bread-i-want-to-be-a-star",
+  "show": "Cloud Bread",
+  "title": "I Want to Be a Star",
+  "n": 130,
+  "minutes": 7,
+  "level": 3,
+  "thumb": "https://i.ytimg.com/vi/6OYV6jLSwjU/hqdefault.jpg",
+  "added": 1797417909140
+ },
+ {
+  "id": "cloud-bread-flying-chicks",
+  "show": "Cloud Bread",
+  "title": "Flying Chicks",
+  "n": 114,
+  "minutes": 7,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/ybyfunXRYPE/hqdefault.jpg",
+  "added": 1797417767490
+ },
+ {
+  "id": "cloud-bread-new-mittens",
+  "show": "Cloud Bread",
+  "title": "New Mittens",
+  "n": 134,
+  "minutes": 7,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/EdiEP8LtyT4/hqdefault.jpg",
+  "added": 1797417749287
+ },
+ {
   "id": "peppa-pig-s1e5",
   "show": "Peppa Pig",
   "title": "S1E5: Hide and Seek",
@@ -10,6 +70,16 @@ const LESSON_INDEX = [
   "added": 1797417642962
  },
  {
+  "id": "cloud-bread-flea-market",
+  "show": "Cloud Bread",
+  "title": "The Flea Market",
+  "n": 172,
+  "minutes": 7,
+  "level": 3,
+  "thumb": "https://i.ytimg.com/vi/Hlm5-4gYeFo/hqdefault.jpg",
+  "added": 1797417632603
+ },
+ {
   "id": "peppa-pig-s1e4",
   "show": "Peppa Pig",
   "title": "S1E4: Polly Parrot",
@@ -18,6 +88,66 @@ const LESSON_INDEX = [
   "level": 1,
   "thumb": "https://i.ytimg.com/vi/-y71zLRvWDs/hqdefault.jpg",
   "added": 1797417622519
+ },
+ {
+  "id": "cloud-bread-s2e5",
+  "show": "Cloud Bread",
+  "title": "S2E5: Grandma's Flower",
+  "n": 149,
+  "minutes": 7,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/vc9LbhHXvgs/hqdefault.jpg",
+  "added": 1797417611886
+ },
+ {
+  "id": "cloud-bread-the-kite",
+  "show": "Cloud Bread",
+  "title": "The Kite",
+  "n": 119,
+  "minutes": 8,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/SKeEy20TiYA/hqdefault.jpg",
+  "added": 1797417585654
+ },
+ {
+  "id": "cloud-bread-not-another-word",
+  "show": "Cloud Bread",
+  "title": "Not Another Word!",
+  "n": 144,
+  "minutes": 7,
+  "level": 3,
+  "thumb": "https://i.ytimg.com/vi/Gdbqw0dcdSQ/hqdefault.jpg",
+  "added": 1797417555023
+ },
+ {
+  "id": "cloud-bread-feeding-the-fish",
+  "show": "Cloud Bread",
+  "title": "Feeding the Fish",
+  "n": 113,
+  "minutes": 7,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/qG9Cd8pajnQ/hqdefault.jpg",
+  "added": 1797417525530
+ },
+ {
+  "id": "cloud-bread-s1e3",
+  "show": "Cloud Bread",
+  "title": "S1E3: Mom's Lipstick",
+  "n": 91,
+  "minutes": 7,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/jn5zijKoxa8/hqdefault.jpg",
+  "added": 1797417496489
+ },
+ {
+  "id": "cloud-bread-s1e2",
+  "show": "Cloud Bread",
+  "title": "S1E2: Shadow Tag",
+  "n": 113,
+  "minutes": 7,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/ZoTeYaizGL4/hqdefault.jpg",
+  "added": 1797417396760
  },
  {
   "id": "peppa-pig-s1e3",
