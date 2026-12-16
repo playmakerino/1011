@@ -3,7 +3,7 @@ LESSONS.push({
  "title": "The Flea Market",
  "yt": "Hlm5-4gYeFo",
  "show": "Cloud Bread",
- "cover": 0.16,
+ "cover": [0.875, 1],
  "lines": [
   {
    "s": 7.36,
