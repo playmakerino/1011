@@ -30,6 +30,26 @@ const LESSON_INDEX = [
   "added": 1797411335418
  },
  {
+  "id": "topsy-tim-strange-beds",
+  "show": "Topsy and Tim",
+  "title": "S1E2: Strange Beds",
+  "n": 188,
+  "minutes": 11,
+  "level": 3,
+  "thumb": "https://i.ytimg.com/vi/Yu9US85tWcY/hqdefault.jpg",
+  "added": 1797410679271
+ },
+ {
+  "id": "topsy-tim-double-playdate",
+  "show": "Topsy and Tim",
+  "title": "S1E3: Double Playdate",
+  "n": 199,
+  "minutes": 11,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/3zy56b8MCOY/hqdefault.jpg",
+  "added": 1797410675100
+ },
+ {
   "id": "phineas-and-ferb-s1e1b",
   "show": "Phineas and Ferb",
   "title": "S1E1b: Candace Loses Her Head",

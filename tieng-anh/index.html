@@ -206,8 +206,8 @@ function trackHtml(n, done, cur) {
 // The launcher calls TVNav.back() on the remote's Back: true = handled here (player -> episodes -> shows),
 // false = let the launcher go back to its home screen.
 window.TVNav = { back() {
+  if (level && !$("home").hidden) { setLevel(level); return true; } // first back to the whole list
   if (here()) { goHome(); return true; }
-  if (level) { setLevel(level); return true; } // first back to all the shows
   return false;
 } };
 
@@ -223,14 +223,19 @@ const starsHtml = n => '<div class="stars">' + [1, 2, 3, 4, 5].map(i => '<span c
 const showOf = L => L.show || L.title;
 let show = ""; // the show whose episodes are listed, "" = the list of shows
 let level = 0; // the difficulty chosen, 0 = all
-$("levels").innerHTML = [...new Set(LESSON_INDEX.map(L => L.level))].sort().map(n => '<button data-level="' + n + '" aria-pressed="false" aria-label="Difficulty ' +
-  n + ' of 5">' + n + icon("star") + "</button>").join("");
+// one button for each difficulty in the list shown: every video, or the episodes of one show
+function renderLevels() {
+  const ns = [...new Set(LESSON_INDEX.filter(L => !show || showOf(L) === show).map(L => L.level))].sort();
+  $("levels").innerHTML = ns.length < 2 ? "" : ns.map(n => '<button data-level="' + n + '" aria-pressed="' + (n === level) + '" aria-label="Difficulty ' +
+    n + ' of 5">' + n + icon("star") + "</button>").join("");
+  $("levels").hidden = ns.length < 2;
+  document.querySelectorAll("[data-level]").forEach(b => b.onclick = () => setLevel(+b.dataset.level));
+}
 function setLevel(n) { // the same one again = all
   level = level === n ? 0 : n;
   document.querySelectorAll("[data-level]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.level === level));
   renderHome();
 }
-document.querySelectorAll("[data-level]").forEach(b => b.onclick = () => setLevel(+b.dataset.level));
 function cardHtml(c, i) {
   return '<button class="card" data-go="' + esc(c.go) + '" aria-label="' + esc(c.label) + '"><div class="thumb">' +
     '<img src="' + esc(thumbUrl(c.L)) + '" alt=""' + (i > 5 ? ' loading="lazy"' : "") + ">" +
@@ -247,7 +252,7 @@ function renderHome() {
   let cards;
   if (show) {
     // episodes in their own order; the yellow mark is on the one to go on with
-    const eps = all.filter(x => showOf(x.L) === show).sort((a, b) => a.L.title.localeCompare(b.L.title, "en", { numeric: true }));
+    const eps = all.filter(x => showOf(x.L) === show && (!level || x.L.level === level)).sort((a, b) => a.L.title.localeCompare(b.L.title, "en", { numeric: true }));
     const next = eps.filter(x => x.st.state === "going").sort(latest)[0] || eps.find(x => x.st.state === "new");
     cards = eps.map(x => ({ ...episode(x), go_on: x === next }));
   } else if (level) {
@@ -270,7 +275,6 @@ function renderHome() {
     cards = cards.filter(c => c.title.toLowerCase().includes(q));
   }
   if (show || level) $("q").hidden = true;
-  $("levels").hidden = !!show;
   $("bShows").hidden = !show || ON_TV; // the remote has its own Back key
   $("heading").textContent = show; $("heading").hidden = !show;
   $("grid").innerHTML = cards.map(cardHtml).join("") || '<div class="empty">No videos found.</div>';
@@ -330,7 +334,10 @@ function route() {
     Dictation.close();
     $("player").hidden = true; $("home").hidden = false;
     const name = at.startsWith("show/") ? at.slice(5) : "";
+    const was = show;
     show = LESSON_INDEX.some(x => showOf(x) === name) ? name : "";
+    if (show !== was) level = 0; // a difficulty chosen in one list is not kept in the next
+    renderLevels();
     document.title = show || "English Dictation";
     renderHome();
     window.scrollTo(0, 0);
