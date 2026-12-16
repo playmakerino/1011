@@ -27,14 +27,14 @@
     if (!d) { d = document.createElement("div"); d.id = "dbg";
       d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;font:12px monospace;color:#9aa;background:#000c;padding:2px 6px;pointer-events:none";
       document.body.appendChild(d); }
-    d.textContent = "v3 " + text;
+    d.textContent = "v4 " + text;
   }
   function ytSource(host) {
     let p = null, apiP = null, ready = false, onReady = null, onFail = null, state = -1;
     let lastT = 0, lastAt = 0, waitPlay = null;
     // A pause asked for takes effect a little later (a phone can run on 0.5 s into the next line): how much later
     // is measured at every stop at a line's end, kept between visits, and the next stop is asked for that much earlier.
-    let lag = Math.min(1, +localStorage.getItem("ta:lag") || 0), stopAsked = null;
+    let lag = Math.min(1, +localStorage.getItem("ta:lag") || 0), stopAsked = null, stopWait = 0;
     const YT_ERR = { 2: "bad video id", 5: "cannot play in this player", 100: "video removed or private",
                      101: "the owner does not allow embedding", 150: "the owner does not allow embedding" };
     const api = () => apiP || (apiP = new Promise((ok, no) => {
@@ -48,11 +48,16 @@
       state = e.data;
       if (state === 5 && !ready) { ready = true; onReady && onReady(); }      // cued (second video onwards)
       if (state === 2 && stopAsked !== null) {
-        const real = p.getCurrentTime(), over = real - stopAsked;
-        showDbg(dbg.last + " dừng " + real.toFixed(2) + " trễ " + over.toFixed(2) + " học " + (lag * 0.5 + over * 0.5).toFixed(2) +
-                " | báo giờ mỗi " + Math.round(dbg.gap) + "ms");
-        stopAsked = null;
-        if (over >= 0 && over < 2) { lag = Math.min(1, lag * 0.5 + over * 0.5); localStorage.setItem("ta:lag", lag.toFixed(3)); }
+        // the time YouTube reports at this moment can still be an old one: read it again a second later
+        const asked = stopAsked, first = p.getCurrentTime(); stopAsked = null;
+        showDbg(dbg.last + " dừng " + first.toFixed(2) + " ...");
+        const mine = stopWait = setTimeout(() => {
+          if (stopWait !== mine || state !== 2) return;
+          const real = p.getCurrentTime(), over = real - asked;
+          if (over >= 0 && over < 2) { lag = Math.min(1, lag * 0.5 + over * 0.5); localStorage.setItem("ta:lag", lag.toFixed(3)); }
+          showDbg(dbg.last + " dừng " + first.toFixed(2) + ", 1 giây sau " + real.toFixed(2) + " trễ " + over.toFixed(2) +
+                  " học " + lag.toFixed(2) + " | báo giờ mỗi " + Math.round(dbg.gap) + "ms");
+        }, 1000);
       }
       if (state === 1) {
         lastT = p.getCurrentTime(); lastAt = performance.now(); noCaptions();
@@ -99,7 +104,7 @@
         if (t !== lastT) { if (state === 1 && now - lastAt < 3000) dbg.gap = dbg.gap ? dbg.gap * 0.8 + (now - lastAt) * 0.2 : now - lastAt; lastT = t; lastAt = now; }
         return state === 1 ? lastT + Math.min(0.5, (now - lastAt) / 1000) : t;
       },
-      seek(t) { stopAsked = null; p.seekTo(t, true); lastT = t; lastAt = performance.now(); },
+      seek(t) { stopAsked = null; stopWait = 0; p.seekTo(t, true); lastT = t; lastAt = performance.now(); },
       // Resolves when the video really plays. Rejects (= sound blocked, needs a click) if it is still not playing
       // or loading after 3 s; while YouTube buffers or shows an ad it keeps waiting.
       play() {
