@@ -6,7 +6,7 @@
 //
 // state.step:  1 = listen and write, 2 = check the answer, 3 = listen and repeat
 // state.phase: "loading"   the video is not ready yet
-//              "blocked"   the browser refused to start sound, waiting for a click
+//              "blocked"   waiting for Start: the lesson was just opened, or the browser refused to start sound
 //              "playing"   the line is playing
 //              "write"     step 1, line finished, learner writes on paper
 //              "check"     step 2, answer shown
@@ -274,7 +274,8 @@
       step = 1;
       set("loading");
       // answers for a lesson that was left meanwhile are ignored
-      src.load(L, () => { if (lesson !== L) return; ready = true; runStep(); },
+      // ready: wait for Start instead of playing at once (the learner may not be looking yet)
+      src.load(L, () => { if (lesson !== L) return; ready = true; set("blocked"); },
                   msg => { if (lesson !== L) return; error = msg; emit(); });
     },
     goTo(i, lead) {
