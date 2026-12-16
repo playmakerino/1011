@@ -150,13 +150,13 @@
   /* the icon of what to do now moves, each in its own way: headphones nod to the sound, the pencil writes, the eye
      blinks, the speech bubble and the microphone pulse, the tick pops once */
   .now .i-listen, .art .i-listen { animation:nod 1s ease-in-out infinite; }
-  .now .i-write, .art .i-write { animation:scribble .7s ease-in-out infinite; }
+  .now .i-write, .art .i-write { animation:scribble 1.1s ease-in-out infinite; }
   .now .i-look, .art .i-look { animation:blink 1.6s ease-in-out infinite; }
   .now .i-say, .art .i-say, .now .i-mic, .art .i-mic { animation:pulse .9s ease-in-out infinite; }
   .now .i-tick, .art .i-tick { animation:pop .6s ease-out; }
   @keyframes nod { 0%, 100% { transform:translateY(0) rotate(0); } 25% { transform:translateY(-5px) rotate(-18deg); } 75% { transform:translateY(-5px) rotate(18deg); } }
-  @keyframes scribble { 0%, 100% { transform:translate(-7px, 1px) rotate(-10deg); } 25% { transform:translate(0, 0) rotate(3deg); }
-                        50% { transform:translate(7px, 1px) rotate(10deg); } 75% { transform:translate(0, 0) rotate(-3deg); } }
+  @keyframes scribble { 0%, 100% { transform:translate(-7px, 1px) rotate(-10deg); } 25% { transform:translate(0, -1px) rotate(3deg); }
+                        50% { transform:translate(7px, 1px) rotate(10deg); } 75% { transform:translate(0, -1px) rotate(-3deg); } }
   @keyframes blink { 0%, 60%, 76%, 100% { transform:scale(1); } 66%, 70% { transform:scale(1.2, .05); } 30% { transform:scale(1.2); } }
   @keyframes pulse { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.4); } }
   @keyframes pop { 0% { transform:scale(.2) rotate(-30deg); } 60% { transform:scale(1.6) rotate(8deg); } 100% { transform:scale(1) rotate(0); } }
