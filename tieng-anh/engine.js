@@ -232,8 +232,8 @@
       document.addEventListener("keydown", e => {
         if (!active || e.target.tagName === "INPUT") return;
         if ((e.key === " " || e.key === "Enter") && e.target.closest("#player button")) return; // a button chosen with Tab presses itself
-        if (e.key === " " || e.key === "ArrowUp") { e.preventDefault(); D.replay(); }
-        else if (e.key === "Enter") { e.preventDefault(); D.primary(); }
+        if (e.key === "ArrowUp") { e.preventDefault(); D.replay(); }
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); D.primary(); } // Space = next step, like Enter
         else if (e.key === "ArrowRight") { e.preventDefault(); D.nextLine(); }
         else if (e.key === "ArrowLeft") { e.preventDefault(); D.prevLine(); }
         else if (e.key === "ArrowDown") e.preventDefault();
