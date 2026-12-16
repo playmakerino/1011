@@ -218,7 +218,8 @@
   <div class="band" id="band"></div>
 </section>
 
-<script src="lessons/index.js"></script>
+<!-- a new address at every opening: browsers keep the old list for up to 10 minutes otherwise -->
+<script>document.write('<script src="lessons/index.js?' + Date.now() + '"><\/script>');</script>
 <script src="engine.js"></script>
 <script>
 const $ = id => document.getElementById(id);
