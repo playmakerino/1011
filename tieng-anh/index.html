@@ -217,8 +217,8 @@
     .card .cap { display:block; font-size:17px; }
     .card .cap small { display:block; font-size:15px; }
     .card .title { font-size:16px; }
-    /* Laid out like a music player: the picture over the whole width, the rest between the same two margins. Top bar; the picture; the sentence large with
-       what to do now small right under it; the progress bar; the buttons by how often they are pressed: replay and the
+    /* Laid out like a music player: the picture over the whole width, the rest between the same two margins. Top bar; the picture; what to do now small right
+       under it, then the sentence large; the progress bar; the buttons by how often they are pressed: replay and the
        main button, pressed on every line, are two large ones side by side under the thumb; line before and after,
        seldom pressed, are small dim arrows at the two ends of the progress bar; the line number is at the right end of the line of what to do now;
        recording, hardly ever touched, is a small icon in the top right corner. Everything but the picture starts and
@@ -235,14 +235,14 @@
     #yt::before { left:0; top:0; width:100%; height:100%; }
     #yt::after { left:calc(100% * var(--cover-left, 0)); width:calc(100% * (var(--cover-right, 1) - var(--cover-left, 0))); top:calc(100% * var(--cover-top, 1));
       height:calc(100% * (var(--cover-bottom, 1) - var(--cover-top, 1))); }
-    .band:not(.fin) { position:static; flex:1; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:1fr auto auto auto;
+    .band:not(.fin) { position:static; flex:1; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:auto 1fr auto auto;
       align-items:center; column-gap:12px; padding:20px 24px calc(24px + var(--gap)); }
     .ctl, .side { display:contents; }
-    .stage { grid-area:1 / 1 / 2 / -1; align-self:end; display:block; padding-bottom:12px; }
+    .stage { grid-area:2 / 1 / 3 / -1; align-self:start; display:block; padding-top:12px; }
     .answer { text-align:left; text-wrap:balance; margin:0; font-size:28px; font-weight:700; line-height:1.25; }
     .answer span { padding:0; background:none; }
     .stage .err { margin:0 0 10px; padding:10px 16px; border-radius:12px; font-size:17px; }
-    .ctl .now { grid-area:2 / 1 / 3 / -1; width:auto; height:40px; padding:0; overflow:visible; justify-content:flex-start; gap:16px; border-radius:0;
+    .ctl .now { grid-area:1 / 1 / 2 / -1; width:auto; height:40px; padding:0; overflow:visible; justify-content:flex-start; gap:16px; border-radius:0;
       background:none; backdrop-filter:none; font-size:19px; color:rgba(255,255,255,.85); }
     .ctl .now .ico { width:24px; height:24px; }
     /* in the learner's own time a ring closes around the icon, where the eyes are (red while recording), and the icon
@@ -256,7 +256,7 @@
     .band:not(.fin) > .rail { grid-area:3 / 1 / 4 / -1; height:4px; margin:8px 28px 0; border-radius:2px; }
     .band:not(.fin) > .rail i { background:#fff; border-radius:2px; }
     .band:not(.fin) > .rail em { width:12px; height:12px; margin:-6px 0 0 -6px; background:#fff; }
-    .ctl .count { grid-area:2 / 2; justify-self:end; gap:4px; min-width:0; height:44px; padding:0; border-radius:0; background:none; backdrop-filter:none; font-size:14px; color:rgba(255,255,255,.75); }
+    .ctl .count { grid-area:1 / 2; justify-self:end; gap:4px; min-width:0; height:44px; padding:0; border-radius:0; background:none; backdrop-filter:none; font-size:14px; color:rgba(255,255,255,.75); }
     .ctl .count small { margin:0; font-size:1em; color:inherit; }
     .ctl .act { width:48px; height:48px; padding:0; background:none; backdrop-filter:none; }
     .ctl .act:hover { background:none; }
