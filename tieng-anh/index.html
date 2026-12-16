@@ -220,7 +220,7 @@
     /* Laid out like a music player: the picture over the whole width, the rest between the same two margins. Top bar; the picture; the sentence large with
        what to do now small right under it; the progress bar; the buttons by how often they are pressed: replay and the
        main button, pressed on every line, are two large ones side by side under the thumb; line before and after,
-       seldom pressed, are small arrows under the right end of the progress bar, the line number under its left end;
+       seldom pressed, are small dim arrows at the two ends of the progress bar; the line number is at the right end of the line of what to do now;
        recording, hardly ever touched, is a small icon in the top right corner. Everything but the picture starts and
        ends on the same two margins, 24px from the edges. What is left of the height is shared between these groups.
        Every part keeps one size and one place in all steps; the sentence's place is empty until it may be seen. */
@@ -235,7 +235,7 @@
     #yt::before { left:0; top:0; width:100%; height:100%; }
     #yt::after { left:calc(100% * var(--cover-left, 0)); width:calc(100% * (var(--cover-right, 1) - var(--cover-left, 0))); top:calc(100% * var(--cover-top, 1));
       height:calc(100% * (var(--cover-bottom, 1) - var(--cover-top, 1))); }
-    .band:not(.fin) { position:static; flex:1; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:1fr auto auto auto auto;
+    .band:not(.fin) { position:static; flex:1; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:1fr auto auto auto;
       align-items:center; column-gap:12px; padding:20px 24px calc(24px + var(--gap)); }
     .ctl, .side { display:contents; }
     .stage { grid-area:1 / 1 / 2 / -1; align-self:end; display:block; padding-bottom:12px; }
@@ -253,18 +253,20 @@
       -webkit-mask:radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask:radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); }
     .ctl .now.rec { --ring:#ff5a50; }
     .ctl .now.timed .ico { animation:none; }
-    .band:not(.fin) > .rail { grid-area:3 / 1 / 4 / -1; height:4px; margin-top:24px; border-radius:2px; }
+    .band:not(.fin) > .rail { grid-area:3 / 1 / 4 / -1; height:4px; margin:8px 28px 0; border-radius:2px; }
     .band:not(.fin) > .rail i { background:#fff; border-radius:2px; }
     .band:not(.fin) > .rail em { width:12px; height:12px; margin:-6px 0 0 -6px; background:#fff; }
-    .ctl .count { grid-area:4 / 1; justify-content:flex-start; gap:4px; min-width:0; height:44px; padding:0; border-radius:0; background:none; backdrop-filter:none; font-size:14px; color:rgba(255,255,255,.75); }
+    .ctl .count { grid-area:2 / 2; justify-self:end; gap:4px; min-width:0; height:44px; padding:0; border-radius:0; background:none; backdrop-filter:none; font-size:14px; color:rgba(255,255,255,.75); }
     .ctl .count small { margin:0; font-size:1em; color:inherit; }
     .ctl .act { width:48px; height:48px; padding:0; background:none; backdrop-filter:none; }
     .ctl .act:hover { background:none; }
     .ctl .act .ico { font-size:24px; }
-    .ctl [data-k="prev"], .ctl [data-k="next"] { grid-area:4 / 2; justify-self:end; height:44px; }
-    .ctl [data-k="prev"] { margin-right:34px; }
-    .ctl [data-k="next"] { margin-right:-18px; }
-    .ctl [data-k="replay"], .ctl .primary { grid-row:5; width:100%; min-width:0; height:64px; margin-top:12px; }
+    .ctl [data-k="prev"], .ctl [data-k="next"] { grid-row:3; height:44px; margin-top:8px; color:rgba(255,255,255,.6); }
+    .ctl [data-k="prev"] .ico, .ctl [data-k="next"] .ico { font-size:20px; }
+    /* the arrow itself, not its larger touch area, stands on the margin */
+    .ctl [data-k="prev"] { grid-column:1; justify-self:start; margin-left:-20px; }
+    .ctl [data-k="next"] { grid-column:2; justify-self:end; margin-right:-20px; }
+    .ctl [data-k="replay"], .ctl .primary { grid-row:4; width:100%; min-width:0; height:64px; margin-top:12px; }
     .ctl [data-k="replay"], .ctl [data-k="replay"]:hover { grid-column:1; background:#2c2c2c; }
     .ctl [data-k="replay"] .ico { font-size:28px; }
     .ctl .primary, .ctl .primary:hover { grid-column:2; background:#fff; color:#111; font-size:19px; font-weight:700; }
@@ -289,7 +291,7 @@
     #pTitle { height:44px; line-height:44px; }
     #bBack { top:-4px; }
     .band:not(.fin) { padding:12px 24px calc(16px + var(--gap)); }
-    .band:not(.fin) > .rail { margin-top:16px; }
+    .band:not(.fin) > .rail, .ctl [data-k="prev"], .ctl [data-k="next"] { margin-top:0; }
     .answer { font-size:24px; }
     .ctl [data-k="replay"], .ctl .primary { height:56px; margin-top:4px; }
     .ctl .mic { top:-2px; }
