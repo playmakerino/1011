@@ -244,7 +244,7 @@
   // What to tell the learner right now: icon (a name in the page's ICONS), two or three words, label of the main button.
   const COPY = {
     loading:   ["wait",   "Loading",        "Start"],
-    blocked:   ["listen", "Ready?",         "Start"],
+    blocked:   ["paper",  "Ready?",         "Start"],
     "1playing":["listen", "Listen",         "Check"],
     write:     ["write",  "Write on paper", "Check"],
     "2playing":["listen", "Listen",         "Say it"],
