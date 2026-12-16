@@ -242,14 +242,15 @@
     .answer { text-align:left; text-wrap:balance; margin:0; font-size:28px; font-weight:700; line-height:1.25; }
     .answer span { padding:0; background:none; }
     .stage .err { margin:0 0 10px; padding:10px 16px; border-radius:12px; font-size:17px; }
-    .ctl .now { grid-area:2 / 1 / 3 / -1; width:auto; height:40px; padding:0; overflow:visible; justify-content:flex-start; gap:12px; border-radius:0;
+    .ctl .now { grid-area:2 / 1 / 3 / -1; width:auto; height:40px; padding:0; overflow:visible; justify-content:flex-start; gap:16px; border-radius:0;
       background:none; backdrop-filter:none; font-size:19px; color:rgba(255,255,255,.85); }
-    /* its icon stands in a dark disc; in the learner's own time a ring closes along the disc's edge, where the eyes are
-       (red while recording), and the icon stands still */
-    .ctl .now::before { content:""; position:absolute; left:0; top:0; width:40px; height:40px; border-radius:50%; background:#2c2c2c; }
-    .ctl .now .ico { width:20px; height:20px; margin:0 10px; }
+    .ctl .now .ico { width:24px; height:24px; }
+    /* in the learner's own time a ring closes around the icon, where the eyes are (red while recording), and the icon
+       stands still */
     .now .bar-fill { display:none; }
-    .ctl .now.timed::before { background:radial-gradient(closest-side, #2c2c2c calc(100% - 4px), transparent calc(100% - 3px)), conic-gradient(var(--ring, #fff) calc(var(--p, 0) * 1turn), #555 0); }
+    .ctl .now.timed::before { content:""; position:absolute; left:-8px; top:0; width:40px; height:40px; border-radius:50%;
+      background:conic-gradient(var(--ring, #fff) calc(var(--p, 0) * 1turn), #555 0);
+      -webkit-mask:radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask:radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); }
     .ctl .now.rec { --ring:#ff5a50; }
     .ctl .now.timed .ico { animation:none; }
     .band:not(.fin) > .rail { grid-area:3 / 1 / 4 / -1; height:4px; margin-top:24px; border-radius:2px; }
