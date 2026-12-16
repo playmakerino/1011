@@ -51,6 +51,7 @@ abstract class WebTileActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setSupportZoom(false);
         s.setTextZoom(100);                     // ignore the system font size so the layout stays as designed
+        s.setMediaPlaybackRequiresUserGesture(false); // Tiếng Anh starts each line from script, not from a tap
         // tv-nav.js turns the remote's arrows and OK into focus moves and clicks only under this tag.
         s.setUserAgentString(s.getUserAgentString() + " TVApp/1");
         web.setWebViewClient(new WebViewClient() {

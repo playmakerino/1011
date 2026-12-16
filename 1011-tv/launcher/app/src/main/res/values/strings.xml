@@ -3,6 +3,7 @@
     <string name="app_name">1011 TV</string>
     <string name="btvn_label" translatable="false">Bài tập</string>
     <string name="dongho_label" translatable="false">Đồng hồ</string>
+    <string name="tienganh_label" translatable="false">Tiếng Anh</string>
     <string name="web_tile_offline" translatable="false">Không vào được mạng. Bấm OK để thử lại.</string>
     <string name="wifi">Wi-Fi</string>
     <string name="settings">Settings</string>

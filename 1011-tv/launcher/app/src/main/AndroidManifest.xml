@@ -123,6 +123,23 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".TiengAnhActivity"
+            android:exported="true"
+            android:label="@string/tienganh_label"
+            android:icon="@drawable/banner_tienganh"
+            android:banner="@drawable/banner_tienganh"
+            android:taskAffinity="com.gathin.tvhome.tienganh"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <!-- The clock screensaver, started by Home itself after home_idle_clock_minutes without input. -->
         <activity
             android:name=".ClockActivity"
