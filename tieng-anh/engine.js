@@ -7,7 +7,7 @@
 // state.step:  1 = listen and write, 2 = check the answer, 3 = listen and repeat
 // state.phase: "loading"   the video is not ready yet
 //              "blocked"   the browser refused to start sound, waiting for a click
-//              "playing"   the line is playing (progress 0..1)
+//              "playing"   the line is playing
 //              "write"     step 1, line finished, learner writes on paper
 //              "check"     step 2, answer shown
 //              "yourturn"  step 3, learner says the line (progress 0..1)
@@ -177,10 +177,9 @@
     playLine.token = me;
     src.play().then(() => {
       if (playLine.token !== me) return;          // another line was started meanwhile
+      // nothing on the page shows how far a playing line is: only watch for its end
       const tick = () => {
-        const t = src.time();
-        if (t >= L.e - src.lag()) { src.stop(); after(); return; }
-        progress = Math.max(0, Math.min(1, (t - L.s) / (L.e - L.s))); emit(progress > 0);
+        if (src.time() >= L.e - src.lag()) { src.stop(); after(); return; }
         raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);

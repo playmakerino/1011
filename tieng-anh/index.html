@@ -315,9 +315,9 @@ function renderFirst(all) {
     '</div><div class="prog">' + barHtml(on) + Math.floor(on.st.done / on.L.n * 100) + '%</div></div><button data-go="' + esc(on.L.id) + '" data-next>' +
     icon("play") + "Continue</button></div>";
   $("lvs").innerHTML = [1, 2, 3, 4, 5].map(n => {
-    const eps = all.filter(x => x.L.level === n);
-    return '<button data-go="level/' + n + '"' + (eps.length ? "" : " disabled") + ' aria-label="Difficulty ' + n + " of 5, " + countOf(eps) +
-      ' episodes done"><b class="s">' + n + icon("star") + "</b><small>" + (eps.length ? countOf(eps) : "0") + "</small></button>";
+    const eps = all.filter(x => x.L.level === n), c = countOf(eps);
+    return '<button data-go="level/' + n + '"' + (eps.length ? "" : " disabled") + ' aria-label="Difficulty ' + n + " of 5, " + c +
+      ' episodes done"><b class="s">' + n + icon("star") + "</b><small>" + (eps.length ? c : "0") + "</small></button>";
   }).join("");
   const shows = new Map();
   all.forEach(x => shows.set(showOf(x.L), [...(shows.get(showOf(x.L)) || []), x]));
@@ -387,13 +387,12 @@ const here = () => decodeURIComponent(location.hash.slice(1));
 let trail = []; // addresses opened from the lists, the current one last
 let lastGo = ""; // the card that was opened, to find it again after going back
 function go(to) { trail.push(to); location.hash = encodeURIComponent(to); }
-function up() {
+function goHome() {
   const at = here(), L = LESSON_INDEX.find(x => x.id === at);
   lastGo = at;
   if (trail[trail.length - 1] === at) { trail.pop(); history.back(); }
   else location.replace("#" + (L ? encodeURIComponent("show/" + showOf(L)) : ""));
 }
-const goHome = up;
 Dictation.onHome = goHome;
 function route() {
   const at = here(), L = LESSON_INDEX.find(x => x.id === at);
