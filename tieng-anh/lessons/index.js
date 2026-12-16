@@ -1,5 +1,35 @@
 const LESSON_INDEX = [
  {
+  "id": "peppa-pig-s1e3",
+  "show": "Peppa Pig",
+  "title": "S1E3: Best Friend",
+  "n": 62,
+  "minutes": 5,
+  "level": 3,
+  "thumb": "https://i.ytimg.com/vi/E2MPOr2g0zg/hqdefault.jpg",
+  "added": 1797411457131
+ },
+ {
+  "id": "peppa-pig-s1e2",
+  "show": "Peppa Pig",
+  "title": "S1E2: Mr Dinosaur Is Lost",
+  "n": 76,
+  "minutes": 5,
+  "level": 2,
+  "thumb": "https://i.ytimg.com/vi/tvd7t9dYOr4/hqdefault.jpg",
+  "added": 1797411424108
+ },
+ {
+  "id": "peppa-pig-s1e1",
+  "show": "Peppa Pig",
+  "title": "S1E1: Muddy Puddles",
+  "n": 55,
+  "minutes": 5,
+  "level": 1,
+  "thumb": "https://i.ytimg.com/vi/QFdLgfy63cc/hqdefault.jpg",
+  "added": 1797411335418
+ },
+ {
   "id": "phineas-and-ferb-s1e1b",
   "show": "Phineas and Ferb",
   "title": "S1E1b: Candace Loses Her Head",
