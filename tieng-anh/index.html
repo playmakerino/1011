@@ -96,6 +96,11 @@
     width:calc(min(100vw, 177.78vh) * (var(--cover-right, 1) - var(--cover-left, 0)));
     top:calc((100vh - min(100vh, 56.25vw)) / 2 + min(100vh, 56.25vw) * var(--cover-top, 1));
     height:calc(min(100vh, 56.25vw) * (var(--cover-bottom, 1) - var(--cover-top, 1))); background:#000; pointer-events:none; }
+  /* the episode's own cover, at the picture's place and size, until the video first plays (engine.js) */
+  #yt::before { content:""; position:absolute; z-index:1; display:none; pointer-events:none;
+    left:calc((100vw - min(100vw, 177.78vh)) / 2); width:min(100vw, 177.78vh); top:calc((100vh - min(100vh, 56.25vw)) / 2); height:min(100vh, 56.25vw);
+    background:#000 var(--poster) center / cover no-repeat; }
+  #yt.fresh::before { display:block; }
   #bBack { position:absolute; top:16px; left:16px; z-index:3; display:flex; padding:12px; border-radius:50%; font-size:20px; background:rgba(0,0,0,.55); }
   .tv #bBack { display:none; } /* the remote has its own Back key */
   /* Laid out like YouTube's own player, along the bottom edge: the sentence where YouTube puts its captions (a dark box
@@ -105,7 +110,7 @@
      white = where the focus is, red = recording your voice. */
   .band { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:0 28px 22px; display:flex; flex-direction:column; }
   .stage { display:contents; } /* a box of its own only on the phone */
-  .art { display:none; }
+  .art, #pTitle { display:none; } /* #pTitle: the phone only */
   .answer { align-self:center; text-align:center; font-size:38px; line-height:1.55; max-width:1300px; margin-bottom:30px; }
   .answer span { background:rgba(8,8,8,.75); padding:0 .25em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
   .err { align-self:center; display:flex; align-items:center; gap:10px; margin-bottom:30px; padding:8px 22px; border-radius:999px; font-weight:600; background:rgba(0,0,0,.6); }
@@ -126,6 +131,7 @@
   .act.primary { min-width:190px; padding:0 18px 0 28px; }
   .pill { position:relative; overflow:hidden; flex:none; }
   .pill > * { position:relative; }
+  .pill small i { font-style:normal; }
   .pill small { margin-left:-4px; font-size:.85em; color:#ddd; }
   .now .bar-fill { position:absolute; left:0; top:0; bottom:0; background:rgba(255,255,255,.28); }
   .now.rec .bar-fill { background:#d63a32; }
@@ -211,34 +217,81 @@
     .card .cap { display:block; font-size:17px; }
     .card .cap small { display:block; font-size:15px; }
     .card .title { font-size:16px; }
-    #player { display:flex; flex-direction:column; overflow:auto; }
-    #bBack { top:8px; left:8px; padding:9px; }
-    #yt { position:relative; inset:auto; width:100%; aspect-ratio:16/9; flex:none; }
-    #yt iframe { width:100%; }
+    /* Laid out like a music player: the picture over the whole width, the rest between the same two margins. Top bar; the picture; the sentence large with
+       what to do now small right under it; the progress bar; the buttons by how often they are pressed: replay and the
+       main button, pressed on every line, are two large ones side by side under the thumb; line before and after,
+       seldom pressed, are small arrows under the right end of the progress bar, the line number under its left end;
+       recording, hardly ever touched, is a small icon in the top right corner. Everything but the picture starts and
+       ends on the same two margins, 24px from the edges. What is left of the height is shared between these groups.
+       Every part keeps one size and one place in all steps; the sentence's place is empty until it may be seen. */
+    #player { --gap:clamp(0px, (100vh - 640px) * .42, 110px); display:flex; flex-direction:column; overflow:hidden auto; }
+    #bBack { z-index:2; top:2px; left:10px; padding:12px; border:0; font-size:24px; background:none; box-shadow:none; backdrop-filter:none; }
+    #pTitle { order:-1; position:relative; flex:none; display:block; height:56px; padding:0 60px; line-height:56px; text-align:center; font-size:16px; font-weight:600;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #yt { position:relative; inset:auto; width:100%; margin:var(--gap) 0 0; aspect-ratio:16/9; flex:none; }
+    /* --f (part of the screen's width) and --k (size given to the frame): 1, except on an imitated phone (see the script) */
+    #yt { width:calc(100% * var(--f, 1)); margin-left:auto; margin-right:auto; }
+    #yt iframe { left:0; transform:none; width:calc(100% * var(--k, 1)); height:calc(300% * var(--k, 1)); }
+    #yt::before { left:0; top:0; width:100%; height:100%; }
     #yt::after { left:calc(100% * var(--cover-left, 0)); width:calc(100% * (var(--cover-right, 1) - var(--cover-left, 0))); top:calc(100% * var(--cover-top, 1));
       height:calc(100% * (var(--cover-bottom, 1) - var(--cover-top, 1))); }
-    .band { position:static; flex:1; background:#000; padding:12px; }
-    /* the space between video and controls is one card: the sentence (or a large icon) in the middle */
-    .stage { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; margin-bottom:12px; padding:14px 12px; border-radius:18px; background:#1a1d22; }
-    .art { display:flex; margin:auto; font-size:88px; color:#59616d; }
-    .art .spin { border-width:8px; }
-    .stage .answer, .stage .err { margin:auto 0; }
-    .answer { font-size:30px; }
-    /* what to do now and the line number on a line of their own above the buttons; the main button takes the free width */
-    .ctl { display:flex; flex-wrap:wrap; gap:8px; }
-    .side { display:contents; }
-    .ctl .now, .ctl .count { order:-2; }
-    /* a full-width empty item ends their line, so the buttons always start a line of their own */
-    .ctl::before { content:""; order:-1; flex-basis:100%; height:0; margin-top:-8px; }
-    .ctl .now { flex:1; width:auto; }
-    .ctl .count { min-width:0; }
-    .ctl .now:not(.timed):not(.good) > :first-child { display:none; } /* its icon is the large one */
-    .act, .pill { height:48px; padding:0 14px; font-size:18px; }
-    .act.circle { width:48px; }
-    .act.primary { flex:1; min-width:0; padding:0 8px 0 16px; }
+    .band:not(.fin) { position:static; flex:1; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:1fr auto auto auto auto;
+      align-items:center; column-gap:12px; padding:20px 24px calc(24px + var(--gap)); }
+    .ctl, .side { display:contents; }
+    .stage { grid-area:1 / 1 / 2 / -1; align-self:end; display:block; padding-bottom:12px; }
+    .answer { text-align:left; text-wrap:balance; margin:0; font-size:28px; font-weight:700; line-height:1.25; }
+    .answer span { padding:0; background:none; }
+    .stage .err { margin:0 0 10px; padding:10px 16px; border-radius:12px; font-size:17px; }
+    .ctl .now { grid-area:2 / 1 / 3 / -1; width:auto; height:40px; padding:0; overflow:visible; justify-content:flex-start; gap:12px; border-radius:0;
+      background:none; backdrop-filter:none; font-size:19px; color:rgba(255,255,255,.85); }
+    /* its icon stands in a dark disc; in the learner's own time a ring closes along the disc's edge, where the eyes are
+       (red while recording), and the icon stands still */
+    .ctl .now::before { content:""; position:absolute; left:0; top:0; width:40px; height:40px; border-radius:50%; background:#2c2c2c; }
+    .ctl .now .ico { width:20px; height:20px; margin:0 10px; }
+    .now .bar-fill { display:none; }
+    .ctl .now.timed::before { background:radial-gradient(closest-side, #2c2c2c calc(100% - 4px), transparent calc(100% - 3px)), conic-gradient(var(--ring, #fff) calc(var(--p, 0) * 1turn), #555 0); }
+    .ctl .now.rec { --ring:#ff5a50; }
+    .ctl .now.timed .ico { animation:none; }
+    .band:not(.fin) > .rail { grid-area:3 / 1 / 4 / -1; height:4px; margin-top:24px; border-radius:2px; }
+    .band:not(.fin) > .rail i { background:#fff; border-radius:2px; }
+    .band:not(.fin) > .rail em { width:12px; height:12px; margin:-6px 0 0 -6px; background:#fff; }
+    .ctl .count { grid-area:4 / 1; justify-content:flex-start; gap:4px; min-width:0; height:44px; padding:0; border-radius:0; background:none; backdrop-filter:none; font-size:14px; color:rgba(255,255,255,.75); }
+    .ctl .count small { margin:0; font-size:1em; color:inherit; }
+    .ctl .act { width:48px; height:48px; padding:0; background:none; backdrop-filter:none; }
+    .ctl .act:hover { background:none; }
+    .ctl .act .ico { font-size:24px; }
+    .ctl [data-k="prev"], .ctl [data-k="next"] { grid-area:4 / 2; justify-self:end; height:44px; }
+    .ctl [data-k="prev"] { margin-right:34px; }
+    .ctl [data-k="next"] { margin-right:-18px; }
+    .ctl [data-k="replay"], .ctl .primary { grid-row:5; width:100%; min-width:0; height:64px; margin-top:12px; }
+    .ctl [data-k="replay"], .ctl [data-k="replay"]:hover { grid-column:1; background:#2c2c2c; }
+    .ctl [data-k="replay"] .ico { font-size:28px; }
+    .ctl .primary, .ctl .primary:hover { grid-column:2; background:#fff; color:#111; font-size:19px; font-weight:700; }
+    .ctl .mic { position:absolute; z-index:2; top:4px; right:10px; }
+    .ctl .primary .i-next, .ctl .primary .i-play + span { display:none; }
+    .ctl .primary .i-play { font-size:30px; }
+    /* recording on: the microphone turns red, with a dot under it */
+    .sw, .mic.on .sw { width:auto; height:auto; background:none; }
+    .sw b, .mic.on .sw b { position:static; width:auto; height:auto; background:none; color:inherit; }
+    .act .sw .ico { stroke-width:2; }
+    .ctl .mic.on { color:#ff5a50; }
+    .ctl .mic.on::after { content:""; position:absolute; bottom:1px; left:calc(50% - 3px); width:6px; height:6px; border-radius:50%; background:#ff5a50; }
     .band.fin { position:fixed; inset:0; }
-    .row { width:100%; gap:6px; }
-    .fin .act { flex:1; }
+    .row { width:100%; gap:12px; }
+    .fin .act { flex:1; min-width:0; height:56px; padding:0 8px; font-size:19px; background:#23262c; }
+    .fin .primary, .fin .primary:hover { background:#fff; color:#111; font-weight:600; }
+  }
+  /* a phone browser's address bar comes and goes: count with the height that really shows */
+  @supports (height:100dvh) { @media (max-width:700px), (max-aspect-ratio:1/1) { #player { --gap:clamp(0px, (100dvh - 640px) * .42, 110px); } } }
+  /* a small phone: the same, smaller */
+  @media (max-width:360px), (max-width:700px) and (max-height:600px) {
+    #pTitle { height:44px; line-height:44px; }
+    #bBack { top:-4px; }
+    .band:not(.fin) { padding:12px 24px calc(16px + var(--gap)); }
+    .band:not(.fin) > .rail { margin-top:16px; }
+    .answer { font-size:24px; }
+    .ctl [data-k="replay"], .ctl .primary { height:56px; margin-top:4px; }
+    .ctl .mic { top:-2px; }
   }
 </style>
 </head>
@@ -262,6 +315,7 @@
 <section id="player" hidden>
   <div id="yt" hidden></div>
   <button id="bBack" onclick="goHome()" title="Back (Esc)" aria-label="Back"></button>
+  <div id="pTitle"></div>
   <div class="band" id="band"></div>
 </section>
 
@@ -438,7 +492,7 @@ function route() {
   const at = here(), L = LESSON_INDEX.find(x => x.id === at);
   if (L) {
     $("home").hidden = true; $("player").hidden = false;
-    document.title = L.title;
+    document.title = $("pTitle").textContent = L.title;
     $("band").className = "band"; $("band").innerHTML = ""; // nothing left from the previous video
     if (document.activeElement) document.activeElement.blur();
     Dictation.open(at).catch(() => { $("band").innerHTML = '<div class="err">Could not load this lesson.</div>'; });
@@ -465,8 +519,26 @@ window.addEventListener("hashchange", route);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && here()) goHome(); });
 
 // ---------- player ----------
+// An imitated phone (device mode in Chrome's developer tools) whose screen is denser than the computer's real one: Chrome
+// then draws a frame from another site too small, in its top left corner (iPhone 16, density 3, on a screen of density 2:
+// at 2/3). A sandboxed frame gets the same wrong size and can tell it; the video's frame is made larger by as much.
+// On a real phone or computer the two sizes are the same and nothing changes.
+const probe = document.createElement("iframe");
+probe.sandbox = "allow-scripts"; probe.tabIndex = -1; probe.ariaHidden = "true";
+probe.style.cssText = "position:fixed; left:0; top:0; width:300px; height:10px; border:0; opacity:0; pointer-events:none; z-index:-1";
+probe.srcdoc = "<script>const t = () => parent.postMessage(innerWidth, '*'); t(); addEventListener('resize', t);<\/script>";
+window.addEventListener("message", e => {
+  if (e.source !== probe.contentWindow || !(e.data > 0)) return;
+  // k: how many times too small. Chrome draws no more than 1.3 screen widths of a frame, so past that the video
+  // is a little narrower than the screen.
+  const k = 300 / e.data < 1.02 ? 1 : 300 / e.data;
+  $("yt").style.setProperty("--k", k);
+  $("yt").style.setProperty("--f", Math.min(1, 1.3 / k));
+});
+document.body.appendChild(probe);
 Dictation.arrows = !ON_TV; // on the TV the arrows choose a button, OK presses it
 Dictation.start($("yt"), s => {
+  $("band").style.setProperty("--p", s.progress);
   if (s.progressOnly) { document.querySelectorAll(".bar-fill").forEach(i => i.style.width = s.progress * 100 + "%"); return; }
   const c = Dictation.copy(s), fin = s.phase === "finished", band = $("band");
   const done = Math.min(s.n, Dictation.progressOf(s.lesson.id).done || 0);
@@ -496,11 +568,11 @@ Dictation.start($("yt"), s => {
       '<div class="ctl"><div class="side l">' +
       btn("prev", "circle" + (s.cur === 0 ? " off" : ""), "prevLine()", "prev", "", "Previous line") +
       btn("next", "circle" + (s.cur === s.n - 1 ? " off" : ""), "nextLine()", "next", "", "Next line") +
-      '<div class="glass pill count">' + (s.cur + 1) + "<small>/ " + s.n + "</small></div></div>" +
+      '<div class="glass pill count">' + (s.cur + 1) + "<small><i>/ </i>" + s.n + "</small></div></div>" +
       '<div class="glass pill now' + (s.error && s.phase === "loading" ? " off" : "") + (timed ? " timed" : "") + (s.phase === "recording" ? " rec" : s.phase === "done" ? " good" : "") + '">' +
         (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div>" +
       '<div class="side r">' + btn("replay", "circle" + (stepDone ? "" : " off"), "replay()", "replay", "", "Replay") +
-      btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", c.primary + (s.phase === "blocked" ? "" : icon("next")), c.primary) +
+      btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", "<span>" + c.primary + "</span>" + (s.phase === "blocked" ? "" : icon("next")), c.primary) +
       // recording on or off (on: the turn to speak is recorded and played back); the TV has no microphone
       (ON_TV ? "" : btn("record", "mic" + (s.rec ? " on" : ""), "toggleRec()", "", '<span class="sw"><b>' + icon("mic") + "</b></span>", s.rec ? "Recording on" : "Recording off")) +
       "</div></div>";

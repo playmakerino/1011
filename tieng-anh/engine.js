@@ -53,6 +53,7 @@
         }, 1000);
       }
       if (state === 1) {
+        host.classList.remove("fresh"); // the picture is there: the episode's own cover goes
         lastT = p.getCurrentTime(); lastAt = performance.now(); noCaptions();
         if (waitPlay) { const w = waitPlay; waitPlay = null; clearInterval(w.timer); w.ok(); }
       }
@@ -65,6 +66,11 @@
         const c = L.cover || [1, 1];
         [["top", c[0]], ["bottom", c[1]], ["left", c[2] ?? 0], ["right", c[3] ?? 1]]
           .forEach(([k, v]) => host.style.setProperty("--cover-" + k, v));
+        // Until the video first plays, YouTube stretches its cover picture over the whole frame, which is three times as
+        // tall as what shows (see #yt iframe): it shows zoomed in and cut. The episode's own cover is laid over it at the
+        // picture's true size instead. (hqdefault is 4:3 with black bands; filling the 16:9 box cuts the bands off.)
+        host.style.setProperty("--poster", 'url("https://i.ytimg.com/vi/' + encodeURIComponent(L.yt) + '/hqdefault.jpg")');
+        host.classList.add("fresh");
         // YouTube refuses to play inside a page opened as a file (no web origin); say so instead of hanging
         if (location.protocol === "file:") {
           failCb("YouTube videos do not play when the page is opened as a file. Open http://localhost:8000/ instead.");
