@@ -19,6 +19,16 @@
   window.LESSONS = [];   // lessons/<id>.js files push themselves here when loaded
 
   // ---------- YouTube: load(lesson, onReady, onError), time(), seek(t), play() -> Promise, pause(), show(on) ----------
+  // Debug line (bottom of the screen) until stopping on time is confirmed on the phone: line end, time the stop was
+  // asked at, time the video really stopped, the delay learnt, how often YouTube reports the time.
+  const dbg = { gap: 0, last: "" };
+  function showDbg(text) {
+    let d = document.getElementById("dbg");
+    if (!d) { d = document.createElement("div"); d.id = "dbg";
+      d.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;font:12px monospace;color:#9aa;background:#000c;padding:2px 6px;pointer-events:none";
+      document.body.appendChild(d); }
+    d.textContent = "v3 " + text;
+  }
   function ytSource(host) {
     let p = null, apiP = null, ready = false, onReady = null, onFail = null, state = -1;
     let lastT = 0, lastAt = 0, waitPlay = null;
@@ -38,7 +48,10 @@
       state = e.data;
       if (state === 5 && !ready) { ready = true; onReady && onReady(); }      // cued (second video onwards)
       if (state === 2 && stopAsked !== null) {
-        const over = p.getCurrentTime() - stopAsked; stopAsked = null;
+        const real = p.getCurrentTime(), over = real - stopAsked;
+        showDbg(dbg.last + " dừng " + real.toFixed(2) + " trễ " + over.toFixed(2) + " học " + (lag * 0.5 + over * 0.5).toFixed(2) +
+                " | báo giờ mỗi " + Math.round(dbg.gap) + "ms");
+        stopAsked = null;
         if (over >= 0 && over < 2) { lag = Math.min(1, lag * 0.5 + over * 0.5); localStorage.setItem("ta:lag", lag.toFixed(3)); }
       }
       if (state === 1) {
@@ -83,7 +96,7 @@
       time() {
         if (!p || !ready) return 0;
         const t = p.getCurrentTime(), now = performance.now();
-        if (t !== lastT) { lastT = t; lastAt = now; }
+        if (t !== lastT) { if (state === 1 && now - lastAt < 3000) dbg.gap = dbg.gap ? dbg.gap * 0.8 + (now - lastAt) * 0.2 : now - lastAt; lastT = t; lastAt = now; }
         return state === 1 ? lastT + Math.min(0.5, (now - lastAt) / 1000) : t;
       },
       seek(t) { stopAsked = null; p.seekTo(t, true); lastT = t; lastAt = performance.now(); },
@@ -103,7 +116,14 @@
       },
       lag: () => lag,
       // stop at the end of a line: also measures how late the pause comes
-      stop() { if (p && ready && state === 1) stopAsked = this.time(); this.pause(); },
+      stop(end) {
+        if (p && ready && state === 1) {
+          stopAsked = this.time();
+          dbg.last = "cắt " + end.toFixed(2) + " lệnh " + stopAsked.toFixed(2) + " (youtube báo " + p.getCurrentTime().toFixed(2) + ")";
+          showDbg(dbg.last + " ...");
+        }
+        this.pause();
+      },
       pause() { if (waitPlay) { clearInterval(waitPlay.timer); waitPlay = null; } if (p && ready) p.pauseVideo(); },
       show(on) { host.hidden = !on; if (!on && p && ready) p.pauseVideo(); },
     };
@@ -163,7 +183,7 @@
       if (playLine.token !== me) return;          // another line was started meanwhile
       const tick = () => {
         const t = src.time();
-        if (t >= L.e - src.lag()) { src.stop(); after(); return; }
+        if (t >= L.e - src.lag()) { src.stop(L.e); after(); return; }
         progress = Math.max(0, Math.min(1, (t - L.s) / (L.e - L.s))); emit(progress > 0);
         raf = requestAnimationFrame(tick);
       };
