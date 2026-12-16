@@ -99,8 +99,9 @@
   #bBack { position:absolute; top:16px; left:16px; z-index:3; display:flex; padding:12px; border-radius:50%; font-size:20px; background:rgba(0,0,0,.55); }
   .tv #bBack { display:none; } /* the remote has its own Back key */
   /* Laid out like YouTube's own player, along the bottom edge: the sentence where YouTube puts its captions (a dark box
-     per line), the progress bar across the whole width, then one row of controls: line before / after, the line number,
-     what to do now, replay and record (one piece) and the main button, all in the middle. Round see-through dark pieces;
+     per line), the progress bar across the whole width, then one row of controls. What to do now is in the exact middle,
+     with a fixed width; moving through the lesson on its left, replay, record and the main button on its right. Every
+     button keeps its place: one not usable at the moment is hidden but still holds its space. Round see-through dark pieces;
      white = where the focus is, red = recording your voice. */
   .band { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:0 28px 22px; display:flex; flex-direction:column; }
   .stage { display:contents; } /* a box of its own only on the phone */
@@ -110,7 +111,11 @@
   .err { align-self:center; display:flex; align-items:center; gap:10px; margin-bottom:30px; padding:8px 22px; border-radius:999px; font-weight:600; background:rgba(0,0,0,.6); }
   .spin { width:1em; height:1em; border-radius:50%; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; animation:spin 1s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
-  .ctl { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:14px; }
+  .ctl { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; margin-top:14px; }
+  .side { display:flex; align-items:center; gap:12px; }
+  .side.l { justify-content:flex-end; }
+  .ctl .now { width:300px; }
+  .ctl .count { min-width:150px; }
   .glass { background:rgba(0,0,0,.35); backdrop-filter:blur(12px); }
   .act, .pill { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:60px; padding:0 24px; border:0; border-radius:999px;
                 font-size:22px; font-weight:500; white-space:nowrap; }
@@ -118,15 +123,13 @@
   .act:hover { background:rgba(40,40,40,.6); }
   .act .ico { font-size:24px; }
   .act.circle { width:60px; padding:0; }
-  .act.primary { padding:0 18px 0 28px; }
+  .act.primary { min-width:190px; padding:0 18px 0 28px; }
   .pill { position:relative; overflow:hidden; flex:none; }
   .pill > * { position:relative; }
   .pill small { margin-left:-4px; font-size:.85em; color:#ddd; }
   .now .bar-fill { position:absolute; left:0; top:0; bottom:0; background:rgba(255,255,255,.28); }
   .now.rec .bar-fill { background:#d63a32; }
   .now.good .ico { color:#5fd39a; }
-  .group { display:flex; border-radius:999px; }
-  .group .act { background:none; backdrop-filter:none; }
   .act.mic .ico { color:#ff6b61; }
   .off { visibility:hidden; }
   /* end of the lesson */
@@ -150,11 +153,14 @@
     .band { padding:0 20px 14px; }
     .answer, .err { margin-bottom:18px; }
     .answer { font-size:28px; }
-    .ctl { gap:10px; margin-top:10px; }
+    .ctl, .side { gap:10px; }
+    .ctl { margin-top:10px; }
+    .ctl .now { width:250px; }
+    .ctl .count { min-width:120px; }
     .act, .pill { height:44px; padding:0 18px; font-size:18px; }
     .act .ico { font-size:20px; }
     .act.circle { width:44px; }
-    .act.primary { padding:0 12px 0 20px; }
+    .act.primary { min-width:150px; padding:0 12px 0 20px; }
     .band.fin { gap:16px; }
   }
 
@@ -191,11 +197,13 @@
     .art .spin { border-width:8px; }
     .stage .answer, .stage .err { margin:auto 0; }
     .answer { font-size:30px; }
-    /* what to do now gets a line of its own above the buttons; the main button takes the free width */
-    .ctl { flex-wrap:wrap; gap:8px; }
-    .ctl .now { order:-1; width:100%; }
+    /* what to do now and the line number on a line of their own above the buttons; the main button takes the free width */
+    .ctl { display:flex; flex-wrap:wrap; gap:8px; }
+    .side { display:contents; }
+    .ctl .now, .ctl .count { order:-1; }
+    .ctl .now { flex:1; width:auto; }
+    .ctl .count { min-width:0; }
     .ctl .now:not(.timed):not(.good) > :first-child { display:none; } /* its icon is the large one */
-    .ctl .off:not(.primary) { display:none; }
     .act, .pill { height:48px; padding:0 14px; font-size:18px; }
     .act.circle { width:48px; }
     .act.primary { flex:1; min-width:0; padding:0 8px 0 16px; }
@@ -446,20 +454,19 @@ Dictation.start($("yt"), s => {
     const timed = s.phase === "yourturn" || s.phase === "recording"; // only the learner's own time is counted down
     const noMain = s.phase === "loading" || (s.phase === "playing" && s.step === 1);
     const stepDone = ["write", "check", "done"].includes(s.phase); // nothing is playing, waiting for the learner
-    const extra = (stepDone ? btn("replay", "circle", "replay()", "replay", "", "Replay") : "") +
-      (s.phase === "done" && !ON_TV ? btn("record", "circle mic", "record()", "mic", "", "Record your voice") : "");
     band.innerHTML = '<div class="stage">' + (s.error ? '<div class="err" role="alert">' + icon("warn") + esc(s.error) + "</div>" : "") +
       (s.text ? '<div class="answer"><span>' + esc(s.text) + "</span></div>" : s.error ? "" : '<div class="art">' + icon(c.icon) + "</div>") + "</div>" +
       railHtml(s.n, done, s.cur) +
-      '<div class="ctl">' +
+      '<div class="ctl"><div class="side l">' +
       btn("prev", "circle" + (s.cur === 0 ? " off" : ""), "prevLine()", "prev", "", "Previous line") +
       btn("next", "circle" + (s.cur === s.n - 1 ? " off" : ""), "nextLine()", "next", "", "Next line") +
-      '<div class="glass pill">' + (s.cur + 1) + "<small>/ " + s.n + "</small></div>" +
+      '<div class="glass pill count">' + (s.cur + 1) + "<small>/ " + s.n + "</small></div></div>" +
       '<div class="glass pill now' + (s.error && s.phase === "loading" ? " off" : "") + (timed ? " timed" : "") + (s.phase === "recording" ? " rec" : s.phase === "done" ? " good" : "") + '">' +
         (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div>" +
-      (extra ? '<div class="glass group">' + extra + "</div>" : "") +
+      '<div class="side r">' + btn("replay", "circle" + (stepDone ? "" : " off"), "replay()", "replay", "", "Replay") +
+      (ON_TV ? "" : btn("record", "circle mic" + (s.phase === "done" ? "" : " off"), "record()", "mic", "", "Record your voice")) +
       btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", c.primary + (s.phase === "blocked" ? "" : icon("next")), c.primary) +
-      "</div>";
+      "</div></div>";
   }
   const again = keep && band.querySelector('[data-k="' + keep + '"]:not(.off)'); if (again) again.focus();
 });
