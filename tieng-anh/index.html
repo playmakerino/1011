@@ -102,9 +102,6 @@
      Colours: yellow = the main button, green = done, red = recording your voice, white = where the focus is,
      grey = everything else. A colour never depends on the moment, only on what the thing is. */
   .band { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:50px 24px 14px; display:flex; flex-direction:column; align-items:center; gap:12px; }
-  /* the dark strip behind it: always there, always the same height, whatever is shown on it */
-  .band::before { content:""; position:absolute; z-index:-1; left:0; right:0; bottom:0; height:360px;
-                  background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.88) 45%); }
   .now { position:relative; overflow:hidden; display:flex; align-items:center; gap:12px; height:52px; flex:none; padding:0 24px; border-radius:26px; white-space:nowrap;
          font-size:28px; font-weight:800; line-height:1.3; }
   .now > * { position:relative; }
@@ -149,7 +146,6 @@
     .grid { grid-template-columns:repeat(auto-fill, minmax(205px, 1fr)); gap:18px 16px; }
     .card .cap { margin-top:6px; font-size:18px; }
     .band { padding:26px 20px 8px; gap:8px; }
-    .band::before { height:260px; }
     .now { height:40px; font-size:22px; padding:0 18px; }
     .answer { font-size:28px; }
     .act { height:46px; font-size:18px; }
@@ -193,7 +189,6 @@
     .stage .answer, .stage .err { margin:auto 0; }
     .band.fin { position:fixed; inset:0; justify-content:center; }
     .now { font-size:24px; }
-    .band::before { display:none; } /* nothing covers the picture here */
     .answer { font-size:30px; padding:0; }
     .row { width:100%; gap:6px; }
     .act { min-width:48px; padding:0 8px; }
