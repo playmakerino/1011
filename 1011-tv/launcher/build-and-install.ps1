@@ -27,8 +27,11 @@ if (-not (Test-Path local.properties)) {
 }
 
 # As a separate process: Windows PowerShell 5.1 turns Gradle's warnings on stderr into errors under Stop.
+# Not -Wait: that also waits for the Gradle daemon, which never exits, so the script hangs after the build is done.
 $gradle = Start-Process -FilePath (Join-Path $PSScriptRoot 'gradlew.bat') -WorkingDirectory $PSScriptRoot `
-    -ArgumentList 'assembleRelease', '-q', '--console=plain' -NoNewWindow -Wait -PassThru
+    -ArgumentList 'assembleRelease', '-q', '--console=plain' -NoNewWindow -PassThru
+$null = $gradle.Handle   # without it ExitCode stays empty once the process is gone
+$gradle.WaitForExit()
 if ($gradle.ExitCode -ne 0) { throw 'Gradle build failed' }
 
 $py = '..\tools\venv\Scripts\python.exe'
