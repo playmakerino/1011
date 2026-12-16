@@ -371,10 +371,11 @@ document.addEventListener("keydown", e => {
   if (!e.key.startsWith("Arrow") || document.activeElement === $("q")) return;
   const inPlayer = $("home").hidden; // on the TV the arrows choose a button in the player too (OK presses it)
   if (inPlayer && Dictation.arrows) return;
-  const items = [...document.querySelectorAll(inPlayer ? "#band button:not(:disabled)" : "#home [data-go]:not(:disabled), #home [data-pick]")].filter(x => x.offsetParent);
+  const now = document.activeElement;
+  const items = [...document.querySelectorAll(inPlayer ? "#band button" : "#home [data-go]:not(:disabled), #home [data-pick]")]
+    .filter(x => x.offsetParent && (x === now || !x.classList.contains("off"))); // a dimmed one is skipped, but can be left
   if (!items.length) return;
   e.preventDefault();
-  const now = document.activeElement;
   if (!items.includes(now)) { (items.find(x => "next" in x.dataset || x.dataset.k === "primary") || items.find(x => x.dataset.go) || items[0]).focus(); return; }
   const a = now.getBoundingClientRect(), side = e.key === "ArrowLeft" || e.key === "ArrowRight";
   let best = null, bestD = Infinity;
@@ -446,7 +447,9 @@ Dictation.start($("yt"), s => {
   // (on the TV always: the remote's OK presses the chosen button)
   const f = document.activeElement, keep = band.contains(f) && (ON_TV || f.matches(":focus-visible")) ? f.dataset.k : "";
 
-  const btn = (k, cls, act, ic, label, name) => '<button class="act ' + cls + '" data-k="' + k + '"' + (/\boff\b/.test(cls) ? " disabled" : "") + ' onclick="Dictation.' + act + '" title="' + name +
+  const btn = (k, cls, act, ic, label, name) => '<button class="act ' + cls + '" data-k="' + k + '"' + (/\boff\b/.test(cls) ? ' aria-disabled="true"' : "") +
+    // a dimmed button still keeps the focus (the remote stays where it was) but does nothing
+    ' onclick="if (!this.classList.contains(\'off\')) Dictation.' + act + '" title="' + name +
     '" aria-label="' + name + '">' + (ic ? icon(ic) : "") + label + "</button>";
   band.className = "band" + (fin ? " fin" : "");
   if (fin) {
@@ -475,7 +478,8 @@ Dictation.start($("yt"), s => {
       "</div></div>";
   }
   // on the TV a button is always chosen: the same one again, or else the main button
-  const again = (keep && band.querySelector('[data-k="' + keep + '"]:not(:disabled)')) || (ON_TV && band.querySelector('[data-k="primary"]:not(:disabled)'));
+  // (a dimmed one too: after Replay the focus stays on Replay)
+  const again = (keep && band.querySelector('[data-k="' + keep + '"]')) || (ON_TV && band.querySelector('[data-k="primary"]:not(.off)'));
   if (again) again.focus();
 });
 route();
