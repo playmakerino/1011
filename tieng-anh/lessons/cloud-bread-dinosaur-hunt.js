@@ -441,8 +441,13 @@ LESSONS.push({
   },
   {
    "s": 331.58,
+   "e": 332.8,
+   "t": "It's a dinosaur."
+  },
+  {
+   "s": 332.8,
    "e": 333.85,
-   "t": "It's a dinosaur. A dinosaur."
+   "t": "A dinosaur."
   },
   {
    "s": 336.26,

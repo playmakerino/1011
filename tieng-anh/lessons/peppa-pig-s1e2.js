@@ -31,9 +31,9 @@ LESSONS.push({
    "t": "Sometimes, George likes to scare Peppa with Mr. Dinosaur."
   },
   {
-   "s": 41.02,
+   "s": 42.05,
    "e": 43.81,
-   "t": "Grr! Eek, too scary!"
+   "t": "Eek, too scary!"
   },
   {
    "s": 49.74,
@@ -72,8 +72,13 @@ LESSONS.push({
   },
   {
    "s": 73.6,
+   "e": 74.77,
+   "t": "Good night, Peppa."
+  },
+  {
+   "s": 75.2,
    "e": 76.71,
-   "t": "Good night, Peppa. Good night, Mummy."
+   "t": "Good night, Mummy."
   },
   {
    "s": 77.3,
@@ -97,8 +102,13 @@ LESSONS.push({
   },
   {
    "s": 95.32,
+   "e": 96.05,
+   "t": "Whee!"
+  },
+  {
+   "s": 96.3,
    "e": 98.63,
-   "t": "Whee! And catching him when he falls back down."
+   "t": "And catching him when he falls back down."
   },
   {
    "s": 98.8,

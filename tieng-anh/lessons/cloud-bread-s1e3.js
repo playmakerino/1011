@@ -361,8 +361,8 @@ LESSONS.push({
   },
   {
    "s": 306.38,
-   "e": 308.37,
-   "t": "Pajamas. Mommy."
+   "e": 307.35,
+   "t": "Pajamas."
   },
   {
    "s": 319.1,

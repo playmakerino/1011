@@ -137,8 +137,13 @@ LESSONS.push({
   },
   {
    "s": 146.94,
+   "e": 147.66,
+   "t": "Freeze!"
+  },
+  {
+   "s": 147.66,
    "e": 148.41,
-   "t": "Freeze! Give me that..."
+   "t": "Give me that..."
   },
   {
    "s": 150.94,

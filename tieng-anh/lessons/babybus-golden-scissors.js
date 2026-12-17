@@ -111,9 +111,9 @@ LESSONS.push({
    "t": "Sheriff Labrador, someone stole my precious golden scissors!"
   },
   {
-   "s": 100.74,
+   "s": 101.41,
    "e": 102.56,
-   "t": "What? They're stolen?"
+   "t": "They're stolen?"
   },
   {
    "s": 102.56,

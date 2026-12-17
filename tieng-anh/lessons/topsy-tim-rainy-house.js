@@ -241,8 +241,8 @@ LESSONS.push({
   },
   {
    "s": 188.48,
-   "e": 190.28,
-   "t": "Come on. Hello, Tim."
+   "e": 189.3,
+   "t": "Come on."
   },
   {
    "s": 190.28,

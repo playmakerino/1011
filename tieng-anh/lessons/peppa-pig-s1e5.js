@@ -192,8 +192,13 @@ LESSONS.push({
   },
   {
    "s": 189.16,
+   "e": 191.04,
+   "t": "Five, six..."
+  },
+  {
+   "s": 191.04,
    "e": 193.0,
-   "t": "Five, six... George, come over here."
+   "t": "George, come over here."
   },
   {
    "s": 193.03,

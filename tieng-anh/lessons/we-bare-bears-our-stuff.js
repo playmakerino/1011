@@ -85,9 +85,9 @@ LESSONS.push({
    "t": "Panda, be careful!"
   },
   {
-   "s": 93.39,
+   "s": 94.6,
    "e": 95.95,
-   "t": "Ah! Ah! We're coming out."
+   "t": "Ah! We're coming out."
   },
   {
    "s": 97.0,
@@ -241,8 +241,13 @@ LESSONS.push({
   },
   {
    "s": 211.46,
+   "e": 212.56,
+   "t": "My phone!"
+  },
+  {
+   "s": 212.62,
    "e": 213.51,
-   "t": "My phone! My wallet!"
+   "t": "My wallet!"
   },
   {
    "s": 213.68,

@@ -307,7 +307,7 @@ LESSONS.push({
   {
    "s": 186.41,
    "e": 187.29,
-   "t": "See you tomorrow, Joy. Bye."
+   "t": "See you tomorrow, Joy."
   },
   {
    "s": 187.51,
@@ -891,8 +891,13 @@ LESSONS.push({
   },
   {
    "s": 599.47,
+   "e": 601.14,
+   "t": "And I've got your books, twins."
+  },
+  {
+   "s": 601.17,
    "e": 602.08,
-   "t": "And I've got your books, twins. Thank you."
+   "t": "Thank you."
   },
   {
    "s": 606.03,

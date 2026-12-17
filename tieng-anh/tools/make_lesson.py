@@ -132,7 +132,8 @@ def tidy(items, heard):
     """Drop casual one-word lines and lines that are only character names; cut long ones; set every start and end.
     heard: the spoken words from words.py."""
     names = names_in(items)
-    out = time_lines([x for x in items if not is_casual(x["t"]) and not only_names(x["t"], names)], heard)
+    keep = lambda x: not is_casual(x["t"]) and not only_names(x["t"], names)
+    out = [x for x in time_lines([x for x in items if keep(x)], heard) if keep(x)]   # again: pieces of a cut line
     for x in out:
         if x.pop("unsure", False):
             print(f'  listen to this one, not all its words were recognised: {x["s"]:.2f}-{x["e"]:.2f} {x["t"]}')

@@ -31,9 +31,9 @@ LESSONS.push({
    "t": "Keep your arms up!"
   },
   {
-   "s": 45.37,
+   "s": 47.04,
    "e": 47.99,
-   "t": "Aah! Again!"
+   "t": "Again!"
   },
   {
    "s": 47.99,
@@ -152,8 +152,13 @@ LESSONS.push({
   },
   {
    "s": 113.38,
+   "e": 114.51,
+   "t": "Bwut!"
+  },
+  {
+   "s": 114.51,
    "e": 115.41,
-   "t": "Bwut! You, get it!"
+   "t": "You, get it!"
   },
   {
    "s": 115.41,
@@ -167,8 +172,13 @@ LESSONS.push({
   },
   {
    "s": 118.18,
+   "e": 118.79,
+   "t": "I got it!"
+  },
+  {
+   "s": 118.79,
    "e": 119.48,
-   "t": "I got it! Oh, good."
+   "t": "Oh, good."
   },
   {
    "s": 119.48,
@@ -177,8 +187,13 @@ LESSONS.push({
   },
   {
    "s": 120.48,
+   "e": 120.77,
+   "t": "Bwut!"
+  },
+  {
+   "s": 120.77,
    "e": 123.38,
-   "t": "Bwut! Ah, Mum, you're making it harder!"
+   "t": "Ah, Mum, you're making it harder!"
   },
   {
    "s": 123.42,
@@ -261,9 +276,9 @@ LESSONS.push({
    "t": "Ah! My newspaper."
   },
   {
-   "s": 164.61,
+   "s": 165.66,
    "e": 166.85,
-   "t": "Dad! Bingo, help!"
+   "t": "Bingo, help!"
   },
   {
    "s": 166.86,
@@ -282,8 +297,8 @@ LESSONS.push({
   },
   {
    "s": 174.48,
-   "e": 176.33,
-   "t": "Look! Wow."
+   "e": 175.17,
+   "t": "Look!"
   },
   {
    "s": 176.5,
@@ -386,9 +401,9 @@ LESSONS.push({
    "t": "Let go!"
   },
   {
-   "s": 216.18,
+   "s": 216.82,
    "e": 217.75,
-   "t": "Aah! I'll get it!"
+   "t": "I'll get it!"
   },
   {
    "s": 218.12,
@@ -412,8 +427,13 @@ LESSONS.push({
   },
   {
    "s": 232.47,
+   "e": 234.93,
+   "t": "Ah, there's too many toys on the ground!"
+  },
+  {
+   "s": 234.93,
    "e": 235.43,
-   "t": "Ah, there's too many toys on the ground! Bwut!"
+   "t": "Bwut!"
   },
   {
    "s": 235.43,
@@ -457,8 +477,13 @@ LESSONS.push({
   },
   {
    "s": 266.07,
+   "e": 266.66,
+   "t": "You get it!"
+  },
+  {
+   "s": 266.66,
    "e": 267.15,
-   "t": "You get it! Yah!"
+   "t": "Yah!"
   },
   {
    "s": 268.3,
@@ -651,9 +676,9 @@ LESSONS.push({
    "t": "Did I make that a little too fun?"
   },
   {
-   "s": 357.08,
+   "s": 357.47,
    "e": 358.91,
-   "t": "Yes. Yeah, you did."
+   "t": "Yeah, you did."
   },
   {
    "s": 359.94,
