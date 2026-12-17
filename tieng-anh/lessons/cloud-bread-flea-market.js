@@ -60,8 +60,13 @@ LESSONS.push({
   },
   {
    "s": 37.52,
+   "e": 39.64,
+   "t": "With the money we earn from the flea market,"
+  },
+  {
+   "s": 39.64,
    "e": 42.87,
-   "t": "With the money we earn from the flea market, we're going to buy a fire alarm system for our classroom."
+   "t": "we're going to buy a fire alarm system for our classroom."
   },
   {
    "s": 42.87,
@@ -100,8 +105,13 @@ LESSONS.push({
   },
   {
    "s": 63.34,
+   "e": 65.22,
+   "t": "If you sell the things you need now,"
+  },
+  {
+   "s": 65.22,
    "e": 67.0,
-   "t": "If you sell the things you need now, you'll just have to buy them again."
+   "t": "you'll just have to buy them again."
   },
   {
    "s": 67.02,
@@ -260,8 +270,13 @@ LESSONS.push({
   },
   {
    "s": 155.46,
+   "e": 156.76,
+   "t": "If there are any left,"
+  },
+  {
+   "s": 156.8,
    "e": 158.16,
-   "t": "If there are any left, I'll give you some later."
+   "t": "I'll give you some later."
   },
   {
    "s": 160.02,
@@ -295,8 +310,13 @@ LESSONS.push({
   },
   {
    "s": 173.92,
+   "e": 174.94,
+   "t": "Under the sun,"
+  },
+  {
+   "s": 174.94,
    "e": 178.33,
-   "t": "Under the sun, they shine in the seven colors of the rainbow."
+   "t": "they shine in the seven colors of the rainbow."
   },
   {
    "s": 178.54,
@@ -585,8 +605,13 @@ LESSONS.push({
   },
   {
    "s": 343.72,
+   "e": 347.53,
+   "t": "First, Officer Elephant came and bought my bread,"
+  },
+  {
+   "s": 347.68,
    "e": 350.62,
-   "t": "First, Officer Elephant came and bought my bread, so I bought a bead from Ruiz."
+   "t": "so I bought a bead from Ruiz."
   },
   {
    "s": 350.62,
@@ -625,8 +650,13 @@ LESSONS.push({
   },
   {
    "s": 368.62,
+   "e": 370.05,
+   "t": "With just one coin,"
+  },
+  {
+   "s": 370.08,
    "e": 372.69,
-   "t": "With just one coin, you children sold your items to each other."
+   "t": "you children sold your items to each other."
   },
   {
    "s": 372.7,
@@ -640,8 +670,13 @@ LESSONS.push({
   },
   {
    "s": 381.42,
+   "e": 382.51,
+   "t": "so in that case,"
+  },
+  {
+   "s": 382.51,
    "e": 384.57,
-   "t": "so in that case, you did an excellent job."
+   "t": "you did an excellent job."
   },
   {
    "s": 387.47,
@@ -675,8 +710,13 @@ LESSONS.push({
   },
   {
    "s": 401.74,
+   "e": 404.34,
+   "t": "Now, please clean up your area,"
+  },
+  {
+   "s": 404.38,
    "e": 405.81,
-   "t": "Now, please clean up your area, and let's head back."
+   "t": "and let's head back."
   },
   {
    "s": 407.63,
@@ -705,8 +745,13 @@ LESSONS.push({
   },
   {
    "s": 419.0,
+   "e": 421.82,
+   "t": "And I'm cleaning the shoes that are too small for me,"
+  },
+  {
+   "s": 421.88,
    "e": 424.21,
-   "t": "And I'm cleaning the shoes that are too small for me, so I can sell them at the flea market."
+   "t": "so I can sell them at the flea market."
   },
   {
    "s": 424.21,
@@ -725,8 +770,13 @@ LESSONS.push({
   },
   {
    "s": 430.38,
+   "e": 432.06,
+   "t": "You kids help me a lot,"
+  },
+  {
+   "s": 432.12,
    "e": 434.03,
-   "t": "You kids help me a lot, so I guess I can help you, too."
+   "t": "so I guess I can help you, too."
   },
   {
    "s": 435.1,
@@ -735,8 +785,13 @@ LESSONS.push({
   },
   {
    "s": 436.56,
+   "e": 438.73,
+   "t": "That day, Mom, Hongshi,"
+  },
+  {
+   "s": 438.73,
    "e": 441.39,
-   "t": "That day, Mom, Hongshi, and I cleaned our toys and shoes together."
+   "t": "and I cleaned our toys and shoes together."
   },
   {
    "s": 441.66,

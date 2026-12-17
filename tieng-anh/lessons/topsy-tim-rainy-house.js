@@ -41,8 +41,13 @@ LESSONS.push({
   },
   {
    "s": 79.88,
+   "e": 81.71,
+   "t": "We've got a hole in our roof,"
+  },
+  {
+   "s": 81.82,
    "e": 84.97,
-   "t": "We've got a hole in our roof, and the rain is dripping through our bedroom ceiling,"
+   "t": "and the rain is dripping through our bedroom ceiling,"
   },
   {
    "s": 85.3,
@@ -96,8 +101,13 @@ LESSONS.push({
   },
   {
    "s": 111.04,
+   "e": 113.86,
+   "t": "Well, Dad thinks a tile's come loose,"
+  },
+  {
+   "s": 113.86,
    "e": 115.4,
-   "t": "Well, Dad thinks a tile's come loose, so he's coming home to fix it."
+   "t": "so he's coming home to fix it."
   },
   {
    "s": 115.48,
@@ -121,8 +131,13 @@ LESSONS.push({
   },
   {
    "s": 124.0,
+   "e": 125.41,
+   "t": "Dad will fix the roof,"
+  },
+  {
+   "s": 125.41,
    "e": 128.11,
-   "t": "Dad will fix the roof, and I will wash and dry your sheets."
+   "t": "and I will wash and dry your sheets."
   },
   {
    "s": 129.6,
@@ -136,8 +151,13 @@ LESSONS.push({
   },
   {
    "s": 134.22,
+   "e": 137.3,
+   "t": "Little Moon Bunny's my favourite cuddly toy of all,"
+  },
+  {
+   "s": 137.34,
    "e": 139.12,
-   "t": "Little Moon Bunny's my favourite cuddly toy of all, and now he's all wet."
+   "t": "and now he's all wet."
   },
   {
    "s": 139.24,

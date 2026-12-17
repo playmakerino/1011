@@ -116,8 +116,13 @@ LESSONS.push({
   },
   {
    "s": 69.12,
+   "e": 72.24,
+   "t": "Well, it looks like it flew into the greenhouse,"
+  },
+  {
+   "s": 72.24,
    "e": 74.51,
-   "t": "Well, it looks like it flew into the greenhouse, and now it can't find its way out."
+   "t": "and now it can't find its way out."
   },
   {
    "s": 74.66,
@@ -161,8 +166,13 @@ LESSONS.push({
   },
   {
    "s": 109.7,
+   "e": 111.59,
+   "t": "Hongshi, Uncle Kook,"
+  },
+  {
+   "s": 111.88,
    "e": 115.74,
-   "t": "Hongshi, Uncle Kook, let's try to find Grandma Daisy's flower and bring it back to her."
+   "t": "let's try to find Grandma Daisy's flower and bring it back to her."
   },
   {
    "s": 117.88,
@@ -201,8 +211,13 @@ LESSONS.push({
   },
   {
    "s": 136.22,
+   "e": 140.22,
+   "t": "Well, Grandma Daisy said the flower was shimmery purple,"
+  },
+  {
+   "s": 140.26,
    "e": 141.83,
-   "t": "Well, Grandma Daisy said the flower was shimmery purple, pink, and yellow."
+   "t": "pink, and yellow."
   },
   {
    "s": 141.92,
@@ -311,8 +326,13 @@ LESSONS.push({
   },
   {
    "s": 213.68,
+   "e": 216.83,
+   "t": "Grandma Daisy, Grandma Daisy, look,"
+  },
+  {
+   "s": 216.84,
    "e": 218.71,
-   "t": "Grandma Daisy, Grandma Daisy, look, we have a surprise for you."
+   "t": "we have a surprise for you."
   },
   {
    "s": 218.76,
@@ -436,8 +456,13 @@ LESSONS.push({
   },
   {
    "s": 309.94,
+   "e": 310.84,
+   "t": "To be honest,"
+  },
+  {
+   "s": 310.88,
    "e": 313.93,
-   "t": "To be honest, it's the only place where I can be truly happy."
+   "t": "it's the only place where I can be truly happy."
   },
   {
    "s": 314.0,
@@ -536,8 +561,13 @@ LESSONS.push({
   },
   {
    "s": 406.38,
+   "e": 409.69,
+   "t": "Grammy Daisy, we just wanted to tell you,"
+  },
+  {
+   "s": 410.08,
    "e": 412.88,
-   "t": "Grammy Daisy, we just wanted to tell you, we returned your flower to High Green Hill."
+   "t": "we returned your flower to High Green Hill."
   },
   {
    "s": 412.94,
@@ -581,8 +611,13 @@ LESSONS.push({
   },
   {
    "s": 437.66,
+   "e": 440.57,
+   "t": "A beautiful flower grew in her greenhouse,"
+  },
+  {
+   "s": 440.68,
    "e": 444.71,
-   "t": "A beautiful flower grew in her greenhouse, and now she can look at it any time she wants."
+   "t": "and now she can look at it any time she wants."
   }
  ]
 });

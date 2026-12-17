@@ -126,8 +126,13 @@ LESSONS.push({
   },
   {
    "s": 90.04,
+   "e": 91.81,
+   "t": "You help the needy,"
+  },
+  {
+   "s": 92.08,
    "e": 101.63,
-   "t": "You help the needy, plus there'll be more room in your toy chest so your mom and dad can buy you lots of new toys at my store."
+   "t": "plus there'll be more room in your toy chest so your mom and dad can buy you lots of new toys at my store."
   },
   {
    "s": 101.74,
@@ -241,13 +246,23 @@ LESSONS.push({
   },
   {
    "s": 166.6,
+   "e": 169.37,
+   "t": "I guess I don't play with them very much anymore,"
+  },
+  {
+   "s": 169.46,
    "e": 172.37,
-   "t": "I guess I don't play with them very much anymore, and I bet someone else will really like them."
+   "t": "and I bet someone else will really like them."
   },
   {
    "s": 172.69,
+   "e": 177.83,
+   "t": "Here's Florange the orange dinosaur, Mr. McBear,"
+  },
+  {
+   "s": 177.88,
    "e": 180.79,
-   "t": "Here's Florange the orange dinosaur, Mr. McBear, and Zoom-Zoom Taxi and Doggy Boy."
+   "t": "and Zoom-Zoom Taxi and Doggy Boy."
   },
   {
    "s": 180.88,
@@ -361,8 +376,13 @@ LESSONS.push({
   },
   {
    "s": 257.58,
+   "e": 258.62,
+   "t": "If we hurry,"
+  },
+  {
+   "s": 258.68,
    "e": 260.11,
-   "t": "If we hurry, we can catch up with him."
+   "t": "we can catch up with him."
   },
   {
    "s": 260.3,
@@ -411,8 +431,13 @@ LESSONS.push({
   },
   {
    "s": 296.22,
+   "e": 297.42,
+   "t": "Oh, hey, uh,"
+  },
+  {
+   "s": 297.42,
    "e": 299.83,
-   "t": "Oh, hey, uh, Mr. Raccoon was carrying an umbrella."
+   "t": "Mr. Raccoon was carrying an umbrella."
   },
   {
    "s": 300.3,
@@ -436,13 +461,23 @@ LESSONS.push({
   },
   {
    "s": 316.66,
+   "e": 318.67,
+   "t": "There are so many umbrellas,"
+  },
+  {
+   "s": 318.7,
    "e": 321.46,
-   "t": "There are so many umbrellas, but Mr. Raccoon has gotta be down there somewhere."
+   "t": "but Mr. Raccoon has gotta be down there somewhere."
   },
   {
    "s": 321.52,
+   "e": 323.99,
+   "t": "We just have to keep looking under each umbrella,"
+  },
+  {
+   "s": 323.99,
    "e": 325.19,
-   "t": "We just have to keep looking under each umbrella, and I bet we can..."
+   "t": "and I bet we can..."
   },
   {
    "s": 327.92,
@@ -466,8 +501,18 @@ LESSONS.push({
   },
   {
    "s": 337.26,
+   "e": 339.82,
+   "t": "But if we can't see the umbrellas,"
+  },
+  {
+   "s": 339.88,
+   "e": 342.33,
+   "t": "we can't find Mr. Raccoon,"
+  },
+  {
+   "s": 342.4,
    "e": 345.83,
-   "t": "But if we can't see the umbrellas, we can't find Mr. Raccoon, and then Mori is gone forever."
+   "t": "and then Mori is gone forever."
   },
   {
    "s": 345.86,
@@ -536,8 +581,13 @@ LESSONS.push({
   },
   {
    "s": 376.88,
+   "e": 378.01,
+   "t": "Wait a minute,"
+  },
+  {
+   "s": 378.2,
    "e": 381.53,
-   "t": "Wait a minute, that's the sound Mr. Raccoon's pogo stick makes."
+   "t": "that's the sound Mr. Raccoon's pogo stick makes."
   },
   {
    "s": 382.4,
@@ -606,8 +656,13 @@ LESSONS.push({
   },
   {
    "s": 428.43,
+   "e": 431.53,
+   "t": "And now since the two of you are so far from home,"
+  },
+  {
+   "s": 431.82,
    "e": 434.59,
-   "t": "And now since the two of you are so far from home, what would you say to a ride back?"
+   "t": "what would you say to a ride back?"
   },
   {
    "s": 434.66,

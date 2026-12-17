@@ -31,8 +31,13 @@ LESSONS.push({
   },
   {
    "s": 29.88,
+   "e": 31.88,
+   "t": "Once you hear my super heavy beats,"
+  },
+  {
+   "s": 31.92,
    "e": 34.63,
-   "t": "Once you hear my super heavy beats, you'll have no choice but to dance in the streets."
+   "t": "you'll have no choice but to dance in the streets."
   },
   {
    "s": 36.48,
@@ -51,13 +56,23 @@ LESSONS.push({
   },
   {
    "s": 55.9,
+   "e": 58.33,
+   "t": "No one can resist moving to my music,"
+  },
+  {
+   "s": 58.36,
    "e": 62.19,
-   "t": "No one can resist moving to my music, except me, because I'm behind soundproof glass."
+   "t": "except me, because I'm behind soundproof glass."
   },
   {
    "s": 63.42,
+   "e": 65.78,
+   "t": "Now dance to Foggy Bottom, y'all,"
+  },
+  {
+   "s": 65.8,
    "e": 68.53,
-   "t": "Now dance to Foggy Bottom, y'all, where I'll be your mayor once and for all."
+   "t": "where I'll be your mayor once and for all."
   },
   {
    "s": 73.4,
@@ -106,8 +121,13 @@ LESSONS.push({
   },
   {
    "s": 129.96,
+   "e": 130.74,
+   "t": "Out of my way,"
+  },
+  {
+   "s": 130.74,
    "e": 133.28,
-   "t": "Out of my way, pups, or prepare to dance!"
+   "t": "pups, or prepare to dance!"
   },
   {
    "s": 133.36,
@@ -206,8 +226,13 @@ LESSONS.push({
   },
   {
    "s": 257.12,
+   "e": 259.43,
+   "t": "Thank you, Ryder and the Mighty Pups,"
+  },
+  {
+   "s": 259.44,
    "e": 261.2,
-   "t": "Thank you, Ryder and the Mighty Pups, for stopping that racket!"
+   "t": "for stopping that racket!"
   },
   {
    "s": 261.24,
@@ -221,8 +246,13 @@ LESSONS.push({
   },
   {
    "s": 266.24,
+   "e": 269.35,
+   "t": "And if you've ever got a supersonic sound to squelch,"
+  },
+  {
+   "s": 269.42,
    "e": 270.94,
-   "t": "And if you've ever got a supersonic sound to squelch, just yelp for help."
+   "t": "just yelp for help."
   },
   {
    "s": 272.0,

@@ -6,8 +6,13 @@ LESSONS.push({
  "lines": [
   {
    "s": 7.1,
+   "e": 10.24,
+   "t": "One day, my brother Hongshi and I had a great time,"
+  },
+  {
+   "s": 10.32,
    "e": 13.51,
-   "t": "One day, my brother Hongshi and I had a great time, and we didn't even say a single word to each other."
+   "t": "and we didn't even say a single word to each other."
   },
   {
    "s": 13.78,
@@ -56,8 +61,13 @@ LESSONS.push({
   },
   {
    "s": 32.64,
+   "e": 37.1,
+   "t": "Mimes can make funny faces or pretend they're doing things,"
+  },
+  {
+   "s": 37.2,
    "e": 39.49,
-   "t": "Mimes can make funny faces or pretend they're doing things, and they do it all without speaking."
+   "t": "and they do it all without speaking."
   },
   {
    "s": 39.74,
@@ -106,8 +116,13 @@ LESSONS.push({
   },
   {
    "s": 70.16,
+   "e": 71.77,
+   "t": "I bet I could go a,"
+  },
+  {
+   "s": 71.9,
    "e": 74.66,
-   "t": "I bet I could go a, a whole hour without talking at all."
+   "t": "a whole hour without talking at all."
   },
   {
    "s": 74.66,
@@ -136,8 +151,13 @@ LESSONS.push({
   },
   {
    "s": 92.82,
+   "e": 97.49,
+   "t": "Oh, that's too bad because Grandma Daisy is babysitting tomorrow,"
+  },
+  {
+   "s": 97.6,
    "e": 101.67,
-   "t": "Oh, that's too bad because Grandma Daisy is babysitting tomorrow, and I wanted to ask what you'd like to do with her while she's here."
+   "t": "and I wanted to ask what you'd like to do with her while she's here."
   },
   {
    "s": 106.48,
@@ -176,8 +196,13 @@ LESSONS.push({
   },
   {
    "s": 136.08,
+   "e": 138.85,
+   "t": "You wanna walk outside, um,"
+  },
+  {
+   "s": 138.98,
    "e": 140.97,
-   "t": "You wanna walk outside, um, uh, to the post office?"
+   "t": "uh, to the post office?"
   },
   {
    "s": 141.12,
@@ -226,8 +251,13 @@ LESSONS.push({
   },
   {
    "s": 169.92,
+   "e": 172.51,
+   "t": "We could tell exactly what you were thinking,"
+  },
+  {
+   "s": 172.6,
    "e": 174.97,
-   "t": "We could tell exactly what you were thinking, and you didn't even say a word."
+   "t": "and you didn't even say a word."
   },
   {
    "s": 184.68,
@@ -266,8 +296,13 @@ LESSONS.push({
   },
   {
    "s": 213.0,
+   "e": 215.24,
+   "t": "Okay, I'm Captain Ria,"
+  },
+  {
+   "s": 215.36,
    "e": 218.49,
-   "t": "Okay, I'm Captain Ria, and we just crash landed our spaceships on Mars."
+   "t": "and we just crash landed our spaceships on Mars."
   },
   {
    "s": 218.56,
@@ -376,8 +411,13 @@ LESSONS.push({
   },
   {
    "s": 285.5,
+   "e": 288.21,
+   "t": "I want it to look exactly like the street,"
+  },
+  {
+   "s": 288.21,
    "e": 291.53,
-   "t": "I want it to look exactly like the street, but, eh, it's not quite right."
+   "t": "but, eh, it's not quite right."
   },
   {
    "s": 292.64,
@@ -456,8 +496,13 @@ LESSONS.push({
   },
   {
    "s": 341.4,
+   "e": 344.55,
+   "t": "Oh, maybe he should be a little bit bigger than that,"
+  },
+  {
+   "s": 344.56,
    "e": 346.05,
-   "t": "Oh, maybe he should be a little bit bigger than that, and riding a bike."
+   "t": "and riding a bike."
   },
   {
    "s": 347.1,
@@ -476,8 +521,13 @@ LESSONS.push({
   },
   {
    "s": 359.4,
+   "e": 361.51,
+   "t": "Oh, you two were so quiet,"
+  },
+  {
+   "s": 361.51,
    "e": 363.45,
-   "t": "Oh, you two were so quiet, I could barely hear you come in."
+   "t": "I could barely hear you come in."
   },
   {
    "s": 363.92,
@@ -566,8 +616,18 @@ LESSONS.push({
   },
   {
    "s": 435.36,
+   "e": 437.89,
+   "t": "So neither of us ended up winning,"
+  },
+  {
+   "s": 437.98,
+   "e": 440.37,
+   "t": "but neither of us lost either,"
+  },
+  {
+   "s": 440.48,
    "e": 445.77,
-   "t": "So neither of us ended up winning, but neither of us lost either, and we found out we could say everything we wanted without a single word."
+   "t": "and we found out we could say everything we wanted without a single word."
   }
  ]
 });

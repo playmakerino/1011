@@ -111,8 +111,13 @@ LESSONS.push({
   },
   {
    "s": 99.1,
+   "e": 100.57,
+   "t": "Dad fixed the roof,"
+  },
+  {
+   "s": 100.86,
    "e": 105.19,
-   "t": "Dad fixed the roof, but DIY Derek is painting over where the leak was inside."
+   "t": "but DIY Derek is painting over where the leak was inside."
   },
   {
    "s": 106.02,
@@ -131,8 +136,13 @@ LESSONS.push({
   },
   {
    "s": 110.72,
+   "e": 111.88,
+   "t": "It's my home time,"
+  },
+  {
+   "s": 111.88,
    "e": 115.04,
-   "t": "It's my home time, so you two can help me tidy up."
+   "t": "so you two can help me tidy up."
   },
   {
    "s": 115.81,
@@ -271,8 +281,13 @@ LESSONS.push({
   },
   {
    "s": 178.2,
+   "e": 180.3,
+   "t": "If we can't sleep in our bedroom tonight,"
+  },
+  {
+   "s": 180.3,
    "e": 182.63,
-   "t": "If we can't sleep in our bedroom tonight, where are we going to sleep, Topsy?"
+   "t": "where are we going to sleep, Topsy?"
   },
   {
    "s": 182.76,
@@ -306,13 +321,23 @@ LESSONS.push({
   },
   {
    "s": 192.08,
+   "e": 194.11,
+   "t": "If we can't sleep in our bedroom tonight,"
+  },
+  {
+   "s": 194.11,
    "e": 195.95,
-   "t": "If we can't sleep in our bedroom tonight, where are we going to sleep?"
+   "t": "where are we going to sleep?"
   },
   {
    "s": 195.96,
+   "e": 197.5,
+   "t": "Well, we haven't got a spare room,"
+  },
+  {
+   "s": 197.5,
    "e": 199.49,
-   "t": "Well, we haven't got a spare room, so we're gonna have to think about something else."
+   "t": "so we're gonna have to think about something else."
   },
   {
    "s": 199.62,
@@ -671,8 +696,13 @@ LESSONS.push({
   },
   {
    "s": 470.95,
+   "e": 476.29,
+   "t": "We were being quiet and pretending to be asleep when we heard Mummy say,"
+  },
+  {
+   "s": 476.29,
    "e": 480.1,
-   "t": "We were being quiet and pretending to be asleep when we heard Mummy say, \"I want us to move to a bigger house.\""
+   "t": "\"I want us to move to a bigger house.\""
   },
   {
    "s": 480.59,
@@ -681,8 +711,13 @@ LESSONS.push({
   },
   {
    "s": 482.99,
+   "e": 484.88,
+   "t": "One with a proper spare bedroom,"
+  },
+  {
+   "s": 485.25,
    "e": 487.34,
-   "t": "One with a proper spare bedroom, not camp beds on the living room floor."
+   "t": "not camp beds on the living room floor."
   },
   {
    "s": 488.47,

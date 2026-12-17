@@ -26,8 +26,13 @@ LESSONS.push({
   },
   {
    "s": 41.94,
+   "e": 44.43,
+   "t": "If chickens and baby chicks have wings,"
+  },
+  {
+   "s": 44.5,
    "e": 46.15,
-   "t": "If chickens and baby chicks have wings, why can't they fly?"
+   "t": "why can't they fly?"
   },
   {
    "s": 46.6,
@@ -46,8 +51,13 @@ LESSONS.push({
   },
   {
    "s": 52.36,
+   "e": 55.33,
+   "t": "Well, uh, chickens and, uh,"
+  },
+  {
+   "s": 55.34,
    "e": 58.56,
-   "t": "Well, uh, chickens and, uh, baby chicks have not been flying for a long time."
+   "t": "baby chicks have not been flying for a long time."
   },
   {
    "s": 58.68,
@@ -176,8 +186,13 @@ LESSONS.push({
   },
   {
    "s": 165.98,
+   "e": 167.59,
+   "t": "While we were on the phone,"
+  },
+  {
+   "s": 167.6,
    "e": 169.52,
-   "t": "While we were on the phone, the chicks found the cloud bread."
+   "t": "the chicks found the cloud bread."
   },
   {
    "s": 169.62,
@@ -231,8 +246,13 @@ LESSONS.push({
   },
   {
    "s": 207.0,
+   "e": 208.48,
+   "t": "But when we caught up to them,"
+  },
+  {
+   "s": 208.52,
    "e": 210.39,
-   "t": "But when we caught up to them, they looked very happy."
+   "t": "they looked very happy."
   },
   {
    "s": 210.96,
@@ -371,8 +391,13 @@ LESSONS.push({
   },
   {
    "s": 321.3,
+   "e": 322.83,
+   "t": "Okay, little chickie,"
+  },
+  {
+   "s": 322.83,
    "e": 324.51,
-   "t": "Okay, little chickie, let's get you back to your mama."
+   "t": "let's get you back to your mama."
   },
   {
    "s": 324.51,
@@ -461,8 +486,13 @@ LESSONS.push({
   },
   {
    "s": 413.82,
+   "e": 415.16,
+   "t": "Oh, my Hongshi,"
+  },
+  {
+   "s": 415.82,
    "e": 417.83,
-   "t": "Oh, my Hongshi, have you been waiting for a long time?"
+   "t": "have you been waiting for a long time?"
   },
   {
    "s": 417.94,
@@ -486,8 +516,13 @@ LESSONS.push({
   },
   {
    "s": 429.74,
+   "e": 432.94,
+   "t": "Even when we're away from our mom for just a little while,"
+  },
+  {
+   "s": 432.98,
    "e": 434.23,
-   "t": "Even when we're away from our mom for just a little while, we really miss her."
+   "t": "we really miss her."
   },
   {
    "s": 434.23,

@@ -96,8 +96,13 @@ LESSONS.push({
   },
   {
    "s": 62.42,
+   "e": 65.02,
+   "t": "Santa comes quietly when we're sleeping,"
+  },
+  {
+   "s": 65.02,
    "e": 65.83,
-   "t": "Santa comes quietly when we're sleeping, and he- Oof."
+   "t": "and he- Oof."
   },
   {
    "s": 73.76,
@@ -126,8 +131,13 @@ LESSONS.push({
   },
   {
    "s": 83.08,
+   "e": 84.64,
+   "t": "Uh, have a look at my beard,"
+  },
+  {
+   "s": 84.64,
    "e": 86.15,
-   "t": "Uh, have a look at my beard, uh, and the hat."
+   "t": "uh, and the hat."
   },
   {
    "s": 87.74,
@@ -191,8 +201,13 @@ LESSONS.push({
   },
   {
    "s": 116.4,
+   "e": 119.28,
+   "t": "A few days ago, all the reindeer,"
+  },
+  {
+   "s": 119.28,
    "e": 121.89,
-   "t": "A few days ago, all the reindeer, including Rudolph, caught a bad cold."
+   "t": "including Rudolph, caught a bad cold."
   },
   {
    "s": 122.6,
@@ -251,8 +266,13 @@ LESSONS.push({
   },
   {
    "s": 163.5,
+   "e": 165.75,
+   "t": "I'm very sorry to say this,"
+  },
+  {
+   "s": 165.75,
    "e": 166.93,
-   "t": "I'm very sorry to say this, kids, but, uh,"
+   "t": "kids, but, uh,"
   },
   {
    "s": 167.56,
@@ -281,8 +301,13 @@ LESSONS.push({
   },
   {
    "s": 180.82,
+   "e": 182.42,
+   "t": "We almost never cried,"
+  },
+  {
+   "s": 182.42,
    "e": 185.11,
-   "t": "We almost never cried, and we did a lot of good things, too."
+   "t": "and we did a lot of good things, too."
   },
   {
    "s": 185.38,
@@ -526,8 +551,13 @@ LESSONS.push({
   },
   {
    "s": 351.56,
+   "e": 355.25,
+   "t": "Oh, Santa, since you have a long way back,"
+  },
+  {
+   "s": 355.32,
    "e": 357.57,
-   "t": "Oh, Santa, since you have a long way back, please take the rest of the cloud bread."
+   "t": "please take the rest of the cloud bread."
   },
   {
    "s": 357.74,
@@ -561,13 +591,23 @@ LESSONS.push({
   },
   {
    "s": 375.8,
+   "e": 376.85,
+   "t": "The next day,"
+  },
+  {
+   "s": 376.85,
    "e": 379.73,
-   "t": "The next day, everyone was talking about their Christmas presents."
+   "t": "everyone was talking about their Christmas presents."
   },
   {
    "s": 379.78,
+   "e": 381.01,
+   "t": "Look at this,"
+  },
+  {
+   "s": 381.04,
    "e": 383.84,
-   "t": "Look at this, the autograph of my favorite poet."
+   "t": "the autograph of my favorite poet."
   },
   {
    "s": 383.84,
@@ -626,8 +666,13 @@ LESSONS.push({
   },
   {
    "s": 416.32,
+   "e": 419.39,
+   "t": "When you guys come to my house next time,"
+  },
+  {
+   "s": 419.58,
    "e": 421.69,
-   "t": "When you guys come to my house next time, I'll show you the stars."
+   "t": "I'll show you the stars."
   },
   {
    "s": 421.8,

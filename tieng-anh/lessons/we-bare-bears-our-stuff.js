@@ -221,8 +221,13 @@ LESSONS.push({
   },
   {
    "s": 174.78,
+   "e": 176.65,
+   "t": "Hey, guys, if we go down,"
+  },
+  {
+   "s": 176.65,
    "e": 177.67,
-   "t": "Hey, guys, if we go down, we do it together."
+   "t": "we do it together."
   },
   {
    "s": 179.2,
@@ -281,8 +286,13 @@ LESSONS.push({
   },
   {
    "s": 230.98,
+   "e": 232.38,
+   "t": "Nobody's pressing charges,"
+  },
+  {
+   "s": 232.4,
    "e": 233.89,
-   "t": "Nobody's pressing charges, but don't ever do that again."
+   "t": "but don't ever do that again."
   },
   {
    "s": 234.58,

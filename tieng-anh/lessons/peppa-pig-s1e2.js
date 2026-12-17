@@ -37,8 +37,13 @@ LESSONS.push({
   },
   {
    "s": 49.74,
+   "e": 50.61,
+   "t": "At supper time,"
+  },
+  {
+   "s": 50.61,
    "e": 52.87,
-   "t": "At supper time, Mr. Dinosaur sits next to George."
+   "t": "Mr. Dinosaur sits next to George."
   },
   {
    "s": 54.9,
@@ -57,8 +62,13 @@ LESSONS.push({
   },
   {
    "s": 65.4,
+   "e": 66.3,
+   "t": "At bath time,"
+  },
+  {
+   "s": 66.3,
    "e": 68.63,
-   "t": "At bath time, George shares his bath with Mr. Dinosaur."
+   "t": "George shares his bath with Mr. Dinosaur."
   },
   {
    "s": 73.6,
@@ -72,8 +82,13 @@ LESSONS.push({
   },
   {
    "s": 82.26,
+   "e": 83.65,
+   "t": "When George goes to bed,"
+  },
+  {
+   "s": 83.7,
    "e": 85.97,
-   "t": "When George goes to bed, Mr. Dinosaur is tucked up with him."
+   "t": "Mr. Dinosaur is tucked up with him."
   },
   {
    "s": 91.64,

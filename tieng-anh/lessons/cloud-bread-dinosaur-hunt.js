@@ -96,8 +96,13 @@ LESSONS.push({
   },
   {
    "s": 61.36,
+   "e": 63.84,
+   "t": "Oh, Uncle Kook,"
+  },
+  {
+   "s": 63.96,
    "e": 66.78,
-   "t": "Oh, Uncle Kook, don't tell me this is my present."
+   "t": "don't tell me this is my present."
   },
   {
    "s": 69.22,
@@ -131,8 +136,13 @@ LESSONS.push({
   },
   {
    "s": 88.84,
+   "e": 90.41,
+   "t": "Looking at the size,"
+  },
+  {
+   "s": 90.66,
    "e": 94.38,
-   "t": "Looking at the size, this must be a fossil of a very big animal."
+   "t": "this must be a fossil of a very big animal."
   },
   {
    "s": 94.46,
@@ -201,8 +211,13 @@ LESSONS.push({
   },
   {
    "s": 144.66,
+   "e": 147.23,
+   "t": "Well, I'm not positive,"
+  },
+  {
+   "s": 147.23,
    "e": 152.47,
-   "t": "Well, I'm not positive, but I think it really is a dinosaur bone."
+   "t": "but I think it really is a dinosaur bone."
   },
   {
    "s": 152.84,
@@ -251,8 +266,13 @@ LESSONS.push({
   },
   {
    "s": 193.24,
+   "e": 198.34,
+   "t": "Actually, your dad and I have been interested in dinosaurs for a long time,"
+  },
+  {
+   "s": 198.4,
    "e": 200.43,
-   "t": "Actually, your dad and I have been interested in dinosaurs for a long time, ever since we were kids."
+   "t": "ever since we were kids."
   },
   {
    "s": 202.44,
@@ -306,8 +326,13 @@ LESSONS.push({
   },
   {
    "s": 248.24,
+   "e": 249.29,
+   "t": "Hey, Mr. Cat,"
+  },
+  {
+   "s": 249.29,
    "e": 251.76,
-   "t": "Hey, Mr. Cat, is there really a dinosaur fossil in there?"
+   "t": "is there really a dinosaur fossil in there?"
   },
   {
    "s": 251.76,
@@ -321,8 +346,13 @@ LESSONS.push({
   },
   {
    "s": 255.07,
+   "e": 256.94,
+   "t": "There were some small ones,"
+  },
+  {
+   "s": 257.02,
    "e": 260.0,
-   "t": "There were some small ones, but a lot of dinosaurs are way bigger than houses."
+   "t": "but a lot of dinosaurs are way bigger than houses."
   },
   {
    "s": 260.1,
@@ -436,8 +466,13 @@ LESSONS.push({
   },
   {
    "s": 347.54,
+   "e": 349.78,
+   "t": "Uh, it's gonna get dark soon,"
+  },
+  {
+   "s": 349.84,
    "e": 352.07,
-   "t": "Uh, it's gonna get dark soon, so how are we gonna do that?"
+   "t": "so how are we gonna do that?"
   },
   {
    "s": 352.14,
@@ -446,13 +481,23 @@ LESSONS.push({
   },
   {
    "s": 354.78,
+   "e": 358.27,
+   "t": "If we draw these star marks on it and bury it,"
+  },
+  {
+   "s": 358.32,
    "e": 359.53,
-   "t": "If we draw these star marks on it and bury it, we won't lose it."
+   "t": "we won't lose it."
   },
   {
    "s": 364.18,
+   "e": 365.71,
+   "t": "And then try as we might,"
+  },
+  {
+   "s": 365.8,
    "e": 367.87,
-   "t": "And then try as we might, we could never find it again."
+   "t": "we could never find it again."
   },
   {
    "s": 373.36,
@@ -476,8 +521,13 @@ LESSONS.push({
   },
   {
    "s": 390.36,
+   "e": 392.16,
+   "t": "Since I found the dinosaur bone,"
+  },
+  {
+   "s": 392.16,
    "e": 393.65,
-   "t": "Since I found the dinosaur bone, uh, can I keep it?"
+   "t": "uh, can I keep it?"
   },
   {
    "s": 393.78,

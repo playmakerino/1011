@@ -21,8 +21,13 @@ LESSONS.push({
   },
   {
    "s": 15.04,
+   "e": 15.98,
+   "t": "If I come out,"
+  },
+  {
+   "s": 15.98,
    "e": 17.88,
-   "t": "If I come out, you'll step on my shadow."
+   "t": "you'll step on my shadow."
   },
   {
    "s": 17.88,
@@ -31,8 +36,13 @@ LESSONS.push({
   },
   {
    "s": 19.08,
+   "e": 20.38,
+   "t": "If you don't come out,"
+  },
+  {
+   "s": 20.38,
    "e": 22.08,
-   "t": "If you don't come out, I'll be it forever."
+   "t": "I'll be it forever."
   },
   {
    "s": 22.08,
@@ -246,8 +256,13 @@ LESSONS.push({
   },
   {
    "s": 185.02,
+   "e": 188.29,
+   "t": "There hasn't been a report on a case like that yet,"
+  },
+  {
+   "s": 188.3,
    "e": 192.31,
-   "t": "There hasn't been a report on a case like that yet, but Old Mr. Owl might know."
+   "t": "but Old Mr. Owl might know."
   },
   {
    "s": 192.52,
@@ -311,8 +326,13 @@ LESSONS.push({
   },
   {
    "s": 228.04,
+   "e": 230.53,
+   "t": "Now, I, I think it was Mrs. Lamb,"
+  },
+  {
+   "s": 230.53,
    "e": 232.06,
-   "t": "Now, I, I think it was Mrs. Lamb, who now delivers milk."
+   "t": "who now delivers milk."
   },
   {
    "s": 232.06,
@@ -446,8 +466,18 @@ LESSONS.push({
   },
   {
    "s": 320.78,
+   "e": 324.55,
+   "t": "I want to play the shadow tag game like the other kids,"
+  },
+  {
+   "s": 324.64,
+   "e": 326.88,
+   "t": "but if I don't have a shadow,"
+  },
+  {
+   "s": 326.98,
    "e": 330.13,
-   "t": "I want to play the shadow tag game like the other kids, but if I don't have a shadow, I'll have to be it all the time."
+   "t": "I'll have to be it all the time."
   },
   {
    "s": 342.9,

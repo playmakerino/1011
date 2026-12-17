@@ -137,8 +137,13 @@ LESSONS.push({
   },
   {
    "s": 117.94,
+   "e": 121.41,
+   "t": "Peppa and George love eating chocolate cake, but today,"
+  },
+  {
+   "s": 121.41,
    "e": 124.39,
-   "t": "Peppa and George love eating chocolate cake, but today, they are in a hurry to get back and play with Polly Parrot."
+   "t": "they are in a hurry to get back and play with Polly Parrot."
   },
   {
    "s": 125.68,

@@ -92,8 +92,13 @@ LESSONS.push({
   },
   {
    "s": 73.2,
+   "e": 76.15,
+   "t": "All the shadowy grassy bits are the land,"
+  },
+  {
+   "s": 76.2,
    "e": 78.51,
-   "t": "All the shadowy grassy bits are the land, and all the bits in the sun is the sea."
+   "t": "and all the bits in the sun is the sea."
   },
   {
    "s": 78.54,
@@ -572,8 +577,13 @@ LESSONS.push({
   },
   {
    "s": 381.34,
+   "e": 384.18,
+   "t": "That's why you can't change the rules,"
+  },
+  {
+   "s": 384.18,
    "e": 386.38,
-   "t": "That's why you can't change the rules, because the rules make it fun."
+   "t": "because the rules make it fun."
   },
   {
    "s": 391.78,

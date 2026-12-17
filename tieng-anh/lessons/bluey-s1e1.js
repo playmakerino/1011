@@ -7,8 +7,13 @@ LESSONS.push({
  "lines": [
   {
    "s": 29.74,
+   "e": 31.72,
+   "t": "Ladies and gentlemen,"
+  },
+  {
+   "s": 31.82,
    "e": 36.63,
-   "t": "Ladies and gentlemen, I will now play for you the rondo \"Alla Turca.\""
+   "t": "I will now play for you the rondo \"Alla Turca.\""
   },
   {
    "s": 47.6,
@@ -217,8 +222,13 @@ LESSONS.push({
   },
   {
    "s": 222.34,
+   "e": 224.94,
+   "t": "Bluey, if you don't take turns with people,"
+  },
+  {
+   "s": 224.94,
    "e": 227.0,
-   "t": "Bluey, if you don't take turns with people, people won't take turns with you."
+   "t": "people won't take turns with you."
   },
   {
    "s": 227.02,
@@ -327,8 +337,13 @@ LESSONS.push({
   },
   {
    "s": 281.68,
+   "e": 283.08,
+   "t": "I think we should freeze him,"
+  },
+  {
+   "s": 283.08,
    "e": 283.89,
-   "t": "I think we should freeze him, just in case."
+   "t": "just in case."
   },
   {
    "s": 283.92,

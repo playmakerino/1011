@@ -31,8 +31,13 @@ LESSONS.push({
   },
   {
    "s": 84.46,
+   "e": 85.76,
+   "t": "Well, it's been charging all night,"
+  },
+  {
+   "s": 85.76,
    "e": 87.56,
-   "t": "Well, it's been charging all night, Tim, so the battery should be full."
+   "t": "Tim, so the battery should be full."
   },
   {
    "s": 87.66,
@@ -181,8 +186,13 @@ LESSONS.push({
   },
   {
    "s": 158.84,
+   "e": 161.47,
+   "t": "Tony's mummy has got a baby in her tummy,"
+  },
+  {
+   "s": 161.76,
    "e": 164.75,
-   "t": "Tony's mummy has got a baby in her tummy, but she doesn't know if it's a boy or a girl."
+   "t": "but she doesn't know if it's a boy or a girl."
   },
   {
    "s": 165.48,
@@ -251,8 +261,13 @@ LESSONS.push({
   },
   {
    "s": 199.2,
+   "e": 200.85,
+   "t": "While we wait for Vinda,"
+  },
+  {
+   "s": 201.1,
    "e": 203.47,
-   "t": "While we wait for Vinda, Mummy shows me how to make icing."
+   "t": "Mummy shows me how to make icing."
   },
   {
    "s": 203.62,
@@ -331,8 +346,13 @@ LESSONS.push({
   },
   {
    "s": 256.14,
+   "e": 257.96,
+   "t": "And then once you've iced the cake,"
+  },
+  {
+   "s": 257.96,
    "e": 259.82,
-   "t": "And then once you've iced the cake, you can then put the chocolate sprinkles on."
+   "t": "you can then put the chocolate sprinkles on."
   },
   {
    "s": 259.82,
@@ -546,8 +566,13 @@ LESSONS.push({
   },
   {
    "s": 362.16,
+   "e": 363.08,
+   "t": "If Tony brings it here,"
+  },
+  {
+   "s": 363.08,
    "e": 364.21,
-   "t": "If Tony brings it here, we can charge it up."
+   "t": "we can charge it up."
   },
   {
    "s": 367.09,
@@ -716,8 +741,13 @@ LESSONS.push({
   },
   {
    "s": 465.2,
+   "e": 467.11,
+   "t": "And as we were finishing our tea,"
+  },
+  {
+   "s": 467.16,
    "e": 468.91,
-   "t": "And as we were finishing our tea, the doorbell went again."
+   "t": "the doorbell went again."
   },
   {
    "s": 469.5,
@@ -766,8 +796,13 @@ LESSONS.push({
   },
   {
    "s": 493.46,
+   "e": 494.46,
+   "t": "And when he arrives,"
+  },
+  {
+   "s": 494.46,
    "e": 496.31,
-   "t": "And when he arrives, you can bring him here for a play date."
+   "t": "you can bring him here for a play date."
   },
   {
    "s": 498.5,
@@ -811,8 +846,13 @@ LESSONS.push({
   },
   {
    "s": 526.1,
+   "e": 527.35,
+   "t": "In another house,"
+  },
+  {
+   "s": 527.48,
    "e": 532.48,
-   "t": "In another house, and we won't move far from here so that you can still see your friends Tony and Vinda whenever you like."
+   "t": "and we won't move far from here so that you can still see your friends Tony and Vinda whenever you like."
   },
   {
    "s": 532.54,
@@ -891,8 +931,13 @@ LESSONS.push({
   },
   {
    "s": 603.5,
+   "e": 606.48,
+   "t": "That looks like a princess cake. I know,"
+  },
+  {
+   "s": 606.48,
    "e": 607.79,
-   "t": "That looks like a princess cake. I know, 'cause it's for my mum."
+   "t": "'cause it's for my mum."
   },
   {
    "s": 615.28,

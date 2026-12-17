@@ -12,8 +12,13 @@ LESSONS.push({
   },
   {
    "s": 26.86,
+   "e": 28.1,
+   "t": "It is raining today,"
+  },
+  {
+   "s": 28.14,
    "e": 30.75,
-   "t": "It is raining today, so Peppa and George cannot play outside."
+   "t": "so Peppa and George cannot play outside."
   },
   {
    "s": 33.58,
@@ -42,8 +47,13 @@ LESSONS.push({
   },
   {
    "s": 60.14,
+   "e": 63.37,
+   "t": "Peppa! If you jump in muddy puddles,"
+  },
+  {
+   "s": 63.38,
    "e": 65.29,
-   "t": "Peppa! If you jump in muddy puddles, you must wear your boots."
+   "t": "you must wear your boots."
   },
   {
    "s": 65.7,
@@ -57,8 +67,13 @@ LESSONS.push({
   },
   {
    "s": 81.6,
+   "e": 84.93,
+   "t": "George! If you jump in muddy puddles,"
+  },
+  {
+   "s": 85.0,
    "e": 86.89,
-   "t": "George! If you jump in muddy puddles, you must wear your boots."
+   "t": "you must wear your boots."
   },
   {
    "s": 90.02,
@@ -212,8 +227,13 @@ LESSONS.push({
   },
   {
    "s": 228.22,
+   "e": 230.82,
+   "t": "Daddy, when we've cleaned up,"
+  },
+  {
+   "s": 230.92,
    "e": 233.5,
-   "t": "Daddy, when we've cleaned up, will you and Mummy come and play, too?"
+   "t": "will you and Mummy come and play, too?"
   },
   {
    "s": 233.62,

@@ -12,8 +12,13 @@ LESSONS.push({
   },
   {
    "s": 16.3,
+   "e": 18.14,
+   "t": "With my wonderful scissors,"
+  },
+  {
+   "s": 18.14,
    "e": 20.29,
-   "t": "With my wonderful scissors, I'm gonna make you look stunning."
+   "t": "I'm gonna make you look stunning."
   },
   {
    "s": 29.98,
@@ -62,8 +67,13 @@ LESSONS.push({
   },
   {
    "s": 66.52,
+   "e": 68.13,
+   "t": "With my wonderful scissors,"
+  },
+  {
+   "s": 68.13,
    "e": 70.07,
-   "t": "With my wonderful scissors, I'm gonna make you look stunning."
+   "t": "I'm gonna make you look stunning."
   },
   {
    "s": 75.44,
@@ -112,8 +122,13 @@ LESSONS.push({
   },
   {
    "s": 104.78,
+   "e": 106.18,
+   "t": "If I don't find them,"
+  },
+  {
+   "s": 106.2,
    "e": 108.35,
-   "t": "If I don't find them, I'll have to close down my salon."
+   "t": "I'll have to close down my salon."
   },
   {
    "s": 108.36,
@@ -352,8 +367,13 @@ LESSONS.push({
   },
   {
    "s": 326.04,
+   "e": 328.04,
+   "t": "When you do arts and crafts,"
+  },
+  {
+   "s": 328.1,
    "e": 330.43,
-   "t": "When you do arts and crafts, make sure to use safety scissors."
+   "t": "make sure to use safety scissors."
   },
   {
    "s": 331.66,

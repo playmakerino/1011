@@ -1,10 +1,12 @@
 """Start and end of every lesson line, from the time of each spoken word (words.py): a line starts just before its first
 word and ends just after its last one, and never reaches a word of another line, not even one that is in no line.
-Lines are never cut by the code, however long.
+A line longer than 8 words is cut at a comma; with no comma it stays whole, however long.
 A "|" in the text of a line is a cut made by hand: the line is cut there."""
 import difflib
 import re
 
+MAX_WORDS = 8          # a longer line is cut at a comma, when it has one
+MIN_PIECE = 3          # words, at least, on each side of the cut
 BEFORE, AFTER = 0.12, 0.25   # silence kept around a line, when there is that much
 
 
@@ -64,9 +66,19 @@ def match(tokens, span, words):
 
 
 def cut_long(tokens, marks=()):
-    """[(from, to)] pieces of a line: cut only where a "|" was put by hand."""
+    """[(from, to)] pieces of a line: where a "|" was put by hand, then a piece longer than MAX_WORDS at a comma
+    (the comma that gives the most even pieces, none shorter than MIN_PIECE words)."""
+    def at_commas(lo, hi):
+        if hi - lo <= MAX_WORDS:
+            return [(lo, hi)]
+        options = [i for i in range(lo + MIN_PIECE, hi - MIN_PIECE + 1) if tokens[i - 1].endswith(",")]
+        if not options:
+            return [(lo, hi)]
+        i = min(options, key=lambda i: abs((i - lo) - (hi - i)))
+        return at_commas(lo, i) + at_commas(i, hi)
+
     edges = sorted({0, len(tokens), *marks})
-    return list(zip(edges, edges[1:]))
+    return [piece for lo, hi in zip(edges, edges[1:]) for piece in at_commas(lo, hi)]
 
 
 def time_lines(lines, words):

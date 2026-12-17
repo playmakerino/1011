@@ -181,8 +181,18 @@ LESSONS.push({
   },
   {
    "s": 129.5,
+   "e": 133.41,
+   "t": "Then you have to let the string off the spool now,"
+  },
+  {
+   "s": 133.48,
+   "e": 135.42,
+   "t": "run toward the wind first,"
+  },
+  {
+   "s": 135.48,
    "e": 137.69,
-   "t": "Then you have to let the string off the spool now, run toward the wind first, then turn when the kite goes up."
+   "t": "then turn when the kite goes up."
   },
   {
    "s": 145.42,
@@ -191,8 +201,13 @@ LESSONS.push({
   },
   {
    "s": 146.88,
+   "e": 149.35,
+   "t": "And my kite flew right up in the air,"
+  },
+  {
+   "s": 149.42,
    "e": 150.97,
-   "t": "And my kite flew right up in the air, just like cloud bread."
+   "t": "just like cloud bread."
   },
   {
    "s": 153.14,
@@ -236,8 +251,13 @@ LESSONS.push({
   },
   {
    "s": 176.62,
+   "e": 178.61,
+   "t": "It's hard to catch the wind at the beginning,"
+  },
+  {
+   "s": 178.66,
    "e": 180.33,
-   "t": "It's hard to catch the wind at the beginning, but it's easier after that."
+   "t": "but it's easier after that."
   },
   {
    "s": 181.8,
@@ -296,8 +316,13 @@ LESSONS.push({
   },
   {
    "s": 261.06,
+   "e": 262.45,
+   "t": "If you pull any more,"
+  },
+  {
+   "s": 262.54,
    "e": 264.07,
-   "t": "If you pull any more, it's going to break."
+   "t": "it's going to break."
   },
   {
    "s": 264.5,
@@ -541,8 +566,13 @@ LESSONS.push({
   },
   {
    "s": 445.54,
+   "e": 448.51,
+   "t": "Our kite exhibition was a big success,"
+  },
+  {
+   "s": 448.6,
    "e": 451.15,
-   "t": "Our kite exhibition was a big success, and a lot of kids found their kites."
+   "t": "and a lot of kids found their kites."
   }
  ]
 });

@@ -266,8 +266,13 @@ LESSONS.push({
   },
   {
    "s": 203.14,
+   "e": 205.3,
+   "t": "After eating the rest of the cloud bread,"
+  },
+  {
+   "s": 205.36,
    "e": 207.31,
-   "t": "After eating the rest of the cloud bread, we flew after the fish."
+   "t": "we flew after the fish."
   },
   {
    "s": 210.28,
@@ -301,8 +306,13 @@ LESSONS.push({
   },
   {
    "s": 241.42,
+   "e": 242.75,
+   "t": "But in no time,"
+  },
+  {
+   "s": 242.86,
    "e": 245.79,
-   "t": "But in no time, the school of fish disappeared from view."
+   "t": "the school of fish disappeared from view."
   },
   {
    "s": 249.66,
@@ -471,8 +481,13 @@ LESSONS.push({
   },
   {
    "s": 380.16,
+   "e": 382.36,
+   "t": "Our fish friends made an umbrella,"
+  },
+  {
+   "s": 382.4,
    "e": 384.37,
-   "t": "Our fish friends made an umbrella, so we didn't get wet at all."
+   "t": "so we didn't get wet at all."
   },
   {
    "s": 384.76,

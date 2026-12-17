@@ -106,8 +106,13 @@ LESSONS.push({
   },
   {
    "s": 70.72,
+   "e": 73.05,
+   "t": "I guess because it's wet like the mittens,"
+  },
+  {
+   "s": 73.16,
    "e": 75.11,
-   "t": "I guess because it's wet like the mittens, so I'll leave it here to dry out."
+   "t": "so I'll leave it here to dry out."
   },
   {
    "s": 75.18,
@@ -146,8 +151,13 @@ LESSONS.push({
   },
   {
    "s": 97.1,
+   "e": 98.35,
+   "t": "All right, children,"
+  },
+  {
+   "s": 98.35,
    "e": 100.11,
-   "t": "All right, children, don't forget to do your homework."
+   "t": "don't forget to do your homework."
   },
   {
    "s": 100.11,
@@ -166,8 +176,13 @@ LESSONS.push({
   },
   {
    "s": 106.19,
+   "e": 107.22,
+   "t": "Maybe we could, uh, you know,"
+  },
+  {
+   "s": 107.22,
    "e": 109.53,
-   "t": "Maybe we could, uh, you know, because I, I didn't really get it."
+   "t": "because I, I didn't really get it."
   },
   {
    "s": 110.46,
@@ -291,8 +306,13 @@ LESSONS.push({
   },
   {
    "s": 228.62,
+   "e": 230.55,
+   "t": "These are paper flowers,"
+  },
+  {
+   "s": 230.58,
    "e": 233.02,
-   "t": "These are paper flowers, so they are always in bloom."
+   "t": "so they are always in bloom."
   },
   {
    "s": 233.1,
@@ -316,8 +336,13 @@ LESSONS.push({
   },
   {
    "s": 243.76,
+   "e": 246.0,
+   "t": "Those are very pretty, uh,"
+  },
+  {
+   "s": 246.0,
    "e": 248.24,
-   "t": "Those are very pretty, uh, but where did you find them?"
+   "t": "but where did you find them?"
   },
   {
    "s": 248.28,
@@ -341,8 +366,13 @@ LESSONS.push({
   },
   {
    "s": 260.64,
+   "e": 262.8,
+   "t": "But if we find the owner,"
+  },
+  {
+   "s": 262.8,
    "e": 264.87,
-   "t": "But if we find the owner, we must give the mittens back."
+   "t": "we must give the mittens back."
   },
   {
    "s": 266.64,
@@ -391,8 +421,13 @@ LESSONS.push({
   },
   {
    "s": 295.2,
+   "e": 296.45,
+   "t": "Uh, excuse me,"
+  },
+  {
+   "s": 296.45,
    "e": 299.85,
-   "t": "Uh, excuse me, but those are my sister's mittens."
+   "t": "but those are my sister's mittens."
   },
   {
    "s": 303.8,
@@ -536,8 +571,13 @@ LESSONS.push({
   },
   {
    "s": 394.84,
+   "e": 397.33,
+   "t": "I was glad I had given my mittens to May,"
+  },
+  {
+   "s": 397.74,
    "e": 400.81,
-   "t": "I was glad I had given my mittens to May, but I was sad because Mama knitted them for me."
+   "t": "but I was sad because Mama knitted them for me."
   },
   {
    "s": 401.3,
@@ -561,8 +601,13 @@ LESSONS.push({
   },
   {
    "s": 414.02,
+   "e": 416.5,
+   "t": "Uh, I thought Hongbi's hands would be cold,"
+  },
+  {
+   "s": 416.5,
    "e": 419.17,
-   "t": "Uh, I thought Hongbi's hands would be cold, so I shared my mittens with her."
+   "t": "so I shared my mittens with her."
   },
   {
    "s": 420.36,

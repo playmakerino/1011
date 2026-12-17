@@ -477,8 +477,13 @@ LESSONS.push({
   },
   {
    "s": 280.38,
+   "e": 281.13,
+   "t": "No, I mean,"
+  },
+  {
+   "s": 281.13,
    "e": 283.54,
-   "t": "No, I mean, we really can't let it touch the ground."
+   "t": "we really can't let it touch the ground."
   },
   {
    "s": 283.6,

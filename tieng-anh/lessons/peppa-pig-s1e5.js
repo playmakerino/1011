@@ -32,8 +32,13 @@ LESSONS.push({
   },
   {
    "s": 48.48,
+   "e": 50.12,
+   "t": "George has found somewhere to hide,"
+  },
+  {
+   "s": 50.66,
    "e": 51.42,
-   "t": "George has found somewhere to hide, just in time."
+   "t": "just in time."
   },
   {
    "s": 51.66,
