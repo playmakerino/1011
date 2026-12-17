@@ -152,8 +152,13 @@ LESSONS.push({
   },
   {
    "s": 187.44,
+   "e": 188.93,
+   "t": "Goodness me!"
+  },
+  {
+   "s": 189.12,
    "e": 190.28,
-   "t": "Goodness me! Daddy! Daddy!"
+   "t": "Daddy! Daddy!"
   },
   {
    "s": 190.48,

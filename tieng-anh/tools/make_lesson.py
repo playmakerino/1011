@@ -19,7 +19,7 @@ because the start and end of every line come from the time of each spoken word (
 Steps: drop sound tags ([ ... ], music notes), speaker labels ("Dad:"), duplicate cues; merge cues that share
 a time range; join a cue with the next when the line is not finished (no . ! ? at the end) and the gap is short;
 drop lines that are only noises (Aaah, Nnnn, Hmm), one casual word (Yeah, Huh, Okay) or character names
-(Topsy!, Hi, Kerry.); cut long lines (timing.py; to choose a cut yourself put " | " in the text and run --tidy).
+(Topsy!, Hi, Kerry.); long lines are not cut (to cut one yourself put " | " in the text and run --tidy).
 """
 import json
 import re
