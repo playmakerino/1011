@@ -5,7 +5,7 @@ Usage:
   python check_lesson.py --all                  check every lesson
   python check_lesson.py --apply <lesson id>    write the fixes of the last check into lessons/<id>.js
 
-How: the sound is heard again by speech-to-text (words.py) and its words are paired with the lesson's words, in order and
+How: the sound is heard by speech-to-text (words.py, kept in the cache by make_lesson.py) and its words are paired with the lesson's words, in order and
 by time (timing.match). Every place where the two differ is cut out of the sound and sent to Gemini with both texts; it
 writes what it hears and picks one. A fix is kept only when Gemini agrees with the new hearing word for word: two
 listeners against the lesson's text. The rest is listed as "unsure" for a person to hear.
@@ -26,7 +26,7 @@ import time
 from pathlib import Path
 
 from timing import match, norm, alike
-from words import spoken_words
+from words import heard, sound
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path(__file__).resolve().parent / "cache"
@@ -42,25 +42,6 @@ def load(lesson_id):
 def save(lesson):
     (ROOT / "lessons" / f"{lesson['id']}.js").write_text(
         "LESSONS.push(" + json.dumps(lesson, ensure_ascii=False, indent=1) + ");\n", encoding="utf-8")
-
-
-def sound(vid):
-    CACHE.mkdir(exist_ok=True)
-    have = next(CACHE.glob(vid + ".audio.*"), None)
-    if have:
-        return have
-    ytdlp = shutil.which("yt-dlp") or sys.exit("yt-dlp not found")
-    subprocess.run([ytdlp, "-f", "bestaudio[ext=m4a]/bestaudio", "-o", str(CACHE / (vid + ".audio.%(ext)s")),
-                    "https://www.youtube.com/watch?v=" + vid], capture_output=True, text=True, encoding="utf-8",
-                   stdin=subprocess.DEVNULL)
-    return next(CACHE.glob(vid + ".audio.*"), None) or sys.exit("Could not download the sound of " + vid)
-
-
-def heard(vid):
-    f = CACHE / (vid + ".scribe.json")
-    if not f.exists():
-        f.write_text(json.dumps(spoken_words(sound(vid))), encoding="utf-8")
-    return [tuple(w) for w in json.loads(f.read_text(encoding="utf-8"))]
 
 
 def real(word):

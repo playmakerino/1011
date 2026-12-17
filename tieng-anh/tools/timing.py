@@ -1,7 +1,8 @@
 """Start and end of every lesson line, from the time of each spoken word (words.py): a line starts just before its first
 word and ends just after its last one, and never reaches a word of another line, not even one that is in no line.
 A line longer than 8 words is cut at a comma; with no comma it stays whole, however long.
-A "|" in the text of a line is a cut made by hand: the line is cut there."""
+A line is also cut at the end of a sentence (. ! ?) where the speaker changes ("Goodness me! | Daddy! Daddy!"),
+never inside a sentence. A "|" in the text of a line is a cut made by hand: the line is cut there."""
 import difflib
 import re
 
@@ -81,6 +82,21 @@ def cut_long(tokens, marks=()):
     return [piece for lo, hi in zip(edges, edges[1:]) for piece in at_commas(lo, hi)]
 
 
+def speaker_changes(ts, pair, words):
+    """Places in a line, after a token that ends a sentence, where the word before and the word after were said by
+    different speakers. pair: the spoken word of each token or None. Words without a speaker never cut."""
+    who = [words[x][3] if x is not None and len(words[x]) > 3 else None for x in pair]
+    cuts = []
+    for i in range(1, len(ts)):
+        if not re.search(r"[.!?][\"”]?$", ts[i - 1]) or re.match(r"(Mr|Mrs|Ms|Dr|Mt)\.$", ts[i - 1]):
+            continue
+        before = next((w for w in reversed(who[:i]) if w), None)
+        after = next((w for w in who[i:] if w), None)
+        if before and after and before != after:
+            cuts.append(i)
+    return cuts
+
+
 def time_lines(lines, words):
     """lines: [{s, e, t}] with rough times. Returns them cut and timed; a line that was not heard keeps its rough
     time and gets "unsure": True."""
@@ -118,6 +134,7 @@ def time_lines(lines, words):
                 else:
                     first[k] = last[k] = p[hi]
         ts = tokens[a:b]
+        marks = sorted({*marks, *speaker_changes(ts, p, words)})
         for lo, hi in cut_long(ts, marks):
             i, j = first[lo], last[hi - 1]
             s, e = words[i][0], words[j][1]

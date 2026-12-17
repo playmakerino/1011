@@ -14,12 +14,12 @@ Usage:
 
 Subtitles written by people are used when the video has them (YouTube's automatic ones repeat words and have
 no punctuation), else the words heard by speech-to-text, which mishears names and songs: read the printed lines.
-The sound is always downloaded (to a temp folder) and sent to speech-to-text (words.py, costs a little credit),
-because the start and end of every line come from the time of each spoken word (timing.py), not from the subtitles.
+The sound is always downloaded and sent to speech-to-text (words.py, costs a little credit; both kept in
+tools/cache, so check_lesson.py and --tidy do not pay again), because the start and end of every line come from the time of each spoken word (timing.py), not from the subtitles.
 Steps: drop sound tags ([ ... ], music notes), speaker labels ("Dad:"), duplicate cues; merge cues that share
 a time range; join a cue with the next when the line is not finished (no . ! ? at the end) and the gap is short;
 drop lines that are only noises (Aaah, Nnnn, Hmm), one casual word (Yeah, Huh, Okay) or character names
-(Topsy!, Hi, Kerry.); lines over 8 words are cut at a comma, else left whole (to cut one yourself put " | " in the text and run --tidy).
+(Topsy!, Hi, Kerry.); a line is cut at the end of a sentence where the speaker changes; lines over 8 words are cut at a comma, else left whole (to cut one yourself put " | " in the text and run --tidy).
 """
 import json
 import re
@@ -30,7 +30,7 @@ import tempfile
 from pathlib import Path
 
 from timing import time_lines
-from words import spoken_words
+from words import heard as heard_words
 
 
 def ts(s):
@@ -142,7 +142,7 @@ def tidy(items, heard):
 def cues_from(heard):
     """Subtitles from the spoken words: a new one after the end of a sentence or a silence."""
     cues = []
-    for s, e, w in heard:
+    for s, e, w, *_ in heard:
         if cues and s - cues[-1][1] < 0.8 and (not re.search(r"[.!?]$", cues[-1][2])
                                                or re.search(r"\b(Mr|Mrs|Ms|Dr|Mt)\.$", cues[-1][2])):
             cues[-1][1:] = [e, cues[-1][2] + " " + w]
@@ -178,22 +178,12 @@ def download_subs(vid, folder):
     return title, subs[0] if subs else None
 
 
-def download_sound(vid, folder):
-    """Only the sound of the video, deleted with the temp folder."""
-    if not any(Path(folder).glob("audio.*")):
-        ytdlp = shutil.which("yt-dlp") or sys.exit("yt-dlp not found (winget install yt-dlp.yt-dlp)")
-        subprocess.run([ytdlp, "-f", "bestaudio[ext=m4a]/bestaudio", "-o", str(Path(folder) / "audio.%(ext)s"),
-                        "https://www.youtube.com/watch?v=" + vid], capture_output=True, text=True, encoding="utf-8")
-    return next(Path(folder).glob("audio.*"), None) or sys.exit("Could not download the sound of the video.")
-
-
 def tidy_existing(lesson_id):
     path = Path(__file__).resolve().parent.parent / "lessons" / f"{lesson_id}.js"
     text = path.read_text(encoding="utf-8").strip()
     lesson = json.loads(text[len("LESSONS.push("):].rstrip(";").rstrip(")"))
     before = len(lesson["lines"])
-    with tempfile.TemporaryDirectory() as tmp:
-        lesson["lines"] = tidy(lesson["lines"], spoken_words(download_sound(lesson["yt"], tmp)))
+    lesson["lines"] = tidy(lesson["lines"], heard_words(lesson["yt"]))
     path.write_text("LESSONS.push(" + json.dumps(lesson, ensure_ascii=False, indent=1) + ");\n", encoding="utf-8")
     print(f"{lesson_id}: {before} -> {len(lesson['lines'])} lines")
 
@@ -225,7 +215,7 @@ def main():
         out = Path(__file__).resolve().parent.parent / "lessons" / f"{lesson_id}.js"
         if out.exists() and "--force" not in opt:
             sys.exit(f"{out.name} already exists (add --force to overwrite, or pick another --id)")
-        heard = spoken_words(download_sound(vid, tmp))
+        heard = heard_words(vid)
         if not srt:
             print("No English subtitles written by people: these lines are what speech-to-text heard, check them.")
         lines = [c for c in build(read_srt(srt) if srt else cues_from(heard)) if c[0] >= start_from]
