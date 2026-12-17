@@ -7,18 +7,8 @@ LESSONS.push({
  "lines": [
   {
    "s": 29.74,
-   "e": 31.68,
-   "t": "Ladies and gentlemen,"
-  },
-  {
-   "s": 31.78,
-   "e": 33.21,
-   "t": "I will now play"
-  },
-  {
-   "s": 33.21,
    "e": 36.63,
-   "t": "for you the rondo \"Alla Turca.\""
+   "t": "Ladies and gentlemen, I will now play for you the rondo \"Alla Turca.\""
   },
   {
    "s": 47.6,
@@ -32,13 +22,8 @@ LESSONS.push({
   },
   {
    "s": 53.1,
-   "e": 53.88,
-   "t": "I seem to be having"
-  },
-  {
-   "s": 53.88,
    "e": 56.47,
-   "t": "a little bit of trouble with my piano!"
+   "t": "I seem to be having a little bit of trouble with my piano!"
   },
   {
    "s": 60.55,
@@ -72,13 +57,8 @@ LESSONS.push({
   },
   {
    "s": 86.48,
-   "e": 87.8,
-   "t": "This episode of \"Bluey\""
-  },
-  {
-   "s": 87.8,
    "e": 90.65,
-   "t": "is called \"The Magic Xylophone\"!"
+   "t": "This episode of \"Bluey\" is called \"The Magic Xylophone\"!"
   },
   {
    "s": 95.26,
@@ -237,13 +217,8 @@ LESSONS.push({
   },
   {
    "s": 222.34,
-   "e": 224.9,
-   "t": "Bluey, if you don't take turns with people,"
-  },
-  {
-   "s": 224.9,
    "e": 227.0,
-   "t": "people won't take turns with you."
+   "t": "Bluey, if you don't take turns with people, people won't take turns with you."
   },
   {
    "s": 227.02,
@@ -262,18 +237,8 @@ LESSONS.push({
   },
   {
    "s": 232.2,
-   "e": 233.83,
-   "t": "You can either take turns"
-  },
-  {
-   "s": 233.86,
-   "e": 235.23,
-   "t": "or I'll bring the xylophone"
-  },
-  {
-   "s": 235.23,
    "e": 236.39,
-   "t": "to work with me."
+   "t": "You can either take turns or I'll bring the xylophone to work with me."
   },
   {
    "s": 236.48,
@@ -292,13 +257,8 @@ LESSONS.push({
   },
   {
    "s": 243.26,
-   "e": 244.68,
-   "t": "Just make sure you unfreeze him"
-  },
-  {
-   "s": 244.68,
    "e": 246.19,
-   "t": "for toilet breaks, okay?"
+   "t": "Just make sure you unfreeze him for toilet breaks, okay?"
   },
   {
    "s": 248.96,
@@ -367,13 +327,8 @@ LESSONS.push({
   },
   {
    "s": 281.68,
-   "e": 283.04,
-   "t": "I think we should freeze him,"
-  },
-  {
-   "s": 283.04,
    "e": 283.89,
-   "t": "just in case."
+   "t": "I think we should freeze him, just in case."
   },
   {
    "s": 283.92,
@@ -442,13 +397,8 @@ LESSONS.push({
   },
   {
    "s": 323.02,
-   "e": 325.18,
-   "t": "It's got a little bit of felt pen"
-  },
-  {
-   "s": 325.18,
    "e": 326.13,
-   "t": "on the fingers."
+   "t": "It's got a little bit of felt pen on the fingers."
   },
   {
    "s": 326.22,
@@ -497,13 +447,8 @@ LESSONS.push({
   },
   {
    "s": 353.38,
-   "e": 355.69,
-   "t": "I will unfreeze you if you promise"
-  },
-  {
-   "s": 355.69,
    "e": 358.19,
-   "t": "you will let me have turns, too."
+   "t": "I will unfreeze you if you promise you will let me have turns, too."
   },
   {
    "s": 359.22,

@@ -36,13 +36,8 @@ LESSONS.push({
   },
   {
    "s": 36.39,
-   "e": 37.15,
-   "t": "Well, I'm gonna go in there"
-  },
-  {
-   "s": 37.15,
    "e": 38.09,
-   "t": "and get our stuff back."
+   "t": "Well, I'm gonna go in there and get our stuff back."
   },
   {
    "s": 38.09,
@@ -161,13 +156,8 @@ LESSONS.push({
   },
   {
    "s": 135.26,
-   "e": 136.93,
-   "t": "Those guys have been running around the city"
-  },
-  {
-   "s": 136.93,
    "e": 137.99,
-   "t": "destroying stuff."
+   "t": "Those guys have been running around the city destroying stuff."
   },
   {
    "s": 137.99,
@@ -176,13 +166,8 @@ LESSONS.push({
   },
   {
    "s": 139.9,
-   "e": 141.89,
-   "t": "Those guys came into my restaurant"
-  },
-  {
-   "s": 141.89,
    "e": 143.45,
-   "t": "and ordered only ice water."
+   "t": "Those guys came into my restaurant and ordered only ice water."
   },
   {
    "s": 143.45,
@@ -201,13 +186,8 @@ LESSONS.push({
   },
   {
    "s": 149.98,
-   "e": 150.79,
-   "t": "We will catch you"
-  },
-  {
-   "s": 150.79,
    "e": 152.21,
-   "t": "and then put you in jail."
+   "t": "We will catch you and then put you in jail."
   },
   {
    "s": 152.22,
@@ -226,13 +206,8 @@ LESSONS.push({
   },
   {
    "s": 164.92,
-   "e": 166.58,
-   "t": "Looks like the real criminal"
-  },
-  {
-   "s": 166.64,
    "e": 167.79,
-   "t": "might have been us."
+   "t": "Looks like the real criminal might have been us."
   },
   {
    "s": 167.88,
@@ -246,13 +221,8 @@ LESSONS.push({
   },
   {
    "s": 174.78,
-   "e": 176.61,
-   "t": "Hey, guys, if we go down,"
-  },
-  {
-   "s": 176.61,
    "e": 177.67,
-   "t": "we do it together."
+   "t": "Hey, guys, if we go down, we do it together."
   },
   {
    "s": 179.2,
@@ -276,33 +246,18 @@ LESSONS.push({
   },
   {
    "s": 214.96,
-   "e": 216.41,
-   "t": "You boys sure did us a huge favor"
-  },
-  {
-   "s": 216.41,
    "e": 217.76,
-   "t": "stumbling upon those criminals."
+   "t": "You boys sure did us a huge favor stumbling upon those criminals."
   },
   {
    "s": 217.76,
-   "e": 219.84,
-   "t": "Pigeon Cartel is one of the most elusive"
-  },
-  {
-   "s": 219.84,
    "e": 221.19,
-   "t": "of criminal gangs."
+   "t": "Pigeon Cartel is one of the most elusive of criminal gangs."
   },
   {
    "s": 221.46,
-   "e": 223.12,
-   "t": "Ah, so that pigeon at the park"
-  },
-  {
-   "s": 223.12,
    "e": 224.54,
-   "t": "really was misleading us."
+   "t": "Ah, so that pigeon at the park really was misleading us."
   },
   {
    "s": 224.54,
@@ -326,13 +281,8 @@ LESSONS.push({
   },
   {
    "s": 230.98,
-   "e": 232.34,
-   "t": "Nobody's pressing charges,"
-  },
-  {
-   "s": 232.36,
    "e": 233.89,
-   "t": "but don't ever do that again."
+   "t": "Nobody's pressing charges, but don't ever do that again."
   },
   {
    "s": 234.58,

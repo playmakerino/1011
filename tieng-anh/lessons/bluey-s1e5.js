@@ -92,18 +92,8 @@ LESSONS.push({
   },
   {
    "s": 73.2,
-   "e": 76.14,
-   "t": "All the shadowy grassy bits are the land,"
-  },
-  {
-   "s": 76.18,
-   "e": 77.01,
-   "t": "and all the bits"
-  },
-  {
-   "s": 77.01,
    "e": 78.51,
-   "t": "in the sun is the sea."
+   "t": "All the shadowy grassy bits are the land, and all the bits in the sun is the sea."
   },
   {
    "s": 78.54,
@@ -112,13 +102,8 @@ LESSONS.push({
   },
   {
    "s": 80.68,
-   "e": 82.41,
-   "t": "Yeah, you can't touch the water"
-  },
-  {
-   "s": 82.52,
    "e": 84.23,
-   "t": "or you get bitten by a crocodile."
+   "t": "Yeah, you can't touch the water or you get bitten by a crocodile."
   },
   {
    "s": 84.3,
@@ -132,13 +117,8 @@ LESSONS.push({
   },
   {
    "s": 89.14,
-   "e": 91.19,
-   "t": "Yeah, and we have to get from here"
-  },
-  {
-   "s": 91.5,
    "e": 93.15,
-   "t": "to the picnic blanket."
+   "t": "Yeah, and we have to get from here to the picnic blanket."
   },
   {
    "s": 93.84,
@@ -147,13 +127,8 @@ LESSONS.push({
   },
   {
    "s": 94.92,
-   "e": 97.62,
-   "t": "But you can't just change the rules"
-  },
-  {
-   "s": 97.62,
    "e": 100.22,
-   "t": "to make it easy this time, okay?"
+   "t": "But you can't just change the rules to make it easy this time, okay?"
   },
   {
    "s": 100.28,
@@ -202,13 +177,8 @@ LESSONS.push({
   },
   {
    "s": 133.24,
-   "e": 135.49,
-   "t": "Well, maybe just this time"
-  },
-  {
-   "s": 135.49,
    "e": 137.82,
-   "t": "you can have crocodile-proof shoes."
+   "t": "Well, maybe just this time you can have crocodile-proof shoes."
   },
   {
    "s": 139.2,
@@ -277,13 +247,8 @@ LESSONS.push({
   },
   {
    "s": 184.58,
-   "e": 186.42,
-   "t": "How about we just pretend"
-  },
-  {
-   "s": 186.42,
    "e": 189.99,
-   "t": "in this bit all the crocodiles are asleep?"
+   "t": "How about we just pretend in this bit all the crocodiles are asleep?"
   },
   {
    "s": 190.22,
@@ -437,13 +402,8 @@ LESSONS.push({
   },
   {
    "s": 279.32,
-   "e": 280.6,
-   "t": "Why don't we just make it"
-  },
-  {
-   "s": 280.6,
    "e": 283.17,
-   "t": "so we can walk on water?"
+   "t": "Why don't we just make it so we can walk on water?"
   },
   {
    "s": 283.26,
@@ -482,18 +442,8 @@ LESSONS.push({
   },
   {
    "s": 297.94,
-   "e": 299.86,
-   "t": "I'm gonna be a water boatman"
-  },
-  {
-   "s": 299.86,
-   "e": 301.88,
-   "t": "and walk across this water"
-  },
-  {
-   "s": 301.92,
    "e": 303.41,
-   "t": "and have a cupcake."
+   "t": "I'm gonna be a water boatman and walk across this water and have a cupcake."
   },
   {
    "s": 303.41,
@@ -622,13 +572,8 @@ LESSONS.push({
   },
   {
    "s": 381.34,
-   "e": 384.18,
-   "t": "That's why you can't change the rules,"
-  },
-  {
-   "s": 384.18,
    "e": 386.38,
-   "t": "because the rules make it fun."
+   "t": "That's why you can't change the rules, because the rules make it fun."
   },
   {
    "s": 391.78,
@@ -672,13 +617,8 @@ LESSONS.push({
   },
   {
    "s": 416.16,
-   "e": 418.94,
-   "t": "Coco always waits until we're right up next"
-  },
-  {
-   "s": 418.94,
    "e": 421.63,
-   "t": "to her before she says, \"Dinner time!\""
+   "t": "Coco always waits until we're right up next to her before she says, \"Dinner time!\""
   }
  ]
 });

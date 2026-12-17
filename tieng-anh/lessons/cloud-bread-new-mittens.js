@@ -6,13 +6,8 @@ LESSONS.push({
  "lines": [
   {
    "s": 1.12,
-   "e": 3.02,
-   "t": "One beautiful winter day,"
-  },
-  {
-   "s": 3.08,
    "e": 4.33,
-   "t": "my new mittens..."
+   "t": "One beautiful winter day, my new mittens..."
   },
   {
    "s": 4.33,
@@ -71,13 +66,8 @@ LESSONS.push({
   },
   {
    "s": 35.16,
-   "e": 35.91,
-   "t": "Come on,"
-  },
-  {
-   "s": 36.46,
    "e": 38.15,
-   "t": "Guys, let's get them."
+   "t": "Come on, Guys, let's get them."
   },
   {
    "s": 42.88,
@@ -116,13 +106,8 @@ LESSONS.push({
   },
   {
    "s": 70.72,
-   "e": 73.05,
-   "t": "I guess because it's wet like the mittens,"
-  },
-  {
-   "s": 73.16,
    "e": 75.11,
-   "t": "so I'll leave it here to dry out."
+   "t": "I guess because it's wet like the mittens, so I'll leave it here to dry out."
   },
   {
    "s": 75.18,
@@ -141,13 +126,8 @@ LESSONS.push({
   },
   {
    "s": 82.08,
-   "e": 83.47,
-   "t": "Wouldn't it be okay"
-  },
-  {
-   "s": 83.47,
    "e": 87.11,
-   "t": "if you dried the cloud bread inside your mittens?"
+   "t": "Wouldn't it be okay if you dried the cloud bread inside your mittens?"
   },
   {
    "s": 87.3,
@@ -161,23 +141,13 @@ LESSONS.push({
   },
   {
    "s": 92.54,
-   "e": 94.46,
-   "t": "Everything should be dry just about"
-  },
-  {
-   "s": 94.46,
    "e": 95.85,
-   "t": "when class ends."
+   "t": "Everything should be dry just about when class ends."
   },
   {
    "s": 97.1,
-   "e": 98.35,
-   "t": "All right, children,"
-  },
-  {
-   "s": 98.35,
    "e": 100.11,
-   "t": "don't forget to do your homework."
+   "t": "All right, children, don't forget to do your homework."
   },
   {
    "s": 100.11,
@@ -196,13 +166,8 @@ LESSONS.push({
   },
   {
    "s": 106.19,
-   "e": 107.22,
-   "t": "Maybe we could, uh, you know,"
-  },
-  {
-   "s": 107.22,
    "e": 109.53,
-   "t": "because I, I didn't really get it."
+   "t": "Maybe we could, uh, you know, because I, I didn't really get it."
   },
   {
    "s": 110.46,
@@ -216,13 +181,8 @@ LESSONS.push({
   },
   {
    "s": 123.02,
-   "e": 125.59,
-   "t": "Hongbi, I think the mittens have flown out"
-  },
-  {
-   "s": 125.59,
    "e": 126.67,
-   "t": "to the playground."
+   "t": "Hongbi, I think the mittens have flown out to the playground."
   },
   {
    "s": 128.32,
@@ -311,13 +271,8 @@ LESSONS.push({
   },
   {
    "s": 212.68,
-   "e": 215.05,
-   "t": "Mr. Crocodile, can we get off the bus"
-  },
-  {
-   "s": 215.05,
    "e": 216.03,
-   "t": "for a little while?"
+   "t": "Mr. Crocodile, can we get off the bus for a little while?"
   },
   {
    "s": 217.18,
@@ -336,13 +291,8 @@ LESSONS.push({
   },
   {
    "s": 228.62,
-   "e": 230.55,
-   "t": "These are paper flowers,"
-  },
-  {
-   "s": 230.58,
    "e": 233.02,
-   "t": "so they are always in bloom."
+   "t": "These are paper flowers, so they are always in bloom."
   },
   {
    "s": 233.1,
@@ -366,13 +316,8 @@ LESSONS.push({
   },
   {
    "s": 243.76,
-   "e": 245.57,
-   "t": "Those are very pretty,"
-  },
-  {
-   "s": 245.68,
    "e": 248.24,
-   "t": "uh, but where did you find them?"
+   "t": "Those are very pretty, uh, but where did you find them?"
   },
   {
    "s": 248.28,
@@ -396,13 +341,8 @@ LESSONS.push({
   },
   {
    "s": 260.64,
-   "e": 262.8,
-   "t": "But if we find the owner,"
-  },
-  {
-   "s": 262.8,
    "e": 264.87,
-   "t": "we must give the mittens back."
+   "t": "But if we find the owner, we must give the mittens back."
   },
   {
    "s": 266.64,
@@ -421,13 +361,8 @@ LESSONS.push({
   },
   {
    "s": 274.76,
-   "e": 278.73,
-   "t": "Hey, everyone, come see the paper flowers"
-  },
-  {
-   "s": 278.73,
    "e": 281.41,
-   "t": "that my grandma made herself."
+   "t": "Hey, everyone, come see the paper flowers that my grandma made herself."
   },
   {
    "s": 281.84,
@@ -456,13 +391,8 @@ LESSONS.push({
   },
   {
    "s": 295.2,
-   "e": 296.45,
-   "t": "Uh, excuse me,"
-  },
-  {
-   "s": 296.45,
    "e": 299.85,
-   "t": "but those are my sister's mittens."
+   "t": "Uh, excuse me, but those are my sister's mittens."
   },
   {
    "s": 303.8,
@@ -476,13 +406,8 @@ LESSONS.push({
   },
   {
    "s": 308.52,
-   "e": 310.19,
-   "t": "I was just wearing them"
-  },
-  {
-   "s": 310.24,
    "e": 313.37,
-   "t": "for a little while 'cause I was cold."
+   "t": "I was just wearing them for a little while 'cause I was cold."
   },
   {
    "s": 313.58,
@@ -591,13 +516,8 @@ LESSONS.push({
   },
   {
    "s": 376.98,
-   "e": 378.32,
-   "t": "I can put my other hand"
-  },
-  {
-   "s": 378.32,
    "e": 380.03,
-   "t": "in my pocket like you."
+   "t": "I can put my other hand in my pocket like you."
   },
   {
    "s": 382.0,
@@ -611,28 +531,13 @@ LESSONS.push({
   },
   {
    "s": 391.66,
-   "e": 393.15,
-   "t": "I told Mom everything"
-  },
-  {
-   "s": 393.15,
    "e": 394.57,
-   "t": "that had happened that day."
+   "t": "I told Mom everything that had happened that day."
   },
   {
    "s": 394.84,
-   "e": 397.33,
-   "t": "I was glad I had given my mittens to May,"
-  },
-  {
-   "s": 397.74,
-   "e": 398.75,
-   "t": "but I was sad"
-  },
-  {
-   "s": 398.75,
    "e": 400.81,
-   "t": "because Mama knitted them for me."
+   "t": "I was glad I had given my mittens to May, but I was sad because Mama knitted them for me."
   },
   {
    "s": 401.3,
@@ -656,13 +561,8 @@ LESSONS.push({
   },
   {
    "s": 414.02,
-   "e": 416.5,
-   "t": "Uh, I thought Hongbi's hands would be cold,"
-  },
-  {
-   "s": 416.5,
    "e": 419.17,
-   "t": "so I shared my mittens with her."
+   "t": "Uh, I thought Hongbi's hands would be cold, so I shared my mittens with her."
   },
   {
    "s": 420.36,
@@ -676,13 +576,8 @@ LESSONS.push({
   },
   {
    "s": 435.94,
-   "e": 437.54,
-   "t": "Mom made me a pretty new"
-  },
-  {
-   "s": 437.54,
    "e": 438.67,
-   "t": "pair of mittens."
+   "t": "Mom made me a pretty new pair of mittens."
   }
  ]
 });

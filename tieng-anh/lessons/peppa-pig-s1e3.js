@@ -42,13 +42,8 @@ LESSONS.push({
   },
   {
    "s": 56.34,
-   "e": 58.25,
-   "t": "Peppa, why don't you and Suzy go"
-  },
-  {
-   "s": 58.25,
    "e": 59.49,
-   "t": "and play in your bedroom?"
+   "t": "Peppa, why don't you and Suzy go and play in your bedroom?"
   },
   {
    "s": 59.7,
@@ -92,13 +87,8 @@ LESSONS.push({
   },
   {
    "s": 105.6,
-   "e": 108.53,
-   "t": "I'm going to wave my magic wand"
-  },
-  {
-   "s": 109.42,
    "e": 111.44,
-   "t": "and turn you into a frog!"
+   "t": "I'm going to wave my magic wand and turn you into a frog!"
   },
   {
    "s": 114.24,
@@ -197,13 +187,8 @@ LESSONS.push({
   },
   {
    "s": 190.84,
-   "e": 192.3,
-   "t": "Hmm, I think"
-  },
-  {
-   "s": 192.3,
    "e": 194.35,
-   "t": "your heart's a bit loose."
+   "t": "Hmm, I think your heart's a bit loose."
   },
   {
    "s": 194.96,
@@ -227,13 +212,8 @@ LESSONS.push({
   },
   {
    "s": 207.78,
-   "e": 209.74,
-   "t": "I think you'll have to stay in bed"
-  },
-  {
-   "s": 209.74,
    "e": 211.51,
-   "t": "for three years."
+   "t": "I think you'll have to stay in bed for three years."
   },
   {
    "s": 214.06,
@@ -317,13 +297,8 @@ LESSONS.push({
   },
   {
    "s": 264.76,
-   "e": 265.4,
-   "t": "Then, I think"
-  },
-  {
-   "s": 265.4,
    "e": 268.13,
-   "t": "I need lots of cookies to make me better."
+   "t": "Then, I think I need lots of cookies to make me better."
   },
   {
    "s": 270.26,

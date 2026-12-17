@@ -6,13 +6,8 @@ LESSONS.push({
  "lines": [
   {
    "s": 6.86,
-   "e": 8.48,
-   "t": "A rainy day gave Hongshi"
-  },
-  {
-   "s": 8.48,
    "e": 10.35,
-   "t": "and me a lot to think about."
+   "t": "A rainy day gave Hongshi and me a lot to think about."
   },
   {
    "s": 15.16,
@@ -56,18 +51,8 @@ LESSONS.push({
   },
   {
    "s": 39.18,
-   "e": 41.65,
-   "t": "Yes, and the only person who would be"
-  },
-  {
-   "s": 41.65,
-   "e": 42.71,
-   "t": "on a pogo stick"
-  },
-  {
-   "s": 42.71,
    "e": 43.97,
-   "t": "in this kind of weather is..."
+   "t": "Yes, and the only person who would be on a pogo stick in this kind of weather is..."
   },
   {
    "s": 43.97,
@@ -101,13 +86,8 @@ LESSONS.push({
   },
   {
    "s": 65.92,
-   "e": 67.72,
-   "t": "I was hoping Hongbi"
-  },
-  {
-   "s": 67.72,
    "e": 69.64,
-   "t": "and Hongshi could help me out."
+   "t": "I was hoping Hongbi and Hongshi could help me out."
   },
   {
    "s": 69.64,
@@ -121,13 +101,8 @@ LESSONS.push({
   },
   {
    "s": 72.1,
-   "e": 74.54,
-   "t": "I'm here to collect old dolls"
-  },
-  {
-   "s": 74.54,
    "e": 77.14,
-   "t": "and games for the used toy drive."
+   "t": "I'm here to collect old dolls and games for the used toy drive."
   },
   {
    "s": 77.26,
@@ -136,18 +111,8 @@ LESSONS.push({
   },
   {
    "s": 78.78,
-   "e": 80.26,
-   "t": "That's when you give toys"
-  },
-  {
-   "s": 80.26,
-   "e": 82.03,
-   "t": "you don't want anymore to boys"
-  },
-  {
-   "s": 82.03,
    "e": 84.47,
-   "t": "and girls who don't have any toys at all."
+   "t": "That's when you give toys you don't want anymore to boys and girls who don't have any toys at all."
   },
   {
    "s": 84.62,
@@ -161,33 +126,8 @@ LESSONS.push({
   },
   {
    "s": 90.04,
-   "e": 91.81,
-   "t": "You help the needy,"
-  },
-  {
-   "s": 92.08,
-   "e": 93.87,
-   "t": "plus there'll be more room"
-  },
-  {
-   "s": 93.87,
-   "e": 95.26,
-   "t": "in your toy chest"
-  },
-  {
-   "s": 95.26,
-   "e": 96.14,
-   "t": "so your mom"
-  },
-  {
-   "s": 96.14,
-   "e": 97.53,
-   "t": "and dad can buy you lots"
-  },
-  {
-   "s": 97.53,
    "e": 101.63,
-   "t": "of new toys at my store."
+   "t": "You help the needy, plus there'll be more room in your toy chest so your mom and dad can buy you lots of new toys at my store."
   },
   {
    "s": 101.74,
@@ -251,13 +191,8 @@ LESSONS.push({
   },
   {
    "s": 136.54,
-   "e": 140.87,
-   "t": "Hongbi, Hongshi, have you found anything"
-  },
-  {
-   "s": 140.87,
    "e": 142.32,
-   "t": "for the toy drive yet?"
+   "t": "Hongbi, Hongshi, have you found anything for the toy drive yet?"
   },
   {
    "s": 142.32,
@@ -296,13 +231,8 @@ LESSONS.push({
   },
   {
    "s": 161.08,
-   "e": 163.14,
-   "t": "Are you sure you want to give away"
-  },
-  {
-   "s": 163.16,
    "e": 164.63,
-   "t": "all those toys?"
+   "t": "Are you sure you want to give away all those toys?"
   },
   {
    "s": 165.42,
@@ -311,28 +241,13 @@ LESSONS.push({
   },
   {
    "s": 166.6,
-   "e": 167.74,
-   "t": "I guess I don't play"
-  },
-  {
-   "s": 167.74,
-   "e": 169.36,
-   "t": "with them very much anymore,"
-  },
-  {
-   "s": 169.44,
    "e": 172.37,
-   "t": "and I bet someone else will really like them."
+   "t": "I guess I don't play with them very much anymore, and I bet someone else will really like them."
   },
   {
    "s": 172.69,
-   "e": 176.29,
-   "t": "Here's Florange the orange dinosaur,"
-  },
-  {
-   "s": 176.42,
    "e": 180.79,
-   "t": "Mr. McBear, and Zoom-Zoom Taxi and Doggy Boy."
+   "t": "Here's Florange the orange dinosaur, Mr. McBear, and Zoom-Zoom Taxi and Doggy Boy."
   },
   {
    "s": 180.88,
@@ -346,13 +261,8 @@ LESSONS.push({
   },
   {
    "s": 183.78,
-   "e": 186.95,
-   "t": "Maybe your mom here will reward you with a trip"
-  },
-  {
-   "s": 186.95,
    "e": 188.41,
-   "t": "to my toy shop."
+   "t": "Maybe your mom here will reward you with a trip to my toy shop."
   },
   {
    "s": 188.41,
@@ -376,18 +286,8 @@ LESSONS.push({
   },
   {
    "s": 202.0,
-   "e": 203.61,
-   "t": "Hongshi, that was very nice"
-  },
-  {
-   "s": 203.61,
-   "e": 204.41,
-   "t": "of you to give away"
-  },
-  {
-   "s": 204.41,
    "e": 206.69,
-   "t": "so many toys to kids who don't have any."
+   "t": "Hongshi, that was very nice of you to give away so many toys to kids who don't have any."
   },
   {
    "s": 206.9,
@@ -431,13 +331,8 @@ LESSONS.push({
   },
   {
    "s": 232.3,
-   "e": 234.32,
-   "t": "You must have put your favorite toy Mori"
-  },
-  {
-   "s": 234.32,
    "e": 236.46,
-   "t": "in Mr. Raccoon's sack by mistake."
+   "t": "You must have put your favorite toy Mori in Mr. Raccoon's sack by mistake."
   },
   {
    "s": 236.46,
@@ -461,23 +356,13 @@ LESSONS.push({
   },
   {
    "s": 250.22,
-   "e": 251.68,
-   "t": "He's my favorite toy"
-  },
-  {
-   "s": 251.68,
    "e": 253.85,
-   "t": "in the whole wide world."
+   "t": "He's my favorite toy in the whole wide world."
   },
   {
    "s": 257.58,
-   "e": 258.62,
-   "t": "If we hurry,"
-  },
-  {
-   "s": 258.68,
    "e": 260.11,
-   "t": "we can catch up with him."
+   "t": "If we hurry, we can catch up with him."
   },
   {
    "s": 260.3,
@@ -501,13 +386,8 @@ LESSONS.push({
   },
   {
    "s": 276.16,
-   "e": 277.79,
-   "t": "We can get a better view of the village"
-  },
-  {
-   "s": 277.79,
    "e": 278.77,
-   "t": "if we fly."
+   "t": "We can get a better view of the village if we fly."
   },
   {
    "s": 278.92,
@@ -521,13 +401,8 @@ LESSONS.push({
   },
   {
    "s": 288.7,
-   "e": 290.48,
-   "t": "It's hard to see anything"
-  },
-  {
-   "s": 290.48,
    "e": 292.21,
-   "t": "in all this rain."
+   "t": "It's hard to see anything in all this rain."
   },
   {
    "s": 292.66,
@@ -536,13 +411,8 @@ LESSONS.push({
   },
   {
    "s": 296.22,
-   "e": 297.42,
-   "t": "Oh, hey, uh,"
-  },
-  {
-   "s": 297.42,
    "e": 299.83,
-   "t": "Mr. Raccoon was carrying an umbrella."
+   "t": "Oh, hey, uh, Mr. Raccoon was carrying an umbrella."
   },
   {
    "s": 300.3,
@@ -556,13 +426,8 @@ LESSONS.push({
   },
   {
    "s": 303.82,
-   "e": 305.42,
-   "t": "We have to get Mori back"
-  },
-  {
-   "s": 305.42,
    "e": 307.09,
-   "t": "before it's too late."
+   "t": "We have to get Mori back before it's too late."
   },
   {
    "s": 310.7,
@@ -571,28 +436,13 @@ LESSONS.push({
   },
   {
    "s": 316.66,
-   "e": 318.67,
-   "t": "There are so many umbrellas,"
-  },
-  {
-   "s": 318.7,
    "e": 321.46,
-   "t": "but Mr. Raccoon has gotta be down there somewhere."
+   "t": "There are so many umbrellas, but Mr. Raccoon has gotta be down there somewhere."
   },
   {
    "s": 321.52,
-   "e": 322.54,
-   "t": "We just have to keep"
-  },
-  {
-   "s": 322.54,
-   "e": 323.99,
-   "t": "looking under each umbrella,"
-  },
-  {
-   "s": 323.99,
    "e": 325.19,
-   "t": "and I bet we can..."
+   "t": "We just have to keep looking under each umbrella, and I bet we can..."
   },
   {
    "s": 327.92,
@@ -616,18 +466,8 @@ LESSONS.push({
   },
   {
    "s": 337.26,
-   "e": 339.82,
-   "t": "But if we can't see the umbrellas,"
-  },
-  {
-   "s": 339.88,
-   "e": 342.33,
-   "t": "we can't find Mr. Raccoon,"
-  },
-  {
-   "s": 342.4,
    "e": 345.83,
-   "t": "and then Mori is gone forever."
+   "t": "But if we can't see the umbrellas, we can't find Mr. Raccoon, and then Mori is gone forever."
   },
   {
    "s": 345.86,
@@ -646,13 +486,8 @@ LESSONS.push({
   },
   {
    "s": 351.14,
-   "e": 352.79,
-   "t": "Raccoon was on the pogo stick"
-  },
-  {
-   "s": 352.84,
    "e": 354.73,
-   "t": "and how we had to look for umbrellas?"
+   "t": "Raccoon was on the pogo stick and how we had to look for umbrellas?"
   },
   {
    "s": 354.76,
@@ -661,13 +496,8 @@ LESSONS.push({
   },
   {
    "s": 356.7,
-   "e": 359.0,
-   "t": "So now we'll figure out a new way"
-  },
-  {
-   "s": 359.0,
    "e": 359.99,
-   "t": "to find him."
+   "t": "So now we'll figure out a new way to find him."
   },
   {
    "s": 360.56,
@@ -706,13 +536,8 @@ LESSONS.push({
   },
   {
    "s": 376.88,
-   "e": 378.01,
-   "t": "Wait a minute,"
-  },
-  {
-   "s": 378.18,
    "e": 381.53,
-   "t": "that's the sound Mr. Raccoon's pogo stick makes."
+   "t": "Wait a minute, that's the sound Mr. Raccoon's pogo stick makes."
   },
   {
    "s": 382.4,
@@ -726,13 +551,8 @@ LESSONS.push({
   },
   {
    "s": 395.36,
-   "e": 396.87,
-   "t": "I gave you the wrong toy"
-  },
-  {
-   "s": 396.87,
    "e": 398.98,
-   "t": "by mistake, Mr. Raccoon."
+   "t": "I gave you the wrong toy by mistake, Mr. Raccoon."
   },
   {
    "s": 402.18,
@@ -751,13 +571,8 @@ LESSONS.push({
   },
   {
    "s": 407.46,
-   "e": 409.33,
-   "t": "I promise to never let go"
-  },
-  {
-   "s": 409.33,
    "e": 411.03,
-   "t": "of you ever again."
+   "t": "I promise to never let go of you ever again."
   },
   {
    "s": 412.2,
@@ -791,18 +606,8 @@ LESSONS.push({
   },
   {
    "s": 428.43,
-   "e": 429.58,
-   "t": "And now since the two"
-  },
-  {
-   "s": 429.58,
-   "e": 431.53,
-   "t": "of you are so far from home,"
-  },
-  {
-   "s": 431.82,
    "e": 434.59,
-   "t": "what would you say to a ride back?"
+   "t": "And now since the two of you are so far from home, what would you say to a ride back?"
   },
   {
    "s": 434.66,
@@ -821,13 +626,8 @@ LESSONS.push({
   },
   {
    "s": 441.92,
-   "e": 443.28,
-   "t": "When you stop and think-"
-  },
-  {
-   "s": 443.58,
    "e": 445.91,
-   "t": "Solving problems can be fun"
+   "t": "When you stop and think- Solving problems can be fun"
   }
  ]
 });

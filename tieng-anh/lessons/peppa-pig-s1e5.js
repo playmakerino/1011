@@ -22,33 +22,18 @@ LESSONS.push({
   },
   {
    "s": 34.16,
-   "e": 35.58,
-   "t": "He must quickly find somewhere"
-  },
-  {
-   "s": 35.58,
    "e": 37.88,
-   "t": "to hide before Peppa finishes counting."
+   "t": "He must quickly find somewhere to hide before Peppa finishes counting."
   },
   {
    "s": 37.92,
-   "e": 43.41,
-   "t": "One, two, three, four,"
-  },
-  {
-   "s": 44.32,
    "e": 48.13,
-   "t": "five, six, seven..."
+   "t": "One, two, three, four, five, six, seven..."
   },
   {
    "s": 48.48,
-   "e": 50.12,
-   "t": "George has found somewhere to hide,"
-  },
-  {
-   "s": 50.66,
    "e": 51.42,
-   "t": "just in time."
+   "t": "George has found somewhere to hide, just in time."
   },
   {
    "s": 51.66,
@@ -272,13 +257,8 @@ LESSONS.push({
   },
   {
    "s": 251.26,
-   "e": 253.27,
-   "t": "Actually, I think there's something"
-  },
-  {
-   "s": 253.27,
    "e": 255.21,
-   "t": "about George in this newspaper."
+   "t": "Actually, I think there's something about George in this newspaper."
   },
   {
    "s": 258.82,
@@ -302,13 +282,8 @@ LESSONS.push({
   },
   {
    "s": 272.34,
-   "e": 274.98,
-   "t": "George was hiding behind Daddy Pig's newspaper"
-  },
-  {
-   "s": 274.98,
    "e": 276.03,
-   "t": "all the time."
+   "t": "George was hiding behind Daddy Pig's newspaper all the time."
   },
   {
    "s": 292.94,

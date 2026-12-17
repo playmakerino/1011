@@ -26,13 +26,8 @@ LESSONS.push({
   },
   {
    "s": 41.94,
-   "e": 44.43,
-   "t": "If chickens and baby chicks have wings,"
-  },
-  {
-   "s": 44.5,
    "e": 46.15,
-   "t": "why can't they fly?"
+   "t": "If chickens and baby chicks have wings, why can't they fly?"
   },
   {
    "s": 46.6,
@@ -51,18 +46,8 @@ LESSONS.push({
   },
   {
    "s": 52.36,
-   "e": 55.33,
-   "t": "Well, uh, chickens and, uh,"
-  },
-  {
-   "s": 55.34,
-   "e": 57.33,
-   "t": "baby chicks have not been flying"
-  },
-  {
-   "s": 57.33,
    "e": 58.56,
-   "t": "for a long time."
+   "t": "Well, uh, chickens and, uh, baby chicks have not been flying for a long time."
   },
   {
    "s": 58.68,
@@ -86,13 +71,8 @@ LESSONS.push({
   },
   {
    "s": 74.98,
-   "e": 76.37,
-   "t": "Hongshi wanted the chicks"
-  },
-  {
-   "s": 76.37,
    "e": 78.21,
-   "t": "to fly like other birds."
+   "t": "Hongshi wanted the chicks to fly like other birds."
   },
   {
    "s": 82.08,
@@ -106,13 +86,8 @@ LESSONS.push({
   },
   {
    "s": 93.12,
-   "e": 94.3,
-   "t": "Now stand up"
-  },
-  {
-   "s": 94.34,
    "e": 97.09,
-   "t": "and flap your wings, like this."
+   "t": "Now stand up and flap your wings, like this."
   },
   {
    "s": 102.76,
@@ -121,13 +96,8 @@ LESSONS.push({
   },
   {
    "s": 104.3,
-   "e": 107.14,
-   "t": "Oh, Grandpa, can you make me a set"
-  },
-  {
-   "s": 107.14,
    "e": 108.29,
-   "t": "of chick wings?"
+   "t": "Oh, Grandpa, can you make me a set of chick wings?"
   },
   {
    "s": 108.4,
@@ -206,23 +176,13 @@ LESSONS.push({
   },
   {
    "s": 165.98,
-   "e": 167.58,
-   "t": "While we were on the phone,"
-  },
-  {
-   "s": 167.6,
    "e": 169.52,
-   "t": "the chicks found the cloud bread."
+   "t": "While we were on the phone, the chicks found the cloud bread."
   },
   {
    "s": 169.62,
-   "e": 170.64,
-   "t": "They ate it"
-  },
-  {
-   "s": 170.64,
    "e": 172.93,
-   "t": "and then floated up into the air."
+   "t": "They ate it and then floated up into the air."
   },
   {
    "s": 179.66,
@@ -271,13 +231,8 @@ LESSONS.push({
   },
   {
    "s": 207.0,
-   "e": 208.48,
-   "t": "But when we caught up to them,"
-  },
-  {
-   "s": 208.52,
    "e": 210.39,
-   "t": "they looked very happy."
+   "t": "But when we caught up to them, they looked very happy."
   },
   {
    "s": 210.96,
@@ -296,13 +251,8 @@ LESSONS.push({
   },
   {
    "s": 227.7,
-   "e": 229.74,
-   "t": "Hey, stay with the group"
-  },
-  {
-   "s": 229.74,
    "e": 231.25,
-   "t": "or you'll get lost."
+   "t": "Hey, stay with the group or you'll get lost."
   },
   {
    "s": 231.32,
@@ -336,23 +286,13 @@ LESSONS.push({
   },
   {
    "s": 257.3,
-   "e": 258.55,
-   "t": "There must be a lot"
-  },
-  {
-   "s": 258.55,
    "e": 260.19,
-   "t": "of bugs down there."
+   "t": "There must be a lot of bugs down there."
   },
   {
    "s": 260.38,
-   "e": 261.56,
-   "t": "Wanna eat some bugs"
-  },
-  {
-   "s": 261.56,
    "e": 263.25,
-   "t": "and play before going home?"
+   "t": "Wanna eat some bugs and play before going home?"
   },
   {
    "s": 267.02,
@@ -431,13 +371,8 @@ LESSONS.push({
   },
   {
    "s": 321.3,
-   "e": 322.82,
-   "t": "Okay, little chickie,"
-  },
-  {
-   "s": 322.82,
    "e": 324.51,
-   "t": "let's get you back to your mama."
+   "t": "Okay, little chickie, let's get you back to your mama."
   },
   {
    "s": 324.51,
@@ -466,13 +401,8 @@ LESSONS.push({
   },
   {
    "s": 352.66,
-   "e": 353.77,
-   "t": "No, you'll get lost"
-  },
-  {
-   "s": 353.77,
    "e": 355.71,
-   "t": "if you don't follow your friends."
+   "t": "No, you'll get lost if you don't follow your friends."
   },
   {
    "s": 368.28,
@@ -486,13 +416,8 @@ LESSONS.push({
   },
   {
    "s": 375.9,
-   "e": 377.59,
-   "t": "The mother hen got angry"
-  },
-  {
-   "s": 377.62,
    "e": 380.13,
-   "t": "because she thought we took her chicks away."
+   "t": "The mother hen got angry because she thought we took her chicks away."
   },
   {
    "s": 381.42,
@@ -536,13 +461,8 @@ LESSONS.push({
   },
   {
    "s": 413.82,
-   "e": 415.72,
-   "t": "Oh, my Hongshi,"
-  },
-  {
-   "s": 415.82,
    "e": 417.83,
-   "t": "have you been waiting for a long time?"
+   "t": "Oh, my Hongshi, have you been waiting for a long time?"
   },
   {
    "s": 417.94,
@@ -566,18 +486,8 @@ LESSONS.push({
   },
   {
    "s": 429.74,
-   "e": 431.46,
-   "t": "Even when we're away from our mom"
-  },
-  {
-   "s": 431.46,
-   "e": 432.94,
-   "t": "for just a little while,"
-  },
-  {
-   "s": 432.98,
    "e": 434.23,
-   "t": "we really miss her."
+   "t": "Even when we're away from our mom for just a little while, we really miss her."
   },
   {
    "s": 434.23,

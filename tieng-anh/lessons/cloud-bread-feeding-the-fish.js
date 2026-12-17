@@ -171,13 +171,8 @@ LESSONS.push({
   },
   {
    "s": 131.26,
-   "e": 134.08,
-   "t": "No, no, but some friends"
-  },
-  {
-   "s": 134.08,
    "e": 136.12,
-   "t": "of mine are hungry, right?"
+   "t": "No, no, but some friends of mine are hungry, right?"
   },
   {
    "s": 136.16,
@@ -236,13 +231,8 @@ LESSONS.push({
   },
   {
    "s": 184.6,
-   "e": 185.87,
-   "t": "The fish who ate the cloud"
-  },
-  {
-   "s": 185.87,
    "e": 187.84,
-   "t": "bread were starting to float."
+   "t": "The fish who ate the cloud bread were starting to float."
   },
   {
    "s": 187.96,
@@ -276,13 +266,8 @@ LESSONS.push({
   },
   {
    "s": 203.14,
-   "e": 205.3,
-   "t": "After eating the rest of the cloud bread,"
-  },
-  {
-   "s": 205.36,
    "e": 207.31,
-   "t": "we flew after the fish."
+   "t": "After eating the rest of the cloud bread, we flew after the fish."
   },
   {
    "s": 210.28,
@@ -316,13 +301,8 @@ LESSONS.push({
   },
   {
    "s": 241.42,
-   "e": 242.75,
-   "t": "But in no time,"
-  },
-  {
-   "s": 242.86,
    "e": 245.79,
-   "t": "the school of fish disappeared from view."
+   "t": "But in no time, the school of fish disappeared from view."
   },
   {
    "s": 249.66,
@@ -366,13 +346,8 @@ LESSONS.push({
   },
   {
    "s": 283.54,
-   "e": 285.3,
-   "t": "The fish looked like they were dancing"
-  },
-  {
-   "s": 285.3,
    "e": 286.73,
-   "t": "in the water fountain."
+   "t": "The fish looked like they were dancing in the water fountain."
   },
   {
    "s": 287.24,
@@ -386,13 +361,8 @@ LESSONS.push({
   },
   {
    "s": 294.74,
-   "e": 297.72,
-   "t": "Hey, Hongbi, the fish came here before"
-  },
-  {
-   "s": 297.72,
    "e": 299.55,
-   "t": "when they heard your ocarina."
+   "t": "Hey, Hongbi, the fish came here before when they heard your ocarina."
   },
   {
    "s": 301.34,
@@ -501,13 +471,8 @@ LESSONS.push({
   },
   {
    "s": 380.16,
-   "e": 382.37,
-   "t": "Our fish friends made an umbrella,"
-  },
-  {
-   "s": 382.4,
    "e": 384.37,
-   "t": "so we didn't get wet at all."
+   "t": "Our fish friends made an umbrella, so we didn't get wet at all."
   },
   {
    "s": 384.76,
@@ -541,13 +506,8 @@ LESSONS.push({
   },
   {
    "s": 408.26,
-   "e": 409.92,
-   "t": "I played the ocarina again"
-  },
-  {
-   "s": 409.92,
    "e": 411.99,
-   "t": "to bring the fish back to the lake."
+   "t": "I played the ocarina again to bring the fish back to the lake."
   },
   {
    "s": 418.92,

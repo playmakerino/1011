@@ -12,33 +12,18 @@ LESSONS.push({
  "lines": [
   {
    "s": 4.06,
-   "e": 5.3,
-   "t": "A few days ago,"
-  },
-  {
-   "s": 5.32,
    "e": 8.16,
-   "t": "Hongshi's kindergarten decided to put on a play."
+   "t": "A few days ago, Hongshi's kindergarten decided to put on a play."
   },
   {
    "s": 8.22,
-   "e": 10.26,
-   "t": "To find out which part you'll play,"
-  },
-  {
-   "s": 10.36,
    "e": 12.55,
-   "t": "pick one of the papers in this can."
+   "t": "To find out which part you'll play, pick one of the papers in this can."
   },
   {
    "s": 12.66,
-   "e": 14.21,
-   "t": "The picture on it will show"
-  },
-  {
-   "s": 14.21,
    "e": 15.83,
-   "t": "you what your role is."
+   "t": "The picture on it will show you what your role is."
   },
   {
    "s": 16.2,
@@ -167,13 +152,8 @@ LESSONS.push({
   },
   {
    "s": 97.4,
-   "e": 100.1,
-   "t": "But you see, the prince can't fly,"
-  },
-  {
-   "s": 100.14,
    "e": 103.77,
-   "t": "but you can fly however you want with these wings."
+   "t": "But you see, the prince can't fly, but you can fly however you want with these wings."
   },
   {
    "s": 105.44,
@@ -182,13 +162,8 @@ LESSONS.push({
   },
   {
    "s": 109.02,
-   "e": 110.38,
-   "t": "Finally, it was the day"
-  },
-  {
-   "s": 110.38,
    "e": 112.91,
-   "t": "of the kindergarten play in Hongshi's class."
+   "t": "Finally, it was the day of the kindergarten play in Hongshi's class."
   },
   {
    "s": 120.14,
@@ -327,13 +302,8 @@ LESSONS.push({
   },
   {
    "s": 204.34,
-   "e": 206.46,
-   "t": "We can do a play without the butterfly,"
-  },
-  {
-   "s": 206.46,
    "e": 208.59,
-   "t": "but we must have the prince."
+   "t": "We can do a play without the butterfly, but we must have the prince."
   },
   {
    "s": 208.78,
@@ -342,28 +312,13 @@ LESSONS.push({
   },
   {
    "s": 221.7,
-   "e": 224.09,
-   "t": "You see, the prince can't fly,"
-  },
-  {
-   "s": 224.34,
    "e": 227.61,
-   "t": "but you can fly however you want with these wings."
+   "t": "You see, the prince can't fly, but you can fly however you want with these wings."
   },
   {
    "s": 230.44,
-   "e": 233.03,
-   "t": "Hongshi, you're going to be the prince,"
-  },
-  {
-   "s": 233.08,
-   "e": 234.46,
-   "t": "not the butterfly,"
-  },
-  {
-   "s": 234.52,
    "e": 235.85,
-   "t": "and- Wait a minute,"
+   "t": "Hongshi, you're going to be the prince, not the butterfly, and- Wait a minute,"
   },
   {
    "s": 235.92,
@@ -372,13 +327,8 @@ LESSONS.push({
   },
   {
    "s": 238.12,
-   "e": 239.9,
-   "t": "My dad said every character"
-  },
-  {
-   "s": 239.9,
    "e": 242.37,
-   "t": "in a play is important, and I,"
+   "t": "My dad said every character in a play is important, and I,"
   },
   {
    "s": 242.84,
@@ -412,13 +362,8 @@ LESSONS.push({
   },
   {
    "s": 264.8,
-   "e": 266.49,
-   "t": "Then you're all set,"
-  },
-  {
-   "s": 266.9,
    "e": 268.98,
-   "t": "so why are you so nervous?"
+   "t": "Then you're all set, so why are you so nervous?"
   },
   {
    "s": 269.04,
@@ -587,13 +532,8 @@ LESSONS.push({
   },
   {
    "s": 377.02,
-   "e": 378.51,
-   "t": "If the prince can fly,"
-  },
-  {
-   "s": 378.54,
    "e": 380.39,
-   "t": "it'll be really cool."
+   "t": "If the prince can fly, it'll be really cool."
   },
   {
    "s": 382.12,
@@ -607,13 +547,8 @@ LESSONS.push({
   },
   {
    "s": 388.84,
-   "e": 391.47,
-   "t": "Uh, hey, Prince, uh, uh,"
-  },
-  {
-   "s": 391.66,
    "e": 393.17,
-   "t": "come on, hurry up."
+   "t": "Uh, hey, Prince, uh, uh, come on, hurry up."
   },
   {
    "s": 393.24,
@@ -642,18 +577,8 @@ LESSONS.push({
   },
   {
    "s": 411.78,
-   "e": 414.35,
-   "t": "Yes, and well, afterwards, uh,"
-  },
-  {
-   "s": 414.46,
-   "e": 416.17,
-   "t": "the prince and the princess"
-  },
-  {
-   "s": 416.22,
    "e": 418.59,
-   "t": "lived happily ever after."
+   "t": "Yes, and well, afterwards, uh, the prince and the princess lived happily ever after."
   },
   {
    "s": 419.7,
@@ -677,13 +602,8 @@ LESSONS.push({
   },
   {
    "s": 434.88,
-   "e": 437.07,
-   "t": "Prince Ed rescued Princess Mimi,"
-  },
-  {
-   "s": 437.08,
    "e": 439.45,
-   "t": "and Hongshi rescued Prince Ed."
+   "t": "Prince Ed rescued Princess Mimi, and Hongshi rescued Prince Ed."
   },
   {
    "s": 439.96,

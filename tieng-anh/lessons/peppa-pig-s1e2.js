@@ -37,13 +37,8 @@ LESSONS.push({
   },
   {
    "s": 49.74,
-   "e": 50.61,
-   "t": "At supper time,"
-  },
-  {
-   "s": 50.61,
    "e": 52.87,
-   "t": "Mr. Dinosaur sits next to George."
+   "t": "At supper time, Mr. Dinosaur sits next to George."
   },
   {
    "s": 54.9,
@@ -62,13 +57,8 @@ LESSONS.push({
   },
   {
    "s": 65.4,
-   "e": 66.3,
-   "t": "At bath time,"
-  },
-  {
-   "s": 66.3,
    "e": 68.63,
-   "t": "George shares his bath with Mr. Dinosaur."
+   "t": "At bath time, George shares his bath with Mr. Dinosaur."
   },
   {
    "s": 73.6,
@@ -82,33 +72,18 @@ LESSONS.push({
   },
   {
    "s": 82.26,
-   "e": 83.65,
-   "t": "When George goes to bed,"
-  },
-  {
-   "s": 83.7,
    "e": 85.97,
-   "t": "Mr. Dinosaur is tucked up with him."
+   "t": "When George goes to bed, Mr. Dinosaur is tucked up with him."
   },
   {
    "s": 91.64,
-   "e": 94.54,
-   "t": "George's favorite game is throwing Mr. Dinosaur"
-  },
-  {
-   "s": 94.56,
    "e": 95.32,
-   "t": "up in the air."
+   "t": "George's favorite game is throwing Mr. Dinosaur up in the air."
   },
   {
    "s": 95.32,
-   "e": 97.22,
-   "t": "Whee! And catching him"
-  },
-  {
-   "s": 97.22,
    "e": 98.63,
-   "t": "when he falls back down."
+   "t": "Whee! And catching him when he falls back down."
   },
   {
    "s": 98.8,
@@ -172,13 +147,8 @@ LESSONS.push({
   },
   {
    "s": 142.96,
-   "e": 146.53,
-   "t": "A detective is a very important person"
-  },
-  {
-   "s": 146.56,
    "e": 148.66,
-   "t": "who is good at finding things."
+   "t": "A detective is a very important person who is good at finding things."
   },
   {
    "s": 148.76,
@@ -202,13 +172,8 @@ LESSONS.push({
   },
   {
    "s": 163.32,
-   "e": 165.93,
-   "t": "Maybe the detective should ask George"
-  },
-  {
-   "s": 165.93,
    "e": 167.69,
-   "t": "some simple questions."
+   "t": "Maybe the detective should ask George some simple questions."
   },
   {
    "s": 167.94,
@@ -222,13 +187,8 @@ LESSONS.push({
   },
   {
    "s": 176.64,
-   "e": 178.96,
-   "t": "The detective could try and guess"
-  },
-  {
-   "s": 178.96,
    "e": 180.71,
-   "t": "where Mr. Dinosaur might be."
+   "t": "The detective could try and guess where Mr. Dinosaur might be."
   },
   {
    "s": 181.22,
@@ -237,13 +197,8 @@ LESSONS.push({
   },
   {
    "s": 187.44,
-   "e": 189.61,
-   "t": "George always has Mr. Dinosaur"
-  },
-  {
-   "s": 189.61,
    "e": 191.07,
-   "t": "with him in the bath."
+   "t": "George always has Mr. Dinosaur with him in the bath."
   },
   {
    "s": 191.64,
@@ -267,13 +222,8 @@ LESSONS.push({
   },
   {
    "s": 202.52,
-   "e": 205.07,
-   "t": "George always has Mr. Dinosaur"
-  },
-  {
-   "s": 205.12,
    "e": 206.89,
-   "t": "in his bed at night."
+   "t": "George always has Mr. Dinosaur in his bed at night."
   },
   {
    "s": 207.32,
@@ -317,23 +267,13 @@ LESSONS.push({
   },
   {
    "s": 235.72,
-   "e": 237.86,
-   "t": "George, you do love"
-  },
-  {
-   "s": 237.86,
    "e": 240.01,
-   "t": "to throw Mr. Dinosaur in the air."
+   "t": "George, you do love to throw Mr. Dinosaur in the air."
   },
   {
    "s": 241.16,
-   "e": 242.61,
-   "t": "I wonder if this time"
-  },
-  {
-   "s": 242.61,
    "e": 245.39,
-   "t": "you threw Mr. Dinosaur just a bit too high."
+   "t": "I wonder if this time you threw Mr. Dinosaur just a bit too high."
   },
   {
    "s": 246.58,
@@ -362,13 +302,8 @@ LESSONS.push({
   },
   {
    "s": 265.16,
-   "e": 266.66,
-   "t": "George is so happy"
-  },
-  {
-   "s": 266.72,
    "e": 268.77,
-   "t": "to have Mr. Dinosaur back again."
+   "t": "George is so happy to have Mr. Dinosaur back again."
   },
   {
    "s": 269.14,
@@ -377,13 +312,8 @@ LESSONS.push({
   },
   {
    "s": 272.34,
-   "e": 274.51,
-   "t": "Maybe it isn't a good idea"
-  },
-  {
-   "s": 274.51,
    "e": 276.81,
-   "t": "to play with dinosaurs near trees."
+   "t": "Maybe it isn't a good idea to play with dinosaurs near trees."
   },
   {
    "s": 282.22,

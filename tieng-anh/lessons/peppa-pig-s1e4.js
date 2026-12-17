@@ -12,13 +12,8 @@ LESSONS.push({
   },
   {
    "s": 28.2,
-   "e": 30.6,
-   "t": "Peppa and her family are visiting Granny Pig"
-  },
-  {
-   "s": 30.6,
    "e": 31.81,
-   "t": "and Grandpa Pig."
+   "t": "Peppa and her family are visiting Granny Pig and Grandpa Pig."
   },
   {
    "s": 33.28,
@@ -142,18 +137,8 @@ LESSONS.push({
   },
   {
    "s": 117.94,
-   "e": 120.31,
-   "t": "Peppa and George love eating chocolate cake,"
-  },
-  {
-   "s": 120.52,
-   "e": 122.78,
-   "t": "but today, they are in a hurry to get back"
-  },
-  {
-   "s": 122.78,
    "e": 124.39,
-   "t": "and play with Polly Parrot."
+   "t": "Peppa and George love eating chocolate cake, but today, they are in a hurry to get back and play with Polly Parrot."
   },
   {
    "s": 125.68,
@@ -167,13 +152,8 @@ LESSONS.push({
   },
   {
    "s": 134.6,
-   "e": 137.87,
-   "t": "Granny, please can we leave the table"
-  },
-  {
-   "s": 137.96,
    "e": 140.12,
-   "t": "and go and see Polly Parrot?"
+   "t": "Granny, please can we leave the table and go and see Polly Parrot?"
   },
   {
    "s": 140.2,
@@ -227,13 +207,8 @@ LESSONS.push({
   },
   {
    "s": 214.7,
-   "e": 216.22,
-   "t": "Peppa is thinking of something else"
-  },
-  {
-   "s": 216.22,
    "e": 217.71,
-   "t": "to say to Polly Parrot."
+   "t": "Peppa is thinking of something else to say to Polly Parrot."
   },
   {
    "s": 219.02,

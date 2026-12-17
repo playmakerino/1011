@@ -107,13 +107,8 @@ LESSONS.push({
   },
   {
    "s": 85.24,
-   "e": 87.0,
-   "t": "You have to keep the balloon in the air"
-  },
-  {
-   "s": 87.0,
    "e": 89.03,
-   "t": "and can't let it touch the ground."
+   "t": "You have to keep the balloon in the air and can't let it touch the ground."
   },
   {
    "s": 89.04,
@@ -417,13 +412,8 @@ LESSONS.push({
   },
   {
    "s": 232.47,
-   "e": 233.99,
-   "t": "Ah, there's too many toys"
-  },
-  {
-   "s": 233.99,
    "e": 235.43,
-   "t": "on the ground! Bwut!"
+   "t": "Ah, there's too many toys on the ground! Bwut!"
   },
   {
    "s": 235.43,
@@ -432,18 +422,8 @@ LESSONS.push({
   },
   {
    "s": 238.32,
-   "e": 241.74,
-   "t": "My, my, all these toys left lying around"
-  },
-  {
-   "s": 241.74,
-   "e": 243.48,
-   "t": "sure are making it difficult"
-  },
-  {
-   "s": 243.48,
    "e": 244.86,
-   "t": "to keep the balloon up."
+   "t": "My, my, all these toys left lying around sure are making it difficult to keep the balloon up."
   },
   {
    "s": 244.86,
@@ -452,18 +432,8 @@ LESSONS.push({
   },
   {
    "s": 246.18,
-   "e": 247.5,
-   "t": "Can you imagine"
-  },
-  {
-   "s": 247.52,
-   "e": 249.55,
-   "t": "how easy this would be"
-  },
-  {
-   "s": 249.62,
    "e": 251.61,
-   "t": "if you'd tidied them all away?"
+   "t": "Can you imagine how easy this would be if you'd tidied them all away?"
   },
   {
    "s": 251.61,
@@ -507,13 +477,8 @@ LESSONS.push({
   },
   {
    "s": 280.38,
-   "e": 281.13,
-   "t": "No, I mean,"
-  },
-  {
-   "s": 281.13,
    "e": 283.54,
-   "t": "we really can't let it touch the ground."
+   "t": "No, I mean, we really can't let it touch the ground."
   },
   {
    "s": 283.6,
@@ -712,13 +677,8 @@ LESSONS.push({
   },
   {
    "s": 372.98,
-   "e": 375.07,
-   "t": "You know, I think we've got"
-  },
-  {
-   "s": 375.14,
    "e": 377.35,
-   "t": "one last balloon left."
+   "t": "You know, I think we've got one last balloon left."
   },
   {
    "s": 377.38,

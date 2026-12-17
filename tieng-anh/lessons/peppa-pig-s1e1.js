@@ -12,13 +12,8 @@ LESSONS.push({
   },
   {
    "s": 26.86,
-   "e": 28.1,
-   "t": "It is raining today,"
-  },
-  {
-   "s": 28.14,
    "e": 30.75,
-   "t": "so Peppa and George cannot play outside."
+   "t": "It is raining today, so Peppa and George cannot play outside."
   },
   {
    "s": 33.58,
@@ -47,13 +42,8 @@ LESSONS.push({
   },
   {
    "s": 60.14,
-   "e": 63.37,
-   "t": "Peppa! If you jump in muddy puddles,"
-  },
-  {
-   "s": 63.38,
    "e": 65.29,
-   "t": "you must wear your boots."
+   "t": "Peppa! If you jump in muddy puddles, you must wear your boots."
   },
   {
    "s": 65.7,
@@ -67,13 +57,8 @@ LESSONS.push({
   },
   {
    "s": 81.6,
-   "e": 84.93,
-   "t": "George! If you jump in muddy puddles,"
-  },
-  {
-   "s": 85.0,
    "e": 86.89,
-   "t": "you must wear your boots."
+   "t": "George! If you jump in muddy puddles, you must wear your boots."
   },
   {
    "s": 90.02,
@@ -112,13 +97,8 @@ LESSONS.push({
   },
   {
    "s": 137.52,
-   "e": 138.58,
-   "t": "George wants to jump"
-  },
-  {
-   "s": 138.58,
    "e": 140.11,
-   "t": "into the big puddle first."
+   "t": "George wants to jump into the big puddle first."
   },
   {
    "s": 141.26,
@@ -227,23 +207,13 @@ LESSONS.push({
   },
   {
    "s": 223.08,
-   "e": 224.32,
-   "t": "Let's clean up quickly"
-  },
-  {
-   "s": 224.32,
    "e": 225.91,
-   "t": "before Mummy sees the mess."
+   "t": "Let's clean up quickly before Mummy sees the mess."
   },
   {
    "s": 228.22,
-   "e": 230.82,
-   "t": "Daddy, when we've cleaned up,"
-  },
-  {
-   "s": 230.92,
    "e": 233.5,
-   "t": "will you and Mummy come and play, too?"
+   "t": "Daddy, when we've cleaned up, will you and Mummy come and play, too?"
   },
   {
    "s": 233.62,
@@ -262,23 +232,13 @@ LESSONS.push({
   },
   {
    "s": 249.16,
-   "e": 250.55,
-   "t": "Peppa loves jumping up"
-  },
-  {
-   "s": 250.55,
    "e": 252.07,
-   "t": "and down in muddy puddles."
+   "t": "Peppa loves jumping up and down in muddy puddles."
   },
   {
    "s": 253.66,
-   "e": 254.99,
-   "t": "Everyone loves jumping up"
-  },
-  {
-   "s": 254.99,
    "e": 256.39,
-   "t": "and down in muddy puddles."
+   "t": "Everyone loves jumping up and down in muddy puddles."
   },
   {
    "s": 265.18,

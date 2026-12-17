@@ -6,13 +6,8 @@ LESSONS.push({
  "lines": [
   {
    "s": 5.24,
-   "e": 7.93,
-   "t": "Oh, there's nothing more relaxing"
-  },
-  {
-   "s": 7.93,
    "e": 9.57,
-   "t": "than a day of gardening."
+   "t": "Oh, there's nothing more relaxing than a day of gardening."
   },
   {
    "s": 9.86,
@@ -31,28 +26,13 @@ LESSONS.push({
   },
   {
    "s": 25.86,
-   "e": 27.27,
-   "t": "I'm your fave DJ"
-  },
-  {
-   "s": 27.27,
    "e": 29.78,
-   "t": "with my supersonic sound system."
+   "t": "I'm your fave DJ with my supersonic sound system."
   },
   {
    "s": 29.88,
-   "e": 31.84,
-   "t": "Once you hear my super heavy beats,"
-  },
-  {
-   "s": 31.88,
-   "e": 33.05,
-   "t": "you'll have no choice"
-  },
-  {
-   "s": 33.05,
    "e": 34.63,
-   "t": "but to dance in the streets."
+   "t": "Once you hear my super heavy beats, you'll have no choice but to dance in the streets."
   },
   {
    "s": 36.48,
@@ -71,28 +51,13 @@ LESSONS.push({
   },
   {
    "s": 55.9,
-   "e": 58.29,
-   "t": "No one can resist moving to my music,"
-  },
-  {
-   "s": 58.32,
    "e": 62.19,
-   "t": "except me, because I'm behind soundproof glass."
+   "t": "No one can resist moving to my music, except me, because I'm behind soundproof glass."
   },
   {
    "s": 63.42,
-   "e": 65.75,
-   "t": "Now dance to Foggy Bottom, y'all,"
-  },
-  {
-   "s": 65.76,
-   "e": 67.08,
-   "t": "where I'll be your mayor"
-  },
-  {
-   "s": 67.08,
    "e": 68.53,
-   "t": "once and for all."
+   "t": "Now dance to Foggy Bottom, y'all, where I'll be your mayor once and for all."
   },
   {
    "s": 73.4,
@@ -101,13 +66,8 @@ LESSONS.push({
   },
   {
    "s": 76.42,
-   "e": 78.13,
-   "t": "Now Harold's got Mayor Goodway"
-  },
-  {
-   "s": 78.13,
    "e": 80.27,
-   "t": "and Chickaletta dancing, too!"
+   "t": "Now Harold's got Mayor Goodway and Chickaletta dancing, too!"
   },
   {
    "s": 80.76,
@@ -116,33 +76,13 @@ LESSONS.push({
   },
   {
    "s": 81.94,
-   "e": 82.96,
-   "t": "Harold must have found"
-  },
-  {
-   "s": 82.96,
-   "e": 84.29,
-   "t": "another piece of the meteor"
-  },
-  {
-   "s": 84.29,
-   "e": 85.13,
-   "t": "and is using it"
-  },
-  {
-   "s": 85.13,
    "e": 86.91,
-   "t": "to supercharge his sound system"
+   "t": "Harold must have found another piece of the meteor and is using it to supercharge his sound system"
   },
   {
    "s": 86.96,
-   "e": 89.69,
-   "t": "and force everybody in Adventure Bay"
-  },
-  {
-   "s": 89.69,
    "e": 91.47,
-   "t": "to dance to Foggy Bottom."
+   "t": "and force everybody in Adventure Bay to dance to Foggy Bottom."
   },
   {
    "s": 91.76,
@@ -166,23 +106,13 @@ LESSONS.push({
   },
   {
    "s": 129.96,
-   "e": 131.27,
-   "t": "Out of my way, pups,"
-  },
-  {
-   "s": 131.38,
    "e": 133.28,
-   "t": "or prepare to dance!"
+   "t": "Out of my way, pups, or prepare to dance!"
   },
   {
    "s": 133.36,
-   "e": 135.53,
-   "t": "Harold, you need to shut that music off"
-  },
-  {
-   "s": 135.53,
    "e": 137.02,
-   "t": "and let those people go."
+   "t": "Harold, you need to shut that music off and let those people go."
   },
   {
    "s": 137.62,
@@ -191,13 +121,8 @@ LESSONS.push({
   },
   {
    "s": 139.44,
-   "e": 140.76,
-   "t": "There's plenty of room for you"
-  },
-  {
-   "s": 140.76,
    "e": 142.33,
-   "t": "in our dance party, too!"
+   "t": "There's plenty of room for you in our dance party, too!"
   },
   {
    "s": 143.58,
@@ -211,18 +136,8 @@ LESSONS.push({
   },
   {
    "s": 156.76,
-   "e": 157.99,
-   "t": "Rocky, quick,"
-  },
-  {
-   "s": 158.04,
-   "e": 159.71,
-   "t": "make some energy headphones"
-  },
-  {
-   "s": 159.71,
    "e": 160.78,
-   "t": "to cover your ears"
+   "t": "Rocky, quick, make some energy headphones to cover your ears"
   },
   {
    "s": 160.78,
@@ -231,13 +146,8 @@ LESSONS.push({
   },
   {
    "s": 162.46,
-   "e": 164.01,
-   "t": "then take out those speakers"
-  },
-  {
-   "s": 164.01,
    "e": 165.57,
-   "t": "with your energy claws."
+   "t": "then take out those speakers with your energy claws."
   },
   {
    "s": 166.82,
@@ -266,13 +176,8 @@ LESSONS.push({
   },
   {
    "s": 204.48,
-   "e": 205.07,
-   "t": "Ryder,"
-  },
-  {
-   "s": 205.08,
    "e": 207.27,
-   "t": "Harold's gonna lead them right off that cliff!"
+   "t": "Ryder, Harold's gonna lead them right off that cliff!"
   },
   {
    "s": 207.5,
@@ -286,18 +191,8 @@ LESSONS.push({
   },
   {
    "s": 210.86,
-   "e": 212.47,
-   "t": "Put your headphones on Chase"
-  },
-  {
-   "s": 212.47,
-   "e": 214.32,
-   "t": "and he can use his sonic bark"
-  },
-  {
-   "s": 214.32,
    "e": 216.29,
-   "t": "to blast Harold's sound system."
+   "t": "Put your headphones on Chase and he can use his sonic bark to blast Harold's sound system."
   },
   {
    "s": 216.48,
@@ -311,23 +206,13 @@ LESSONS.push({
   },
   {
    "s": 257.12,
-   "e": 259.39,
-   "t": "Thank you, Ryder and the Mighty Pups,"
-  },
-  {
-   "s": 259.4,
    "e": 261.2,
-   "t": "for stopping that racket!"
+   "t": "Thank you, Ryder and the Mighty Pups, for stopping that racket!"
   },
   {
    "s": 261.24,
-   "e": 262.61,
-   "t": "And for freeing us all"
-  },
-  {
-   "s": 262.61,
    "e": 265.06,
-   "t": "to willingly wobble whatever way we want to."
+   "t": "And for freeing us all to willingly wobble whatever way we want to."
   },
   {
    "s": 265.16,
@@ -336,23 +221,13 @@ LESSONS.push({
   },
   {
    "s": 266.24,
-   "e": 269.31,
-   "t": "And if you've ever got a supersonic sound to squelch,"
-  },
-  {
-   "s": 269.38,
    "e": 270.94,
-   "t": "just yelp for help."
+   "t": "And if you've ever got a supersonic sound to squelch, just yelp for help."
   },
   {
    "s": 272.0,
-   "e": 275.03,
-   "t": "I heard there was a crazy dance party"
-  },
-  {
-   "s": 275.03,
    "e": 276.55,
-   "t": "going on down here."
+   "t": "I heard there was a crazy dance party going on down here."
   },
   {
    "s": 277.36,

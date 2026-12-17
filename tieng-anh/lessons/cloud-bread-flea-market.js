@@ -10,28 +10,13 @@ LESSONS.push({
  "lines": [
   {
    "s": 7.36,
-   "e": 8.97,
-   "t": "Today is the day I'm going"
-  },
-  {
-   "s": 8.97,
-   "e": 10.3,
-   "t": "to hold a flea market"
-  },
-  {
-   "s": 10.3,
    "e": 11.51,
-   "t": "with my friends."
+   "t": "Today is the day I'm going to hold a flea market with my friends."
   },
   {
    "s": 11.51,
-   "e": 12.78,
-   "t": "Where does the glass go"
-  },
-  {
-   "s": 12.78,
    "e": 14.42,
-   "t": "after you finish drinking?"
+   "t": "Where does the glass go after you finish drinking?"
   },
   {
    "s": 14.42,
@@ -75,23 +60,8 @@ LESSONS.push({
   },
   {
    "s": 37.52,
-   "e": 38.61,
-   "t": "With the money we earn"
-  },
-  {
-   "s": 38.61,
-   "e": 39.64,
-   "t": "from the flea market,"
-  },
-  {
-   "s": 39.64,
-   "e": 41.84,
-   "t": "we're going to buy a fire alarm system"
-  },
-  {
-   "s": 41.84,
    "e": 42.87,
-   "t": "for our classroom."
+   "t": "With the money we earn from the flea market, we're going to buy a fire alarm system for our classroom."
   },
   {
    "s": 42.87,
@@ -110,13 +80,8 @@ LESSONS.push({
   },
   {
    "s": 48.79,
-   "e": 50.92,
-   "t": "Oh, a fire alarm warns"
-  },
-  {
-   "s": 50.92,
    "e": 52.77,
-   "t": "people there might be a fire."
+   "t": "Oh, a fire alarm warns people there might be a fire."
   },
   {
    "s": 53.68,
@@ -125,18 +90,8 @@ LESSONS.push({
   },
   {
    "s": 57.36,
-   "e": 59.06,
-   "t": "Mom, I'm only supposed"
-  },
-  {
-   "s": 59.06,
-   "e": 60.65,
-   "t": "to sell the things I don't use"
-  },
-  {
-   "s": 60.65,
    "e": 62.31,
-   "t": "in a flea market, right?"
+   "t": "Mom, I'm only supposed to sell the things I don't use in a flea market, right?"
   },
   {
    "s": 62.31,
@@ -145,13 +100,8 @@ LESSONS.push({
   },
   {
    "s": 63.34,
-   "e": 65.22,
-   "t": "If you sell the things you need now,"
-  },
-  {
-   "s": 65.22,
    "e": 67.0,
-   "t": "you'll just have to buy them again."
+   "t": "If you sell the things you need now, you'll just have to buy them again."
   },
   {
    "s": 67.02,
@@ -195,13 +145,8 @@ LESSONS.push({
   },
   {
    "s": 92.34,
-   "e": 93.98,
-   "t": "This book says a great"
-  },
-  {
-   "s": 93.98,
    "e": 96.27,
-   "t": "poet must be patient."
+   "t": "This book says a great poet must be patient."
   },
   {
    "s": 96.32,
@@ -315,13 +260,8 @@ LESSONS.push({
   },
   {
    "s": 155.46,
-   "e": 156.76,
-   "t": "If there are any left,"
-  },
-  {
-   "s": 156.8,
    "e": 158.16,
-   "t": "I'll give you some later."
+   "t": "If there are any left, I'll give you some later."
   },
   {
    "s": 160.02,
@@ -355,18 +295,8 @@ LESSONS.push({
   },
   {
    "s": 173.92,
-   "e": 174.94,
-   "t": "Under the sun,"
-  },
-  {
-   "s": 174.94,
-   "e": 176.55,
-   "t": "they shine in the seven"
-  },
-  {
-   "s": 176.55,
    "e": 178.33,
-   "t": "colors of the rainbow."
+   "t": "Under the sun, they shine in the seven colors of the rainbow."
   },
   {
    "s": 178.54,
@@ -400,18 +330,8 @@ LESSONS.push({
   },
   {
    "s": 192.2,
-   "e": 193.03,
-   "t": "Oh, but what"
-  },
-  {
-   "s": 193.03,
-   "e": 194.9,
-   "t": "if I do not have enough beads"
-  },
-  {
-   "s": 194.9,
    "e": 197.15,
-   "t": "and poems of mine to sell?"
+   "t": "Oh, but what if I do not have enough beads and poems of mine to sell?"
   },
   {
    "s": 199.95,
@@ -665,13 +585,8 @@ LESSONS.push({
   },
   {
    "s": 343.72,
-   "e": 347.53,
-   "t": "First, Officer Elephant came and bought my bread,"
-  },
-  {
-   "s": 347.68,
    "e": 350.62,
-   "t": "so I bought a bead from Ruiz."
+   "t": "First, Officer Elephant came and bought my bread, so I bought a bead from Ruiz."
   },
   {
    "s": 350.62,
@@ -710,13 +625,8 @@ LESSONS.push({
   },
   {
    "s": 368.62,
-   "e": 370.04,
-   "t": "With just one coin,"
-  },
-  {
-   "s": 370.08,
    "e": 372.69,
-   "t": "you children sold your items to each other."
+   "t": "With just one coin, you children sold your items to each other."
   },
   {
    "s": 372.7,
@@ -725,33 +635,18 @@ LESSONS.push({
   },
   {
    "s": 375.67,
-   "e": 378.49,
-   "t": "But the purpose of a flea market is offering good"
-  },
-  {
-   "s": 378.49,
    "e": 381.17,
-   "t": "but cheap items to somebody who needs them,"
+   "t": "But the purpose of a flea market is offering good but cheap items to somebody who needs them,"
   },
   {
    "s": 381.42,
-   "e": 382.51,
-   "t": "so in that case,"
-  },
-  {
-   "s": 382.51,
    "e": 384.57,
-   "t": "you did an excellent job."
+   "t": "so in that case, you did an excellent job."
   },
   {
    "s": 387.47,
-   "e": 389.24,
-   "t": "Well, why don't we hold"
-  },
-  {
-   "s": 389.24,
    "e": 391.49,
-   "t": "a bigger flea market next time?"
+   "t": "Well, why don't we hold a bigger flea market next time?"
   },
   {
    "s": 391.58,
@@ -775,23 +670,13 @@ LESSONS.push({
   },
   {
    "s": 398.4,
-   "e": 399.59,
-   "t": "I will add this money"
-  },
-  {
-   "s": 399.59,
    "e": 401.53,
-   "t": "to our fire alarm fund."
+   "t": "I will add this money to our fire alarm fund."
   },
   {
    "s": 401.74,
-   "e": 404.35,
-   "t": "Now, please clean up your area,"
-  },
-  {
-   "s": 404.38,
    "e": 405.81,
-   "t": "and let's head back."
+   "t": "Now, please clean up your area, and let's head back."
   },
   {
    "s": 407.63,
@@ -820,23 +705,8 @@ LESSONS.push({
   },
   {
    "s": 419.0,
-   "e": 420.42,
-   "t": "And I'm cleaning the shoes"
-  },
-  {
-   "s": 420.42,
-   "e": 421.82,
-   "t": "that are too small for me,"
-  },
-  {
-   "s": 421.88,
-   "e": 422.94,
-   "t": "so I can sell them"
-  },
-  {
-   "s": 422.94,
    "e": 424.21,
-   "t": "at the flea market."
+   "t": "And I'm cleaning the shoes that are too small for me, so I can sell them at the flea market."
   },
   {
    "s": 424.21,
@@ -855,13 +725,8 @@ LESSONS.push({
   },
   {
    "s": 430.38,
-   "e": 432.06,
-   "t": "You kids help me a lot,"
-  },
-  {
-   "s": 432.12,
    "e": 434.03,
-   "t": "so I guess I can help you, too."
+   "t": "You kids help me a lot, so I guess I can help you, too."
   },
   {
    "s": 435.1,
@@ -870,18 +735,8 @@ LESSONS.push({
   },
   {
    "s": 436.56,
-   "e": 438.09,
-   "t": "That day, Mom,"
-  },
-  {
-   "s": 438.14,
-   "e": 440.09,
-   "t": "Hongshi, and I cleaned our toys"
-  },
-  {
-   "s": 440.09,
    "e": 441.39,
-   "t": "and shoes together."
+   "t": "That day, Mom, Hongshi, and I cleaned our toys and shoes together."
   },
   {
    "s": 441.66,

@@ -6,18 +6,8 @@ LESSONS.push({
  "lines": [
   {
    "s": 12.92,
-   "e": 14.94,
-   "t": "Today, my dad is taking Hongshi"
-  },
-  {
-   "s": 14.94,
-   "e": 15.9,
-   "t": "and me to the beach"
-  },
-  {
-   "s": 15.9,
    "e": 17.21,
-   "t": "to fly a kite."
+   "t": "Today, my dad is taking Hongshi and me to the beach to fly a kite."
   },
   {
    "s": 19.64,
@@ -186,33 +176,13 @@ LESSONS.push({
   },
   {
    "s": 126.94,
-   "e": 128.02,
-   "t": "You have to have your back"
-  },
-  {
-   "s": 128.02,
    "e": 129.42,
-   "t": "against the wind this way."
+   "t": "You have to have your back against the wind this way."
   },
   {
    "s": 129.5,
-   "e": 131.67,
-   "t": "Then you have to let the string"
-  },
-  {
-   "s": 131.67,
-   "e": 133.41,
-   "t": "off the spool now,"
-  },
-  {
-   "s": 133.48,
-   "e": 135.41,
-   "t": "run toward the wind first,"
-  },
-  {
-   "s": 135.46,
    "e": 137.69,
-   "t": "then turn when the kite goes up."
+   "t": "Then you have to let the string off the spool now, run toward the wind first, then turn when the kite goes up."
   },
   {
    "s": 145.42,
@@ -221,18 +191,8 @@ LESSONS.push({
   },
   {
    "s": 146.88,
-   "e": 148.13,
-   "t": "And my kite flew"
-  },
-  {
-   "s": 148.13,
-   "e": 149.35,
-   "t": "right up in the air,"
-  },
-  {
-   "s": 149.42,
    "e": 150.97,
-   "t": "just like cloud bread."
+   "t": "And my kite flew right up in the air, just like cloud bread."
   },
   {
    "s": 153.14,
@@ -276,13 +236,8 @@ LESSONS.push({
   },
   {
    "s": 176.62,
-   "e": 178.61,
-   "t": "It's hard to catch the wind at the beginning,"
-  },
-  {
-   "s": 178.66,
    "e": 180.33,
-   "t": "but it's easier after that."
+   "t": "It's hard to catch the wind at the beginning, but it's easier after that."
   },
   {
    "s": 181.8,
@@ -321,13 +276,8 @@ LESSONS.push({
   },
   {
    "s": 236.78,
-   "e": 238.67,
-   "t": "Hongshi's kite caught the wind"
-  },
-  {
-   "s": 238.68,
    "e": 240.73,
-   "t": "and flew way up high."
+   "t": "Hongshi's kite caught the wind and flew way up high."
   },
   {
    "s": 241.0,
@@ -346,13 +296,8 @@ LESSONS.push({
   },
   {
    "s": 261.06,
-   "e": 262.45,
-   "t": "If you pull any more,"
-  },
-  {
-   "s": 262.54,
    "e": 264.07,
-   "t": "it's going to break."
+   "t": "If you pull any more, it's going to break."
   },
   {
    "s": 264.5,
@@ -466,13 +411,8 @@ LESSONS.push({
   },
   {
    "s": 342.82,
-   "e": 343.83,
-   "t": "We flew around"
-  },
-  {
-   "s": 343.83,
    "e": 346.23,
-   "t": "and found many kites that were lost."
+   "t": "We flew around and found many kites that were lost."
   },
   {
    "s": 346.34,
@@ -601,13 +541,8 @@ LESSONS.push({
   },
   {
    "s": 445.54,
-   "e": 448.5,
-   "t": "Our kite exhibition was a big success,"
-  },
-  {
-   "s": 448.6,
    "e": 451.15,
-   "t": "and a lot of kids found their kites."
+   "t": "Our kite exhibition was a big success, and a lot of kids found their kites."
   }
  ]
 });

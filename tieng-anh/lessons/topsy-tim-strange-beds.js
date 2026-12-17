@@ -106,28 +106,13 @@ LESSONS.push({
   },
   {
    "s": 94.86,
-   "e": 97.34,
-   "t": "Water was dripping through our bedroom ceiling"
-  },
-  {
-   "s": 97.34,
    "e": 98.36,
-   "t": "from the roof."
+   "t": "Water was dripping through our bedroom ceiling from the roof."
   },
   {
    "s": 99.1,
-   "e": 100.57,
-   "t": "Dad fixed the roof,"
-  },
-  {
-   "s": 100.86,
-   "e": 103.12,
-   "t": "but DIY Derek is painting over"
-  },
-  {
-   "s": 103.12,
    "e": 105.19,
-   "t": "where the leak was inside."
+   "t": "Dad fixed the roof, but DIY Derek is painting over where the leak was inside."
   },
   {
    "s": 106.02,
@@ -146,28 +131,13 @@ LESSONS.push({
   },
   {
    "s": 110.72,
-   "e": 111.88,
-   "t": "It's my home time,"
-  },
-  {
-   "s": 111.88,
-   "e": 112.84,
-   "t": "so you two"
-  },
-  {
-   "s": 112.84,
    "e": 115.04,
-   "t": "can help me tidy up."
+   "t": "It's my home time, so you two can help me tidy up."
   },
   {
    "s": 115.81,
-   "e": 117.1,
-   "t": "Okay, one of you hold my roller"
-  },
-  {
-   "s": 117.1,
    "e": 117.96,
-   "t": "while I wipe me hands."
+   "t": "Okay, one of you hold my roller while I wipe me hands."
   },
   {
    "s": 117.96,
@@ -191,13 +161,8 @@ LESSONS.push({
   },
   {
    "s": 123.24,
-   "e": 125.41,
-   "t": "Now, I'll show you where to put it"
-  },
-  {
-   "s": 125.46,
    "e": 127.38,
-   "t": "so we don't get mess everywhere, okay?"
+   "t": "Now, I'll show you where to put it so we don't get mess everywhere, okay?"
   },
   {
    "s": 127.46,
@@ -221,18 +186,8 @@ LESSONS.push({
   },
   {
    "s": 136.46,
-   "e": 138.99,
-   "t": "Ah, yes, it's 'cause I've covered it all"
-  },
-  {
-   "s": 138.99,
-   "e": 139.82,
-   "t": "in dust sheets"
-  },
-  {
-   "s": 139.82,
    "e": 141.76,
-   "t": "so I don't get paint everywhere, you see?"
+   "t": "Ah, yes, it's 'cause I've covered it all in dust sheets so I don't get paint everywhere, you see?"
   },
   {
    "s": 141.84,
@@ -241,23 +196,13 @@ LESSONS.push({
   },
   {
    "s": 142.62,
-   "e": 144.33,
-   "t": "Right, Tim, can you help me put the lid"
-  },
-  {
-   "s": 144.33,
    "e": 145.33,
-   "t": "on the paint here?"
+   "t": "Right, Tim, can you help me put the lid on the paint here?"
   },
   {
    "s": 145.5,
-   "e": 146.52,
-   "t": "Right, push it down"
-  },
-  {
-   "s": 146.52,
    "e": 147.39,
-   "t": "as hard as you can."
+   "t": "Right, push it down as hard as you can."
   },
   {
    "s": 147.4,
@@ -311,48 +256,23 @@ LESSONS.push({
   },
   {
    "s": 165.51,
-   "e": 166.66,
-   "t": "No, I'm afraid I'm gonna have to come back"
-  },
-  {
-   "s": 166.66,
-   "e": 167.09,
-   "t": "in the morning"
-  },
-  {
-   "s": 167.09,
    "e": 168.86,
-   "t": "and give the ceiling another coat of paint."
+   "t": "No, I'm afraid I'm gonna have to come back in the morning and give the ceiling another coat of paint."
   },
   {
    "s": 168.86,
-   "e": 170.43,
-   "t": "Oh, so the twins can't sleep"
-  },
-  {
-   "s": 170.43,
    "e": 171.37,
-   "t": "in here tonight then?"
+   "t": "Oh, so the twins can't sleep in here tonight then?"
   },
   {
    "s": 172.16,
-   "e": 172.91,
-   "t": "I'm gonna have to leave it"
-  },
-  {
-   "s": 172.91,
    "e": 174.35,
-   "t": "like this till the paint dries."
+   "t": "I'm gonna have to leave it like this till the paint dries."
   },
   {
    "s": 178.2,
-   "e": 180.3,
-   "t": "If we can't sleep in our bedroom tonight,"
-  },
-  {
-   "s": 180.3,
    "e": 182.63,
-   "t": "where are we going to sleep, Topsy?"
+   "t": "If we can't sleep in our bedroom tonight, where are we going to sleep, Topsy?"
   },
   {
    "s": 182.76,
@@ -386,23 +306,13 @@ LESSONS.push({
   },
   {
    "s": 192.08,
-   "e": 194.11,
-   "t": "If we can't sleep in our bedroom tonight,"
-  },
-  {
-   "s": 194.11,
    "e": 195.95,
-   "t": "where are we going to sleep?"
+   "t": "If we can't sleep in our bedroom tonight, where are we going to sleep?"
   },
   {
    "s": 195.96,
-   "e": 197.5,
-   "t": "Well, we haven't got a spare room,"
-  },
-  {
-   "s": 197.5,
    "e": 199.49,
-   "t": "so we're gonna have to think about something else."
+   "t": "Well, we haven't got a spare room, so we're gonna have to think about something else."
   },
   {
    "s": 199.62,
@@ -416,13 +326,8 @@ LESSONS.push({
   },
   {
    "s": 204.36,
-   "e": 205.63,
-   "t": "We can sleep in Mummy"
-  },
-  {
-   "s": 205.63,
    "e": 207.23,
-   "t": "and Dad's bed, Tim."
+   "t": "We can sleep in Mummy and Dad's bed, Tim."
   },
   {
    "s": 208.2,
@@ -451,13 +356,8 @@ LESSONS.push({
   },
   {
    "s": 217.94,
-   "e": 219.05,
-   "t": "Yeah, so we're sleeping"
-  },
-  {
-   "s": 219.05,
    "e": 221.13,
-   "t": "in your bed tonight, Dad."
+   "t": "Yeah, so we're sleeping in your bed tonight, Dad."
   },
   {
    "s": 221.92,
@@ -476,13 +376,8 @@ LESSONS.push({
   },
   {
    "s": 229.24,
-   "e": 231.38,
-   "t": "You are far too big"
-  },
-  {
-   "s": 231.38,
    "e": 233.93,
-   "t": "to squeeze in with us."
+   "t": "You are far too big to squeeze in with us."
   },
   {
    "s": 235.52,
@@ -526,23 +421,13 @@ LESSONS.push({
   },
   {
    "s": 262.4,
-   "e": 263.53,
-   "t": "Well, then you can't sleep"
-  },
-  {
-   "s": 263.53,
    "e": 264.87,
-   "t": "in here tonight, can you?"
+   "t": "Well, then you can't sleep in here tonight, can you?"
   },
   {
    "s": 265.1,
-   "e": 265.96,
-   "t": "You need comfy beds"
-  },
-  {
-   "s": 265.96,
    "e": 267.04,
-   "t": "for a good night's sleep."
+   "t": "You need comfy beds for a good night's sleep."
   },
   {
    "s": 267.16,
@@ -581,28 +466,13 @@ LESSONS.push({
   },
   {
    "s": 286.96,
-   "e": 287.84,
-   "t": "Dad tells us"
-  },
-  {
-   "s": 287.84,
    "e": 291.03,
-   "t": "that our special camping holiday will be downstairs."
+   "t": "Dad tells us that our special camping holiday will be downstairs."
   },
   {
    "s": 291.66,
-   "e": 294.54,
-   "t": "Tonight, Topsy and I will sleep"
-  },
-  {
-   "s": 294.54,
-   "e": 296.18,
-   "t": "on the living room floor"
-  },
-  {
-   "s": 296.26,
    "e": 297.83,
-   "t": "on blow-up camp beds."
+   "t": "Tonight, Topsy and I will sleep on the living room floor on blow-up camp beds."
   },
   {
    "s": 299.76,
@@ -731,13 +601,8 @@ LESSONS.push({
   },
   {
    "s": 405.79,
-   "e": 408.03,
-   "t": "Ah, you get to do things differently"
-  },
-  {
-   "s": 408.03,
    "e": 409.36,
-   "t": "when you're on holiday."
+   "t": "Ah, you get to do things differently when you're on holiday."
   },
   {
    "s": 409.41,
@@ -761,13 +626,8 @@ LESSONS.push({
   },
   {
    "s": 420.93,
-   "e": 422.18,
-   "t": "And so we got ready"
-  },
-  {
-   "s": 422.18,
    "e": 423.96,
-   "t": "to sleep in the living room."
+   "t": "And so we got ready to sleep in the living room."
   },
   {
    "s": 426.93,
@@ -811,48 +671,18 @@ LESSONS.push({
   },
   {
    "s": 470.95,
-   "e": 472.48,
-   "t": "We were being quiet"
-  },
-  {
-   "s": 472.69,
-   "e": 474.77,
-   "t": "and pretending to be asleep"
-  },
-  {
-   "s": 474.81,
-   "e": 476.29,
-   "t": "when we heard Mummy say,"
-  },
-  {
-   "s": 476.29,
-   "e": 478.54,
-   "t": "\"I want us to move"
-  },
-  {
-   "s": 478.54,
    "e": 480.1,
-   "t": "to a bigger house.\""
+   "t": "We were being quiet and pretending to be asleep when we heard Mummy say, \"I want us to move to a bigger house.\""
   },
   {
    "s": 480.59,
-   "e": 481.31,
-   "t": "I want us to move"
-  },
-  {
-   "s": 481.31,
    "e": 482.84,
-   "t": "to a bigger house, Bri."
+   "t": "I want us to move to a bigger house, Bri."
   },
   {
    "s": 482.99,
-   "e": 484.88,
-   "t": "One with a proper spare bedroom,"
-  },
-  {
-   "s": 485.25,
    "e": 487.34,
-   "t": "not camp beds on the living room floor."
+   "t": "One with a proper spare bedroom, not camp beds on the living room floor."
   },
   {
    "s": 488.47,
@@ -911,13 +741,8 @@ LESSONS.push({
   },
   {
    "s": 516.77,
-   "e": 518.27,
-   "t": "Look at you two all snuggly"
-  },
-  {
-   "s": 518.27,
    "e": 519.96,
-   "t": "in your cozy camp beds."
+   "t": "Look at you two all snuggly in your cozy camp beds."
   },
   {
    "s": 522.37,

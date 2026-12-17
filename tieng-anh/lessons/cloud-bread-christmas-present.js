@@ -6,18 +6,8 @@ LESSONS.push({
  "lines": [
   {
    "s": 7.72,
-   "e": 9.43,
-   "t": "This Christmas, Hongshi"
-  },
-  {
-   "s": 9.43,
-   "e": 11.81,
-   "t": "and I learned that the best Christmas presents"
-  },
-  {
-   "s": 11.84,
    "e": 13.96,
-   "t": "don't always come in packages."
+   "t": "This Christmas, Hongshi and I learned that the best Christmas presents don't always come in packages."
   },
   {
    "s": 14.02,
@@ -66,23 +56,13 @@ LESSONS.push({
   },
   {
    "s": 37.4,
-   "e": 38.46,
-   "t": "Santa won't come"
-  },
-  {
-   "s": 38.46,
    "e": 40.11,
-   "t": "if we don't go to sleep."
+   "t": "Santa won't come if we don't go to sleep."
   },
   {
    "s": 41.34,
-   "e": 43.22,
-   "t": "Ah, you'll go to sleep"
-  },
-  {
-   "s": 43.22,
    "e": 44.54,
-   "t": "if I read you a book."
+   "t": "Ah, you'll go to sleep if I read you a book."
   },
   {
    "s": 48.5,
@@ -146,13 +126,8 @@ LESSONS.push({
   },
   {
    "s": 83.08,
-   "e": 84.99,
-   "t": "Uh, have a look at my beard, uh,"
-  },
-  {
-   "s": 85.38,
    "e": 86.15,
-   "t": "and the hat."
+   "t": "Uh, have a look at my beard, uh, and the hat."
   },
   {
    "s": 87.74,
@@ -216,33 +191,13 @@ LESSONS.push({
   },
   {
    "s": 116.4,
-   "e": 117.96,
-   "t": "A few days ago,"
-  },
-  {
-   "s": 118.04,
-   "e": 120.4,
-   "t": "all the reindeer, including Rudolph,"
-  },
-  {
-   "s": 120.4,
    "e": 121.89,
-   "t": "caught a bad cold."
+   "t": "A few days ago, all the reindeer, including Rudolph, caught a bad cold."
   },
   {
    "s": 122.6,
-   "e": 124.47,
-   "t": "So, I had no choice"
-  },
-  {
-   "s": 124.47,
-   "e": 125.84,
-   "t": "but to let them rest"
-  },
-  {
-   "s": 125.86,
    "e": 128.69,
-   "t": "and walk by myself all the way here."
+   "t": "So, I had no choice but to let them rest and walk by myself all the way here."
   },
   {
    "s": 130.12,
@@ -261,13 +216,8 @@ LESSONS.push({
   },
   {
    "s": 139.58,
-   "e": 140.81,
-   "t": "I have a long way"
-  },
-  {
-   "s": 140.81,
    "e": 143.11,
-   "t": "to go tonight before sunrise."
+   "t": "I have a long way to go tonight before sunrise."
   },
   {
    "s": 143.4,
@@ -301,13 +251,8 @@ LESSONS.push({
   },
   {
    "s": 163.5,
-   "e": 165.75,
-   "t": "I'm very sorry to say this,"
-  },
-  {
-   "s": 165.75,
    "e": 166.93,
-   "t": "kids, but, uh,"
+   "t": "I'm very sorry to say this, kids, but, uh,"
   },
   {
    "s": 167.56,
@@ -336,18 +281,8 @@ LESSONS.push({
   },
   {
    "s": 180.82,
-   "e": 182.42,
-   "t": "We almost never cried,"
-  },
-  {
-   "s": 182.42,
-   "e": 183.26,
-   "t": "and we did a lot"
-  },
-  {
-   "s": 183.26,
    "e": 185.11,
-   "t": "of good things, too."
+   "t": "We almost never cried, and we did a lot of good things, too."
   },
   {
    "s": 185.38,
@@ -356,18 +291,8 @@ LESSONS.push({
   },
   {
    "s": 188.68,
-   "e": 190.91,
-   "t": "Maybe Santa dropped our gifts somewhere"
-  },
-  {
-   "s": 190.91,
-   "e": 192.27,
-   "t": "because he had to walk all"
-  },
-  {
-   "s": 192.27,
    "e": 194.09,
-   "t": "that way without Rudolph."
+   "t": "Maybe Santa dropped our gifts somewhere because he had to walk all that way without Rudolph."
   },
   {
    "s": 195.02,
@@ -566,23 +491,13 @@ LESSONS.push({
   },
   {
    "s": 315.54,
-   "e": 318.22,
-   "t": "What's more, there's the signature"
-  },
-  {
-   "s": 318.22,
    "e": 319.71,
-   "t": "of the poet who wrote it."
+   "t": "What's more, there's the signature of the poet who wrote it."
   },
   {
    "s": 320.12,
-   "e": 322.61,
-   "t": "I stood in line all night long"
-  },
-  {
-   "s": 322.61,
    "e": 323.93,
-   "t": "to get his autograph."
+   "t": "I stood in line all night long to get his autograph."
   },
   {
    "s": 325.7,
@@ -596,28 +511,13 @@ LESSONS.push({
   },
   {
    "s": 330.02,
-   "e": 331.84,
-   "t": "I would do anything"
-  },
-  {
-   "s": 331.84,
    "e": 334.25,
-   "t": "to make a good kid's wish come true."
+   "t": "I would do anything to make a good kid's wish come true."
   },
   {
    "s": 337.38,
-   "e": 338.87,
-   "t": "We went along with Santa"
-  },
-  {
-   "s": 338.87,
-   "e": 340.66,
-   "t": "to all of our friends' houses"
-  },
-  {
-   "s": 340.66,
    "e": 343.07,
-   "t": "and gave them the presents they'd wished for."
+   "t": "We went along with Santa to all of our friends' houses and gave them the presents they'd wished for."
   },
   {
    "s": 343.14,
@@ -626,13 +526,8 @@ LESSONS.push({
   },
   {
    "s": 351.56,
-   "e": 355.25,
-   "t": "Oh, Santa, since you have a long way back,"
-  },
-  {
-   "s": 355.32,
    "e": 357.57,
-   "t": "please take the rest of the cloud bread."
+   "t": "Oh, Santa, since you have a long way back, please take the rest of the cloud bread."
   },
   {
    "s": 357.74,
@@ -666,23 +561,13 @@ LESSONS.push({
   },
   {
    "s": 375.8,
-   "e": 376.84,
-   "t": "The next day,"
-  },
-  {
-   "s": 376.84,
    "e": 379.73,
-   "t": "everyone was talking about their Christmas presents."
+   "t": "The next day, everyone was talking about their Christmas presents."
   },
   {
    "s": 379.78,
-   "e": 381.02,
-   "t": "Look at this,"
-  },
-  {
-   "s": 381.06,
    "e": 383.84,
-   "t": "the autograph of my favorite poet."
+   "t": "Look at this, the autograph of my favorite poet."
   },
   {
    "s": 383.84,
@@ -726,13 +611,8 @@ LESSONS.push({
   },
   {
    "s": 406.32,
-   "e": 407.72,
-   "t": "Oh, uh, he just thought"
-  },
-  {
-   "s": 407.72,
    "e": 409.85,
-   "t": "that would be the best present for you, Wooly."
+   "t": "Oh, uh, he just thought that would be the best present for you, Wooly."
   },
   {
    "s": 410.2,
@@ -741,28 +621,13 @@ LESSONS.push({
   },
   {
    "s": 411.94,
-   "e": 413.42,
-   "t": "I feel so happy"
-  },
-  {
-   "s": 413.42,
    "e": 415.67,
-   "t": "when I'm looking at the stars."
+   "t": "I feel so happy when I'm looking at the stars."
   },
   {
    "s": 416.32,
-   "e": 417.69,
-   "t": "When you guys come"
-  },
-  {
-   "s": 417.69,
-   "e": 419.39,
-   "t": "to my house next time,"
-  },
-  {
-   "s": 419.58,
    "e": 421.69,
-   "t": "I'll show you the stars."
+   "t": "When you guys come to my house next time, I'll show you the stars."
   },
   {
    "s": 421.8,
@@ -801,13 +666,8 @@ LESSONS.push({
   },
   {
    "s": 440.76,
-   "e": 443.86,
-   "t": "Our flight with Santa Claus was the best present Hongshi"
-  },
-  {
-   "s": 443.86,
    "e": 446.47,
-   "t": "and I could have ever received for Christmas."
+   "t": "Our flight with Santa Claus was the best present Hongshi and I could have ever received for Christmas."
   }
  ]
 });

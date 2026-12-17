@@ -46,13 +46,8 @@ LESSONS.push({
   },
   {
    "s": 19.34,
-   "e": 21.48,
-   "t": "I put your present in the woods"
-  },
-  {
-   "s": 21.48,
    "e": 23.14,
-   "t": "and left a mark where it's hidden."
+   "t": "I put your present in the woods and left a mark where it's hidden."
   },
   {
    "s": 23.14,
@@ -101,23 +96,13 @@ LESSONS.push({
   },
   {
    "s": 61.36,
-   "e": 63.84,
-   "t": "Oh, Uncle Kook,"
-  },
-  {
-   "s": 63.96,
    "e": 66.78,
-   "t": "don't tell me this is my present."
+   "t": "Oh, Uncle Kook, don't tell me this is my present."
   },
   {
    "s": 69.22,
-   "e": 70.74,
-   "t": "The present is near the rock"
-  },
-  {
-   "s": 70.74,
    "e": 72.27,
-   "t": "you moved a while ago."
+   "t": "The present is near the rock you moved a while ago."
   },
   {
    "s": 75.18,
@@ -146,18 +131,8 @@ LESSONS.push({
   },
   {
    "s": 88.84,
-   "e": 90.41,
-   "t": "Looking at the size,"
-  },
-  {
-   "s": 90.66,
-   "e": 92.2,
-   "t": "this must be a fossil"
-  },
-  {
-   "s": 92.2,
    "e": 94.38,
-   "t": "of a very big animal."
+   "t": "Looking at the size, this must be a fossil of a very big animal."
   },
   {
    "s": 94.46,
@@ -226,18 +201,8 @@ LESSONS.push({
   },
   {
    "s": 144.66,
-   "e": 147.23,
-   "t": "Well, I'm not positive,"
-  },
-  {
-   "s": 147.23,
-   "e": 149.29,
-   "t": "but I think"
-  },
-  {
-   "s": 149.5,
    "e": 152.47,
-   "t": "it really is a dinosaur bone."
+   "t": "Well, I'm not positive, but I think it really is a dinosaur bone."
   },
   {
    "s": 152.84,
@@ -286,23 +251,8 @@ LESSONS.push({
   },
   {
    "s": 193.24,
-   "e": 194.79,
-   "t": "Actually, your dad"
-  },
-  {
-   "s": 194.79,
-   "e": 195.92,
-   "t": "and I have been interested"
-  },
-  {
-   "s": 195.92,
-   "e": 198.34,
-   "t": "in dinosaurs for a long time,"
-  },
-  {
-   "s": 198.4,
    "e": 200.43,
-   "t": "ever since we were kids."
+   "t": "Actually, your dad and I have been interested in dinosaurs for a long time, ever since we were kids."
   },
   {
    "s": 202.44,
@@ -336,28 +286,13 @@ LESSONS.push({
   },
   {
    "s": 229.34,
-   "e": 231.93,
-   "t": "Kids, bury this back in the ground"
-  },
-  {
-   "s": 231.93,
-   "e": 234.01,
-   "t": "and don't let anyone come near the area"
-  },
-  {
-   "s": 234.01,
    "e": 235.61,
-   "t": "until I get home tonight."
+   "t": "Kids, bury this back in the ground and don't let anyone come near the area until I get home tonight."
   },
   {
    "s": 235.88,
-   "e": 237.16,
-   "t": "We need to have people"
-  },
-  {
-   "s": 237.18,
    "e": 239.05,
-   "t": "see us dig up the fossil."
+   "t": "We need to have people see us dig up the fossil."
   },
   {
    "s": 239.1,
@@ -366,23 +301,13 @@ LESSONS.push({
   },
   {
    "s": 240.72,
-   "e": 243.12,
-   "t": "Uncle Kook roped off the whole area"
-  },
-  {
-   "s": 243.14,
    "e": 244.8,
-   "t": "so no one could go in."
+   "t": "Uncle Kook roped off the whole area so no one could go in."
   },
   {
    "s": 248.24,
-   "e": 249.29,
-   "t": "Hey, Mr. Cat,"
-  },
-  {
-   "s": 249.29,
    "e": 251.76,
-   "t": "is there really a dinosaur fossil in there?"
+   "t": "Hey, Mr. Cat, is there really a dinosaur fossil in there?"
   },
   {
    "s": 251.76,
@@ -396,13 +321,8 @@ LESSONS.push({
   },
   {
    "s": 255.07,
-   "e": 256.94,
-   "t": "There were some small ones,"
-  },
-  {
-   "s": 257.02,
    "e": 260.0,
-   "t": "but a lot of dinosaurs are way bigger than houses."
+   "t": "There were some small ones, but a lot of dinosaurs are way bigger than houses."
   },
   {
    "s": 260.1,
@@ -451,13 +371,8 @@ LESSONS.push({
   },
   {
    "s": 292.18,
-   "e": 294.71,
-   "t": "Well, I'm drawing to show how"
-  },
-  {
-   "s": 294.71,
    "e": 296.51,
-   "t": "big a dinosaur is."
+   "t": "Well, I'm drawing to show how big a dinosaur is."
   },
   {
    "s": 302.24,
@@ -516,23 +431,13 @@ LESSONS.push({
   },
   {
    "s": 343.06,
-   "e": 345.39,
-   "t": "If we discover this dinosaur bone"
-  },
-  {
-   "s": 345.48,
    "e": 347.53,
-   "t": "when the grown-ups are here with us."
+   "t": "If we discover this dinosaur bone when the grown-ups are here with us."
   },
   {
    "s": 347.54,
-   "e": 349.77,
-   "t": "Uh, it's gonna get dark soon,"
-  },
-  {
-   "s": 349.82,
    "e": 352.07,
-   "t": "so how are we gonna do that?"
+   "t": "Uh, it's gonna get dark soon, so how are we gonna do that?"
   },
   {
    "s": 352.14,
@@ -541,38 +446,18 @@ LESSONS.push({
   },
   {
    "s": 354.78,
-   "e": 357.21,
-   "t": "If we draw these star marks on it"
-  },
-  {
-   "s": 357.21,
-   "e": 358.27,
-   "t": "and bury it,"
-  },
-  {
-   "s": 358.32,
    "e": 359.53,
-   "t": "we won't lose it."
+   "t": "If we draw these star marks on it and bury it, we won't lose it."
   },
   {
    "s": 364.18,
-   "e": 365.71,
-   "t": "And then try as we might,"
-  },
-  {
-   "s": 365.8,
    "e": 367.87,
-   "t": "we could never find it again."
+   "t": "And then try as we might, we could never find it again."
   },
   {
    "s": 373.36,
-   "e": 375.26,
-   "t": "Okay, everyone, come on over"
-  },
-  {
-   "s": 375.26,
    "e": 376.15,
-   "t": "and have a look."
+   "t": "Okay, everyone, come on over and have a look."
   },
   {
    "s": 378.4,
@@ -581,13 +466,8 @@ LESSONS.push({
   },
   {
    "s": 381.18,
-   "e": 382.98,
-   "t": "Uncle Kook used rocks to show"
-  },
-  {
-   "s": 382.98,
    "e": 384.65,
-   "t": "where the other bones would be."
+   "t": "Uncle Kook used rocks to show where the other bones would be."
   },
   {
    "s": 387.54,
@@ -596,13 +476,8 @@ LESSONS.push({
   },
   {
    "s": 390.36,
-   "e": 392.16,
-   "t": "Since I found the dinosaur bone,"
-  },
-  {
-   "s": 392.16,
    "e": 393.65,
-   "t": "uh, can I keep it?"
+   "t": "Since I found the dinosaur bone, uh, can I keep it?"
   },
   {
    "s": 393.78,
@@ -621,18 +496,8 @@ LESSONS.push({
   },
   {
    "s": 401.88,
-   "e": 403.49,
-   "t": "That way other kids"
-  },
-  {
-   "s": 403.49,
-   "e": 404.82,
-   "t": "like you who are interested"
-  },
-  {
-   "s": 404.82,
    "e": 407.81,
-   "t": "in dinosaurs can see it whenever they want."
+   "t": "That way other kids like you who are interested in dinosaurs can see it whenever they want."
   },
   {
    "s": 411.48,
@@ -646,13 +511,8 @@ LESSONS.push({
   },
   {
    "s": 417.84,
-   "e": 420.49,
-   "t": "Hey, that's the first time I've seen"
-  },
-  {
-   "s": 420.49,
    "e": 421.69,
-   "t": "that hat of yours."
+   "t": "Hey, that's the first time I've seen that hat of yours."
   },
   {
    "s": 421.74,
@@ -666,18 +526,8 @@ LESSONS.push({
   },
   {
    "s": 428.86,
-   "e": 430.37,
-   "t": "That day we learned"
-  },
-  {
-   "s": 430.37,
-   "e": 432.22,
-   "t": "that with a little imagination"
-  },
-  {
-   "s": 432.28,
    "e": 436.73,
-   "t": "we can make big discoveries anytime, anywhere."
+   "t": "That day we learned that with a little imagination we can make big discoveries anytime, anywhere."
   }
  ]
 });

@@ -6,23 +6,13 @@ LESSONS.push({
  "lines": [
   {
    "s": 1.24,
-   "e": 3.62,
-   "t": "One day, we were playing at the playground"
-  },
-  {
-   "s": 3.62,
    "e": 5.21,
-   "t": "and met a new friend."
+   "t": "One day, we were playing at the playground and met a new friend."
   },
   {
    "s": 11.12,
-   "e": 12.39,
-   "t": "We can't see your shadow"
-  },
-  {
-   "s": 12.39,
    "e": 13.29,
-   "t": "if you're in the dome."
+   "t": "We can't see your shadow if you're in the dome."
   },
   {
    "s": 13.68,
@@ -31,13 +21,8 @@ LESSONS.push({
   },
   {
    "s": 15.04,
-   "e": 15.98,
-   "t": "If I come out,"
-  },
-  {
-   "s": 15.98,
    "e": 17.88,
-   "t": "you'll step on my shadow."
+   "t": "If I come out, you'll step on my shadow."
   },
   {
    "s": 17.88,
@@ -46,13 +31,8 @@ LESSONS.push({
   },
   {
    "s": 19.08,
-   "e": 20.38,
-   "t": "If you don't come out,"
-  },
-  {
-   "s": 20.38,
    "e": 22.08,
-   "t": "I'll be it forever."
+   "t": "If you don't come out, I'll be it forever."
   },
   {
    "s": 22.08,
@@ -256,13 +236,8 @@ LESSONS.push({
   },
   {
    "s": 177.4,
-   "e": 178.68,
-   "t": "I wonder if you know someone"
-  },
-  {
-   "s": 178.68,
    "e": 180.47,
-   "t": "in the village who lost a shadow."
+   "t": "I wonder if you know someone in the village who lost a shadow."
   },
   {
    "s": 180.5,
@@ -271,18 +246,8 @@ LESSONS.push({
   },
   {
    "s": 185.02,
-   "e": 186.63,
-   "t": "There hasn't been a report"
-  },
-  {
-   "s": 186.63,
-   "e": 189.05,
-   "t": "on a case like that yet, but"
-  },
-  {
-   "s": 189.68,
    "e": 192.31,
-   "t": "Old Mr. Owl might know."
+   "t": "There hasn't been a report on a case like that yet, but Old Mr. Owl might know."
   },
   {
    "s": 192.52,
@@ -336,13 +301,8 @@ LESSONS.push({
   },
   {
    "s": 222.48,
-   "e": 225.11,
-   "t": "I think I've seen a child who was crying"
-  },
-  {
-   "s": 225.11,
    "e": 226.02,
-   "t": "for a shadow."
+   "t": "I think I've seen a child who was crying for a shadow."
   },
   {
    "s": 226.08,
@@ -351,13 +311,8 @@ LESSONS.push({
   },
   {
    "s": 228.04,
-   "e": 230.53,
-   "t": "Now, I, I think it was Mrs. Lamb,"
-  },
-  {
-   "s": 230.53,
    "e": 232.06,
-   "t": "who now delivers milk."
+   "t": "Now, I, I think it was Mrs. Lamb, who now delivers milk."
   },
   {
    "s": 232.06,
@@ -401,13 +356,8 @@ LESSONS.push({
   },
   {
    "s": 251.58,
-   "e": 252.9,
-   "t": "It started to get dark"
-  },
-  {
-   "s": 252.9,
    "e": 254.97,
-   "t": "while we looked for the owner of the shadow."
+   "t": "It started to get dark while we looked for the owner of the shadow."
   },
   {
    "s": 257.04,
@@ -496,23 +446,8 @@ LESSONS.push({
   },
   {
    "s": 320.78,
-   "e": 323.24,
-   "t": "I want to play the shadow tag game"
-  },
-  {
-   "s": 323.24,
-   "e": 324.55,
-   "t": "like the other kids,"
-  },
-  {
-   "s": 324.64,
-   "e": 326.88,
-   "t": "but if I don't have a shadow,"
-  },
-  {
-   "s": 326.98,
    "e": 330.13,
-   "t": "I'll have to be it all the time."
+   "t": "I want to play the shadow tag game like the other kids, but if I don't have a shadow, I'll have to be it all the time."
   },
   {
    "s": 342.9,
@@ -601,13 +536,8 @@ LESSONS.push({
   },
   {
    "s": 417.64,
-   "e": 418.83,
-   "t": "The shadow tag game"
-  },
-  {
-   "s": 418.83,
    "e": 422.03,
-   "t": "with our new friend Wooly is always fun"
+   "t": "The shadow tag game with our new friend Wooly is always fun"
   }
  ]
 });

@@ -16,23 +16,13 @@ LESSONS.push({
   },
   {
    "s": 71.62,
-   "e": 73.05,
-   "t": "We love to invite friends"
-  },
-  {
-   "s": 73.05,
    "e": 74.43,
-   "t": "to our house to play."
+   "t": "We love to invite friends to our house to play."
   },
   {
    "s": 75.78,
-   "e": 77.38,
-   "t": "Mummy makes cakes"
-  },
-  {
-   "s": 77.42,
    "e": 79.61,
-   "t": "and we think of fun things to do."
+   "t": "Mummy makes cakes and we think of fun things to do."
   },
   {
    "s": 82.38,
@@ -41,23 +31,13 @@ LESSONS.push({
   },
   {
    "s": 84.46,
-   "e": 85.76,
-   "t": "Well, it's been charging all night,"
-  },
-  {
-   "s": 85.76,
    "e": 87.56,
-   "t": "Tim, so the battery should be full."
+   "t": "Well, it's been charging all night, Tim, so the battery should be full."
   },
   {
    "s": 87.66,
-   "e": 88.57,
-   "t": "Why don't you take it outside"
-  },
-  {
-   "s": 88.57,
    "e": 89.22,
-   "t": "and try it?"
+   "t": "Why don't you take it outside and try it?"
   },
   {
    "s": 90.68,
@@ -66,13 +46,8 @@ LESSONS.push({
   },
   {
    "s": 93.32,
-   "e": 94.27,
-   "t": "We're going to play"
-  },
-  {
-   "s": 94.27,
    "e": 96.23,
-   "t": "on my quad bike in the garden."
+   "t": "We're going to play on my quad bike in the garden."
   },
   {
    "s": 96.58,
@@ -86,13 +61,8 @@ LESSONS.push({
   },
   {
    "s": 99.4,
-   "e": 100.76,
-   "t": "And my friend Vinda"
-  },
-  {
-   "s": 100.76,
    "e": 103.17,
-   "t": "and I are going to decorate cakes."
+   "t": "And my friend Vinda and I are going to decorate cakes."
   },
   {
    "s": 104.08,
@@ -106,13 +76,8 @@ LESSONS.push({
   },
   {
    "s": 108.32,
-   "e": 109.15,
-   "t": "Would you like to try one"
-  },
-  {
-   "s": 109.15,
    "e": 110.71,
-   "t": "of the cakes now that they've cooled, Topsy?"
+   "t": "Would you like to try one of the cakes now that they've cooled, Topsy?"
   },
   {
    "s": 110.71,
@@ -216,18 +181,8 @@ LESSONS.push({
   },
   {
    "s": 158.84,
-   "e": 161.47,
-   "t": "Tony's mummy has got a baby in her tummy,"
-  },
-  {
-   "s": 161.76,
-   "e": 163.73,
-   "t": "but she doesn't know if it's a boy"
-  },
-  {
-   "s": 163.78,
    "e": 164.75,
-   "t": "or a girl."
+   "t": "Tony's mummy has got a baby in her tummy, but she doesn't know if it's a boy or a girl."
   },
   {
    "s": 165.48,
@@ -281,18 +236,8 @@ LESSONS.push({
   },
   {
    "s": 187.66,
-   "e": 189.03,
-   "t": "I know, why don't we make"
-  },
-  {
-   "s": 189.03,
-   "e": 190.42,
-   "t": "the cake icing together now"
-  },
-  {
-   "s": 190.42,
    "e": 192.55,
-   "t": "so that it's ready for when Vinda arrives?"
+   "t": "I know, why don't we make the cake icing together now so that it's ready for when Vinda arrives?"
   },
   {
    "s": 194.5,
@@ -306,13 +251,8 @@ LESSONS.push({
   },
   {
    "s": 199.2,
-   "e": 200.85,
-   "t": "While we wait for Vinda,"
-  },
-  {
-   "s": 201.1,
    "e": 203.47,
-   "t": "Mummy shows me how to make icing."
+   "t": "While we wait for Vinda, Mummy shows me how to make icing."
   },
   {
    "s": 203.62,
@@ -361,13 +301,8 @@ LESSONS.push({
   },
   {
    "s": 220.44,
-   "e": 221.48,
-   "t": "let's ice these cakes"
-  },
-  {
-   "s": 221.48,
    "e": 222.95,
-   "t": "before the icing goes hard."
+   "t": "let's ice these cakes before the icing goes hard."
   },
   {
    "s": 227.56,
@@ -386,13 +321,8 @@ LESSONS.push({
   },
   {
    "s": 251.69,
-   "e": 252.47,
-   "t": "Okay, Topsy, if you come"
-  },
-  {
-   "s": 252.47,
    "e": 253.57,
-   "t": "and sit here for me."
+   "t": "Okay, Topsy, if you come and sit here for me."
   },
   {
    "s": 254.36,
@@ -401,23 +331,13 @@ LESSONS.push({
   },
   {
    "s": 256.14,
-   "e": 257.95,
-   "t": "And then once you've iced the cake,"
-  },
-  {
-   "s": 257.95,
    "e": 259.82,
-   "t": "you can then put the chocolate sprinkles on."
+   "t": "And then once you've iced the cake, you can then put the chocolate sprinkles on."
   },
   {
    "s": 259.82,
-   "e": 261.42,
-   "t": "So I'll hold this and you sprinkle"
-  },
-  {
-   "s": 261.42,
    "e": 262.67,
-   "t": "that over the top for me."
+   "t": "So I'll hold this and you sprinkle that over the top for me."
   },
   {
    "s": 263.6,
@@ -471,23 +391,13 @@ LESSONS.push({
   },
   {
    "s": 286.42,
-   "e": 287.34,
-   "t": "These are just for Vinda"
-  },
-  {
-   "s": 287.34,
    "e": 288.69,
-   "t": "and Topsy to decorate."
+   "t": "These are just for Vinda and Topsy to decorate."
   },
   {
    "s": 288.78,
-   "e": 289.49,
-   "t": "Why aren't you playing"
-  },
-  {
-   "s": 289.49,
    "e": 290.77,
-   "t": "in the garden with Tony?"
+   "t": "Why aren't you playing in the garden with Tony?"
   },
   {
    "s": 291.24,
@@ -611,18 +521,8 @@ LESSONS.push({
   },
   {
    "s": 348.86,
-   "e": 352.18,
-   "t": "No, Mummy, I haven't even had a go"
-  },
-  {
-   "s": 352.18,
-   "e": 353.45,
-   "t": "on the quad bike yet"
-  },
-  {
-   "s": 353.66,
    "e": 354.99,
-   "t": "and it's broken."
+   "t": "No, Mummy, I haven't even had a go on the quad bike yet and it's broken."
   },
   {
    "s": 354.99,
@@ -646,13 +546,8 @@ LESSONS.push({
   },
   {
    "s": 362.16,
-   "e": 363.08,
-   "t": "If Tony brings it here,"
-  },
-  {
-   "s": 363.08,
    "e": 364.21,
-   "t": "we can charge it up."
+   "t": "If Tony brings it here, we can charge it up."
   },
   {
    "s": 367.09,
@@ -671,13 +566,8 @@ LESSONS.push({
   },
   {
    "s": 373.7,
-   "e": 375.86,
-   "t": "I know, why don't we show our cakes"
-  },
-  {
-   "s": 375.86,
    "e": 376.97,
-   "t": "to the boys?"
+   "t": "I know, why don't we show our cakes to the boys?"
   },
   {
    "s": 378.9,
@@ -691,13 +581,8 @@ LESSONS.push({
   },
   {
    "s": 387.26,
-   "e": 388.75,
-   "t": "Oh, yay, I'll pull it"
-  },
-  {
-   "s": 388.75,
    "e": 389.54,
-   "t": "and you push it."
+   "t": "Oh, yay, I'll pull it and you push it."
   },
   {
    "s": 389.54,
@@ -746,23 +631,13 @@ LESSONS.push({
   },
   {
    "s": 417.08,
-   "e": 417.94,
-   "t": "You can give that cake"
-  },
-  {
-   "s": 417.94,
    "e": 418.99,
-   "t": "to your mummy, Vinda."
+   "t": "You can give that cake to your mummy, Vinda."
   },
   {
    "s": 420.1,
-   "e": 422.13,
-   "t": "I didn't even get one"
-  },
-  {
-   "s": 422.16,
    "e": 424.11,
-   "t": "go on my quad bike."
+   "t": "I didn't even get one go on my quad bike."
   },
   {
    "s": 426.54,
@@ -841,13 +716,8 @@ LESSONS.push({
   },
   {
    "s": 465.2,
-   "e": 467.11,
-   "t": "And as we were finishing our tea,"
-  },
-  {
-   "s": 467.16,
    "e": 468.91,
-   "t": "the doorbell went again."
+   "t": "And as we were finishing our tea, the doorbell went again."
   },
   {
    "s": 469.5,
@@ -896,18 +766,8 @@ LESSONS.push({
   },
   {
    "s": 493.46,
-   "e": 494.46,
-   "t": "And when he arrives,"
-  },
-  {
-   "s": 494.46,
-   "e": 495.37,
-   "t": "you can bring him here"
-  },
-  {
-   "s": 495.37,
    "e": 496.31,
-   "t": "for a play date."
+   "t": "And when he arrives, you can bring him here for a play date."
   },
   {
    "s": 498.5,
@@ -926,13 +786,8 @@ LESSONS.push({
   },
   {
    "s": 510.5,
-   "e": 511.72,
-   "t": "so we can't come here"
-  },
-  {
-   "s": 511.72,
    "e": 513.47,
-   "t": "for a play date again, can we?"
+   "t": "so we can't come here for a play date again, can we?"
   },
   {
    "s": 513.47,
@@ -941,13 +796,8 @@ LESSONS.push({
   },
   {
    "s": 516.7,
-   "e": 518.62,
-   "t": "Well, Tony, I said it was something"
-  },
-  {
-   "s": 518.62,
    "e": 520.59,
-   "t": "that we were thinking about doing."
+   "t": "Well, Tony, I said it was something that we were thinking about doing."
   },
   {
    "s": 521.02,
@@ -961,23 +811,8 @@ LESSONS.push({
   },
   {
    "s": 526.1,
-   "e": 527.35,
-   "t": "In another house,"
-  },
-  {
-   "s": 527.48,
-   "e": 529.08,
-   "t": "and we won't move far from here"
-  },
-  {
-   "s": 529.14,
-   "e": 531.04,
-   "t": "so that you can still see your friends Tony"
-  },
-  {
-   "s": 531.04,
    "e": 532.48,
-   "t": "and Vinda whenever you like."
+   "t": "In another house, and we won't move far from here so that you can still see your friends Tony and Vinda whenever you like."
   },
   {
    "s": 532.54,
@@ -1016,13 +851,8 @@ LESSONS.push({
   },
   {
    "s": 560.66,
-   "e": 562.82,
-   "t": "Today, we had a double play date"
-  },
-  {
-   "s": 562.82,
    "e": 565.29,
-   "t": "with our friends Tony Welch and Vinda."
+   "t": "Today, we had a double play date with our friends Tony Welch and Vinda."
   },
   {
    "s": 565.48,

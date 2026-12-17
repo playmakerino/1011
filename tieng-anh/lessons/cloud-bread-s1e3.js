@@ -16,13 +16,8 @@ LESSONS.push({
   },
   {
    "s": 22.1,
-   "e": 23.83,
-   "t": "I'm going to have to make a quick visit"
-  },
-  {
-   "s": 23.83,
    "e": 24.6,
-   "t": "to the store."
+   "t": "I'm going to have to make a quick visit to the store."
   },
   {
    "s": 24.6,
@@ -31,18 +26,8 @@ LESSONS.push({
   },
   {
    "s": 25.43,
-   "e": 27.52,
-   "t": "And Hongbi, one other thing,"
-  },
-  {
-   "s": 27.52,
-   "e": 29.07,
-   "t": "I'm baking a cake in the oven,"
-  },
-  {
-   "s": 29.07,
    "e": 30.19,
-   "t": "so be careful."
+   "t": "And Hongbi, one other thing, I'm baking a cake in the oven, so be careful."
   },
   {
    "s": 30.66,
@@ -66,13 +51,8 @@ LESSONS.push({
   },
   {
    "s": 39.7,
-   "e": 40.98,
-   "t": "The bakery might call,"
-  },
-  {
-   "s": 41.04,
    "e": 43.21,
-   "t": "so please answer the phone, okay?"
+   "t": "The bakery might call, so please answer the phone, okay?"
   },
   {
    "s": 48.42,
@@ -101,13 +81,8 @@ LESSONS.push({
   },
   {
    "s": 102.6,
-   "e": 104.03,
-   "t": "A mud puddle,"
-  },
-  {
-   "s": 104.18,
    "e": 106.17,
-   "t": "but it didn't hurt a bit."
+   "t": "A mud puddle, but it didn't hurt a bit."
   },
   {
    "s": 107.14,
@@ -131,13 +106,8 @@ LESSONS.push({
   },
   {
    "s": 114.7,
-   "e": 115.85,
-   "t": "You need one"
-  },
-  {
-   "s": 115.85,
    "e": 117.67,
-   "t": "or you'll get the house dirty."
+   "t": "You need one or you'll get the house dirty."
   },
   {
    "s": 118.96,
