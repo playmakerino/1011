@@ -177,13 +177,16 @@
   function playLine(after, from) {
     stopAll();
     if (!ready) { set("loading"); return; }
-    const L = lesson.lines[cur];
-    src.seek(from !== undefined ? Math.min(from, L.s) : L.s);
+    const L = lesson.lines[cur], at = from !== undefined ? Math.min(from, L.s) : L.s;
+    src.seek(at);
     set("playing", 0);
     const me = {};
     playLine.token = me;
     src.play().then(() => {
       if (playLine.token !== me) return;          // another line was started meanwhile
+      // a video that has not played yet since it was opened can ignore the seek and start from 0
+      // (Continue on a lesson left halfway): seek again now that it plays
+      if (Math.abs(src.time() - at) > 1.5) src.seek(at);
       // nothing on the page shows how far a playing line is: only watch for its end
       const tick = () => {
         if (src.time() >= L.e - src.lag()) { src.stop(); after(); return; }
