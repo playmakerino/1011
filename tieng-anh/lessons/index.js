@@ -1,5 +1,15 @@
 const LESSON_INDEX = [
  {
+  "id": "bluey-s1e5",
+  "show": "Bluey",
+  "title": "S1E5: Shadowlands",
+  "n": 135,
+  "minutes": 7,
+  "level": 3,
+  "thumb": "https://i.ytimg.com/vi/iXx0znW2muQ/hqdefault.jpg",
+  "added": 1797482719137
+ },
+ {
   "id": "bluey-s1e3",
   "show": "Bluey",
   "title": "S1E3: Keepy Uppy",
