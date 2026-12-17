@@ -176,8 +176,8 @@ LESSONS.push({
   },
   {
    "s": 114.84,
-   "e": 115.16,
-   "t": "Ugh."
+   "e": 117.83,
+   "t": "Ugh. Mm. Yes, Hongbi? Mm. Mm-mm-mm."
   },
   {
    "s": 120.47,

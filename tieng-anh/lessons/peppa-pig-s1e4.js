@@ -16,9 +16,9 @@ LESSONS.push({
    "t": "Peppa and her family are visiting Granny Pig and Grandpa Pig."
   },
   {
-   "s": 36.08,
+   "s": 33.28,
    "e": 38.41,
-   "t": "Ganky Ig, Poppa Ig."
+   "t": "Granny Pig, Grandpa Pig. Ganky Ig, Poppa Ig."
   },
   {
    "s": 38.64,
