@@ -353,10 +353,10 @@ const ICONS = {
 const icon = k => k === "wait" ? '<span class="spin"></span>' : '<svg class="ico i-' + k + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + "</svg>";
 $("bBack").innerHTML = $("bShows").innerHTML = icon("back");
 
-// Lesson progress: red = the share of lines done; in the player (cur given) the dot is the line being played.
+// Lesson progress: red = the share of lines done; in the player (cur given) red runs up to the dot, the line being played.
 function railHtml(n, done, cur) {
   return '<span class="rail" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
-    Math.floor(done / n * 100) + '"><i style="width:' + done / n * 100 + '%"></i>' + (cur === undefined ? "" : '<em style="left:' + cur / n * 100 + '%"></em>') + "</span>";
+    Math.floor(done / n * 100) + '"><i style="width:' + (cur === undefined ? done : cur) / n * 100 + '%"></i>' + (cur === undefined ? "" : '<em style="left:' + cur / n * 100 + '%"></em>') + "</span>";
 }
 const trackHtml = (n, done) => '<div class="track">' + railHtml(n, done) + "<b>" + Math.floor(done / n * 100) + "%</b></div>";
 
