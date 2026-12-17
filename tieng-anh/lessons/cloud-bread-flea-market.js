@@ -384,7 +384,7 @@ LESSONS.push({
    "t": "So, what's going on?"
   },
   {
-   "s": 213.31,
+   "s": 213.0,
    "e": 214.59,
    "t": "Hola, Officer Elephant."
   },

@@ -461,7 +461,7 @@ LESSONS.push({
   },
   {
    "s": 271.42,
-   "e": 272.21,
+   "e": 272.52,
    "t": "Where?"
   },
   {
@@ -610,7 +610,7 @@ LESSONS.push({
    "t": "There's two of them."
   },
   {
-   "s": 396.9,
+   "s": 396.01,
    "e": 398.54,
    "t": "No, no, they're eating me up."
   },

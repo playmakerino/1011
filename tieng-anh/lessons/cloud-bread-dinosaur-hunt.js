@@ -241,7 +241,7 @@ LESSONS.push({
   },
   {
    "s": 168.14,
-   "e": 169.46,
+   "e": 170.99,
    "t": "Yummy, yummy, crab bread."
   },
   {

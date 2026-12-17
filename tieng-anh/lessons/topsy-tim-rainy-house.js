@@ -416,7 +416,7 @@ LESSONS.push({
   },
   {
    "s": 316.14,
-   "e": 321.17,
+   "e": 321.55,
    "t": "What a lot of rain!"
   },
   {

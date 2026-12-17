@@ -202,7 +202,7 @@ LESSONS.push({
   },
   {
    "s": 211.82,
-   "e": 212.84,
+   "e": 214.35,
    "t": "We've been jumping in muddy puddles!"
   },
   {

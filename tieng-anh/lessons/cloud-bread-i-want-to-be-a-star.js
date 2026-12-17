@@ -51,7 +51,7 @@ LESSONS.push({
    "t": "You're lucky."
   },
   {
-   "s": 30.88,
+   "s": 30.56,
    "e": 33.2,
    "t": "And I'm the princess."
   },
@@ -242,7 +242,7 @@ LESSONS.push({
   },
   {
    "s": 151.17,
-   "e": 151.86,
+   "e": 152.31,
    "t": "Don't you agree?"
   },
   {
@@ -291,7 +291,7 @@ LESSONS.push({
    "t": "What's wrong?"
   },
   {
-   "s": 190.36,
+   "s": 190.0,
    "e": 192.89,
    "t": "I, I, I don't think I can do this."
   },

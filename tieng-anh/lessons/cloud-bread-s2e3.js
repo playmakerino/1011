@@ -61,7 +61,7 @@ LESSONS.push({
   },
   {
    "s": 46.36,
-   "e": 47.59,
+   "e": 48.33,
    "t": "Mr. Raccoon."
   },
   {
@@ -411,7 +411,7 @@ LESSONS.push({
   },
   {
    "s": 278.92,
-   "e": 279.62,
+   "e": 280.92,
    "t": "Yummy cloud bread."
   },
   {
@@ -670,7 +670,7 @@ LESSONS.push({
    "t": "We'll ride in style."
   },
   {
-   "s": 436.76,
+   "s": 436.35,
    "e": 438.01,
    "t": "All aboard."
   },

@@ -236,7 +236,7 @@ LESSONS.push({
   },
   {
    "s": 199.3,
-   "e": 200.56,
+   "e": 201.26,
    "t": "Yummy cloud bread."
   },
   {
@@ -486,7 +486,7 @@ LESSONS.push({
   },
   {
    "s": 413.82,
-   "e": 415.16,
+   "e": 415.73,
    "t": "Oh, my Hongshi,"
   },
   {

@@ -235,7 +235,7 @@ LESSONS.push({
    "t": "I'm sorry, but can you please hurry?"
   },
   {
-   "s": 225.74,
+   "s": 225.28,
    "e": 226.99,
    "t": "But, uh, I'm not Mom."
   },

@@ -217,7 +217,7 @@ LESSONS.push({
   },
   {
    "s": 138.1,
-   "e": 138.938,
+   "e": 139.45,
    "t": "Check it out, Mum!"
   },
   {
@@ -357,7 +357,7 @@ LESSONS.push({
   },
   {
    "s": 197.92,
-   "e": 198.97,
+   "e": 199.79,
    "t": "Oh, dear child."
   },
   {
@@ -496,7 +496,7 @@ LESSONS.push({
    "t": "We can't let it touch the ground!"
   },
   {
-   "s": 278.84,
+   "s": 277.86,
    "e": 279.09,
    "t": "We know!"
   },
@@ -596,7 +596,7 @@ LESSONS.push({
    "t": "I got it! Mine!"
   },
   {
-   "s": 318.6,
+   "s": 317.82,
    "e": 319.67,
    "t": "Oh, I've done me hammy."
   },
