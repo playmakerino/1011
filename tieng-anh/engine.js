@@ -178,8 +178,8 @@
   function playLine(after, from) {
     stopAll();
     if (!ready) { set("loading"); return; }
-    const L = lesson.lines[cur], at = from !== undefined ? Math.min(from, L.s) : L.s;
-    src.seek(at);
+    const L = lesson.lines[cur];
+    src.seek(from !== undefined ? Math.min(from, L.s) : L.s);
     set("playing", 0);
     const me = {};
     playLine.token = me;
