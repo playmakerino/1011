@@ -109,16 +109,17 @@
         return state === 1 ? lastT + Math.min(0.5, (now - lastAt) / 1000) : t;
       },
       seek(t) { stopAsked = null; stopWait = 0; p.seekTo(t, true); lastT = t; lastAt = performance.now(); },
-      // Resolves when the video really plays. Rejects (= sound blocked, needs a click) if it is still not playing
-      // or loading after 3 s; while YouTube buffers or shows an ad it keeps waiting.
-      play() {
-        return new Promise((ok, fail) => {
+      // Resolves when the video really plays. slow() is called (= sound maybe blocked, Start is shown) if it is still
+      // not playing or loading after 3 s; while YouTube buffers or shows an ad it keeps waiting. It keeps waiting after
+      // slow() too: the first play of a video can start later than that, and its line must still stop at its end.
+      play(slow) {
+        return new Promise(ok => {
           if (waitPlay) { clearInterval(waitPlay.timer); waitPlay = null; }
           p.playVideo();
           const t0 = performance.now();
           const w = waitPlay = { ok, timer: setInterval(() => {
             if (performance.now() - t0 > 3000 && state !== 3 && p.getPlayerState() !== 3) {
-              clearInterval(w.timer); if (waitPlay === w) waitPlay = null; fail();
+              clearInterval(w.timer); slow();
             }
           }, 300) };
         });
@@ -182,18 +183,16 @@
     set("playing", 0);
     const me = {};
     playLine.token = me;
-    src.play().then(() => {
+    src.play(() => { if (playLine.token === me) set("blocked"); }).then(() => {
       if (playLine.token !== me) return;          // another line was started meanwhile
-      // a video that has not played yet since it was opened can ignore the seek and start from 0
-      // (Continue on a lesson left halfway): seek again now that it plays
-      if (Math.abs(src.time() - at) > 1.5) src.seek(at);
+      if (phase === "blocked") set("playing", 0); // it started late, after Start was shown
       // nothing on the page shows how far a playing line is: only watch for its end
       const tick = () => {
         if (src.time() >= L.e - src.lag()) { src.stop(); after(); return; }
         raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
-    }).catch(() => { if (playLine.token === me) set("blocked"); });
+    });
   }
 
   function countdown(p, ms, after) {
