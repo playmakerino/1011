@@ -10,7 +10,8 @@
   button, input { font:inherit; color:inherit; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
                   border-radius:10px; padding:9px 16px; cursor:pointer; }
   button:hover { background:rgba(255,255,255,.22); }
-  button:focus-visible, input:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  /* focus: a thick white ring right on the edge, with a dark ring outside it so it shows on a bright picture too */
+  button:focus-visible, input:focus-visible { outline:none; box-shadow:0 0 0 4px #fff, 0 0 0 8px rgba(0,0,0,.45); }
   [hidden] { display:none !important; }
 
   /* ---------- library ---------- */
@@ -56,8 +57,8 @@
   .card { display:block; width:100%; padding:0; border:0; border-radius:12px; background:none; text-align:left; scroll-margin:24px; }
   .card:hover { background:none; }
   .card:hover .pic { box-shadow:0 0 0 3px rgba(255,255,255,.55); }
-  #home .card:focus-visible { outline:none; }
-  .card:focus-visible .pic { box-shadow:0 0 0 4px #fff; }
+  #home .card:focus-visible { outline:none; box-shadow:none; }
+  .card:focus-visible .pic { box-shadow:0 0 0 4px #fff, 0 0 0 8px rgba(0,0,0,.45); }
   /* length, at the bottom right of the picture, above the bar */
   .pic .len { position:absolute; right:8px; bottom:11px; padding:2px 6px; border-radius:5px; background:rgba(0,0,0,.8); font-size:15px; font-weight:500; line-height:1.2; } /* as avocado-tv's .dur */
   .pic .go { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; padding:13px; border-radius:50%; background:rgba(0,0,0,.6); color:#fff; font-size:24px; }
