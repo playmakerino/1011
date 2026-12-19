@@ -7,11 +7,11 @@
 <style>
   * { box-sizing:border-box; }
   html, body { margin:0; height:100%; background:#000; color:#fff; font:18px/1.45 Roboto, system-ui, "Segoe UI", Arial, sans-serif; }
-  button, input { font:inherit; color:inherit; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
+  button { font:inherit; color:inherit; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
                   border-radius:10px; padding:9px 16px; cursor:pointer; }
   button:hover { background:rgba(255,255,255,.22); }
   /* focus: a thick white ring right on the edge, with a dark ring outside it so it shows on a bright picture too */
-  button:focus-visible, input:focus-visible { outline:none; box-shadow:0 0 0 4px #fff, 0 0 0 8px rgba(0,0,0,.45); }
+  button:focus-visible { outline:none; box-shadow:0 0 0 4px #fff, 0 0 0 8px rgba(0,0,0,.45); }
   [hidden] { display:none !important; }
 
   /* ---------- library ---------- */
@@ -42,7 +42,6 @@
   .lvs b { display:flex; align-items:center; gap:4px; font-size:28px; line-height:1; }
   .lvs b .ico { width:.85em; height:.85em; }
   .lvs small { font-size:16px; color:#aaa; white-space:nowrap; }
-  #q { display:block; cursor:text; width:260px; margin-bottom:22px; padding:9px 20px; border-color:#303030; border-radius:40px; background:#121212; }
   /* top of a list of episodes: back, the show or the difficulty, and in a show a choice of difficulty */
   .libhead { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
   .libhead h1 { display:flex; align-items:center; gap:5px; margin:0; font-size:30px; line-height:1.2; }
@@ -74,7 +73,6 @@
   .stars { display:flex; gap:1px; font-size:14px; color:#4a515c; }
   .stars .ico { display:block; }
   .stars .on { color:#fff; }
-  .empty { color:#9aa1ab; padding:30px 0; }
 
   /* ---------- lesson progress: a thin red bar (red = lines done, dot = the line now) ---------- */
   .rail { position:relative; display:block; height:5px; background:rgba(255,255,255,.3); }
@@ -211,7 +209,6 @@
     .lvs button { flex-direction:column; justify-content:flex-start; gap:6px; padding:12px 2px 9px; }
     .lvs b { font-size:23px; }
     .lvs small { font-size:15px; }
-    #q { width:100%; }
     .libhead h1 { font-size:24px; }
     .levels { width:100%; margin:0; }
     .grid { grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:20px 14px; }
@@ -306,7 +303,6 @@
     <div id="first" hidden> <!-- this and the next one: shown by renderHome(), not before the list of lessons is there -->
       <div id="resume"></div>
       <div class="lvs" id="lvs" role="group" aria-label="Difficulty"></div>
-      <input id="q" type="search" placeholder="Search" aria-label="Search shows" autocomplete="off">
     </div>
     <div class="libhead" id="libhead" hidden>
       <button id="bShows" onclick="goHome()" title="Back (Esc)" aria-label="Back"></button>
@@ -417,15 +413,11 @@ function renderFirst(all) {
   }).join("");
   const shows = new Map();
   all.forEach(x => shows.set(showOf(x.L), [...(shows.get(showOf(x.L)) || []), x]));
-  let cards = [...shows].map(([name, eps]) => {
+  const cards = [...shows].map(([name, eps]) => {
     const last = [...eps].sort(latest)[0];
     const part = eps.reduce((a, x) => a + x.st.done, 0) / eps.reduce((a, x) => a + x.L.n, 0); // share of all their lines done
     return { name, eps, part, at: last.st.at, L: last.L, state: eps.every(x => x.st.state === "done") ? "done" : eps.some(x => x.st.state !== "new") ? "going" : "new" };
   }).sort((a, b) => rank[a.state] - rank[b.state] || b.at - a.at);
-  // search only once the list is too long to see at a glance
-  const many = cards.length > 8 && !ON_TV, q = many ? $("q").value.trim().toLowerCase() : "";
-  $("q").hidden = !many;
-  cards = cards.filter(c => c.name.toLowerCase().includes(q));
   return cards.map((c, i) => '<button class="card" data-go="' + esc("show/" + c.name) + '" aria-label="' + esc(c.name + ", " + countOf(c.eps) + " episodes done") +
     '"><span class="pic">' + imgHtml(c.L, i) + (c.state === "new" ? "" : '<span class="bar"><i style="width:' + c.part * 100 + '%"></i></span>') + '</span><span class="cap">' + esc(c.name) + "<small>" + countOf(c.eps) + "</small></span></button>").join("");
 }
@@ -447,15 +439,14 @@ function renderHome() {
   const all = LESSON_INDEX.map(L => ({ L, st: statusOf(L) })), first = !show && !level;
   $("first").hidden = !first; $("libhead").hidden = first;
   $("bShows").hidden = ON_TV; // the remote has its own Back key
-  $("grid").innerHTML = (first ? renderFirst(all) : renderEpisodes(all)) || '<div class="empty">No shows found.</div>';
+  $("grid").innerHTML = first ? renderFirst(all) : renderEpisodes(all);
   document.querySelectorAll("#home [data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 }
-$("q").oninput = renderHome;
 
 // arrow keys move between cards and the difficulty buttons (remote control or keyboard): the nearest one on that side,
 // Left / Right only within the same row
 document.addEventListener("keydown", e => {
-  if (!e.key.startsWith("Arrow") || document.activeElement === $("q")) return;
+  if (!e.key.startsWith("Arrow")) return;
   const inPlayer = $("home").hidden; // on the TV the arrows choose a button in the player too (OK presses it)
   if (inPlayer && Dictation.arrows) return;
   const now = document.activeElement;
@@ -578,7 +569,7 @@ Dictation.start($("yt"), s => {
       '<div class="glass pill count">' + (s.cur + 1) + "<small><i>/ </i>" + s.n + "</small></div></div>" +
       '<div class="glass pill now' + (s.error && s.phase === "loading" ? " off" : "") + (timed ? " timed" : "") + (s.phase === "recording" ? " rec" : s.phase === "done" ? " good" : "") + '">' +
         (timed ? '<i class="bar-fill" style="width:' + s.progress * 100 + '%"></i>' : "") + icon(c.icon) + "<span>" + c.title + "</span></div>" +
-      '<div class="side r">' + btn("replay", "circle" + (stepDone ? "" : " off"), "replay()", "replay", "", "Replay") +
+      '<div class="side">' + btn("replay", "circle" + (stepDone ? "" : " off"), "replay()", "replay", "", "Replay") +
       btn("primary", "primary" + (noMain ? " off" : ""), "primary()", s.phase === "blocked" ? "play" : "", "<span>" + c.primary + "</span>" + (s.phase === "blocked" ? "" : icon("next")), c.primary) +
       // recording on or off (on: the turn to speak is recorded and played back); the TV has no microphone
       (ON_TV ? "" : btn("record", "mic" + (s.rec ? " on" : ""), "toggleRec()", "", '<span class="sw"><b>' + icon("mic") + "</b></span>", s.rec ? "Recording on" : "Recording off")) +

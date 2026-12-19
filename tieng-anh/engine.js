@@ -303,7 +303,7 @@
     start(ytHost, renderFn) {
       src = ytSource(ytHost); render = renderFn;
       document.addEventListener("keydown", e => {
-        if (!active || e.target.tagName === "INPUT") return;
+        if (!active) return;
         if ((e.key === " " || e.key === "Enter") && e.target.closest("#player button")) return; // a button chosen with Tab presses itself
         if (e.key.startsWith("Arrow") && !D.arrows) return; // the page uses the arrows to choose a button (TV remote)
         if (e.key === "ArrowUp") { e.preventDefault(); D.replay(); }
@@ -328,16 +328,14 @@
     async open(id) {
       const ask = ++openAsk;
       await Promise.race([synced, new Promise(ok => setTimeout(ok, 2000))]); // resume where another device stopped
-      if (ask !== openAsk) return; // left meanwhile
-      const L = LESSONS.find(x => x.id === id);
-      if (L) { D.pickLesson(L); return Promise.resolve(); }
-      return new Promise((ok, fail) => {
+      const find = () => LESSONS.find(x => x.id === id);
+      if (!find()) await new Promise((ok, fail) => {
         const sc = document.createElement("script");
         sc.src = "lessons/" + encodeURIComponent(id) + ".js";
-        sc.onload = () => { const L2 = LESSONS.find(x => x.id === id); L2 ? (D.pickLesson(L2), ok()) : fail(); };
-        sc.onerror = fail;
+        sc.onload = ok; sc.onerror = fail;
         document.head.appendChild(sc);
       });
+      if (ask === openAsk) D.pickLesson(find()); // not when the learner left meanwhile
     },
     close() { openAsk++; active = false; stopAll(); src.show(false); },
     pickLesson(L) {
