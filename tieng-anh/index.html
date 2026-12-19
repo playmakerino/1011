@@ -600,6 +600,13 @@ Dictation.start($("yt"), s => {
   const again = (keep && band.querySelector('[data-k="' + keep + '"]')) || (ON_TV && band.querySelector('[data-k="primary"]:not(.off)'));
   if (again) again.focus();
 });
+// Once on each device: Bơ has done lines 1 to 44 of Peppa Pig S1E1 (learned elsewhere) and goes on at line 45.
+// A device where more of it is done already keeps its own progress.
+if (!localStorage.getItem("ta:set-peppa44")) {
+  const k = "ta:peppa-pig-s1e1", ok = Array.from({ length: 44 }, (_, i) => i);
+  if (((JSON.parse(localStorage.getItem(k)) || {}).done || 0) < 44) localStorage.setItem(k, JSON.stringify({ cur: 44, done: 44, ok, at: Date.now() }));
+  localStorage.setItem("ta:set-peppa44", "1");
+}
 route();
 </script>
 </body>
