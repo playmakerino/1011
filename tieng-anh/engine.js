@@ -139,10 +139,10 @@
   // Saved per lesson: cur = line to resume at, ok = numbers of the lines finished, done = how many that is.
   // Older saves have only done (the furthest line reached): those count as lines 0..done-1.
   const parse = s => { try { return JSON.parse(s) || {}; } catch (e) { return {}; } };
-  // Opened with ?test: a guest. Starts with nothing done, is forgotten when the tab closes, and never touches the real
-  // progress, neither on this device nor in Firebase.
+  // Opened with ?test: a guest. Starts from the real progress, but what is done then is kept in this tab only: it never
+  // goes into the real progress, neither on this device nor in Firebase, and is forgotten when the tab closes.
   const GUEST = new URLSearchParams(location.search).has("test"), store = GUEST ? sessionStorage : localStorage;
-  const load = id => parse(store.getItem("ta:" + id));
+  const load = id => parse(store.getItem("ta:" + id) || localStorage.getItem("ta:" + id));
 
   // ---------- the same progress on every device ----------
   // Each save is also kept in Firebase, as JSON text in tienganh/bo/<lesson id>. The page works from
@@ -161,7 +161,6 @@
   };
   let synced = Promise.resolve(); // the latest pull
   function pull() {
-    if (GUEST) return synced;
     return synced = fetch(cloudUrl(), { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(all => {
       let changed = false;
       LESSON_INDEX.forEach(({ id }) => {
