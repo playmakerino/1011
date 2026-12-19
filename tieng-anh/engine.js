@@ -155,7 +155,10 @@
     const ok = [...new Set([...okOf(a), ...okOf(b)])].sort((x, y) => x - y), late = (b.at || 0) > (a.at || 0) ? b : a;
     return { cur: late.cur || 0, done: ok.length, ok, at: late.at || 0 };
   };
-  const push = (id, text) => GUEST ? null : fetch(cloudUrl(id), { method: "PUT", body: JSON.stringify(text), keepalive: true }).catch(() => {});
+  const keep = (id, p) => store.setItem("ta:" + id, JSON.stringify(p));
+  const push = (id, p) => { // the text of the save is itself sent as a JSON string
+    if (!GUEST) fetch(cloudUrl(id), { method: "PUT", body: JSON.stringify(JSON.stringify(p)), keepalive: true }).catch(() => {});
+  };
   let synced = Promise.resolve(); // the latest pull
   function pull() {
     if (GUEST) return synced;
@@ -164,17 +167,14 @@
       LESSON_INDEX.forEach(({ id }) => {
         const mine = load(id), theirs = parse((all || {})[id]);
         if (!mine.at && !mine.done && !theirs.at) return; // never opened anywhere
-        const both = merge(mine, theirs), text = JSON.stringify(both), same = p => JSON.stringify(merge(p, {})) === text;
-        if (!same(mine)) { localStorage.setItem("ta:" + id, text); changed = true; }
-        if (!theirs.at || !same(theirs)) push(id, text);
+        const both = merge(mine, theirs), lacks = p => JSON.stringify(merge(p, {})) !== JSON.stringify(both);
+        if (lacks(mine)) { keep(id, both); changed = true; }
+        if (lacks(theirs)) push(id, both);
       });
       if (changed && D.onSync) D.onSync();
     }).catch(() => {});
   }
-  const okLines = () => {
-    const p = load(lesson.id);
-    return new Set(okOf(p).filter(i => i < lesson.lines.length));
-  };
+  const okLines = () => new Set(okOf(load(lesson.id)).filter(i => i < lesson.lines.length));
   const firstMissed = () => { const ok = okLines(); return lesson.lines.findIndex((_, i) => !ok.has(i)); }; // -1 = none
   let completed = false;  // the last missing line was just done
   let catchUp = false;    // going through the missed lines only
@@ -182,9 +182,9 @@
     const ok = okLines(), n = lesson.lines.length, before = ok.size;
     if (lineDone) ok.add(cur);
     if (before < n && ok.size === n) completed = true;
-    const text = JSON.stringify({ cur: resumeAt, done: ok.size, ok: [...ok], at: Date.now() });
-    store.setItem("ta:" + lesson.id, text);
-    push(lesson.id, text);
+    const p = { cur: resumeAt, done: ok.size, ok: [...ok], at: Date.now() };
+    keep(lesson.id, p);
+    push(lesson.id, p);
   };
 
   // progressOnly: same moment, only the bar moved (the page then just resizes its bars, so buttons
