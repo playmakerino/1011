@@ -507,6 +507,7 @@ function goHome() {
 }
 Dictation.onHome = goHome;
 function route() {
+  Dictation.sync();
   const at = here(), L = LESSON_INDEX.find(x => x.id === at);
   if (L) {
     $("home").hidden = true; $("player").hidden = false;
@@ -604,9 +605,19 @@ Dictation.start($("yt"), s => {
 // A device where more of it is done already keeps its own progress.
 if (!localStorage.getItem("ta:set-peppa44")) {
   const k = "ta:peppa-pig-s1e1", ok = Array.from({ length: 44 }, (_, i) => i);
-  if (((JSON.parse(localStorage.getItem(k)) || {}).done || 0) < 44) localStorage.setItem(k, JSON.stringify({ cur: 44, done: 44, ok, at: Date.now() }));
+  if (((JSON.parse(localStorage.getItem(k)) || {}).done || 0) < 44) localStorage.setItem(k, JSON.stringify({ cur: 44, done: 44, ok, at: Date.UTC(2026, 11, 19) })); // a fixed date: anything learned later on another device wins
   localStorage.setItem("ta:set-peppa44", "1");
 }
+// Progress from the other devices: asked for at every change of screen (route) and when the page comes back into view.
+Dictation.onSync = () => {
+  if ($("home").hidden) return;
+  const f = document.activeElement, d = f.dataset, resume = f.closest("#resume");
+  renderHome();
+  const again = resume ? document.querySelector("#resume [data-go]")
+    : [...document.querySelectorAll("#home button")].find(b => ["go", "user", "pick"].some(k => k in d && b.dataset[k] === d[k]));
+  if (again) again.focus({ preventScroll: true });
+};
+document.addEventListener("visibilitychange", () => { if (!document.hidden) Dictation.sync(); });
 route();
 </script>
 </body>

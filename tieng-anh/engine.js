@@ -134,17 +134,46 @@
 
   // ---------- lesson state ----------
   let src, render, lesson, cur = 0, step = 1, phase = "loading", progress = 0, raf = 0, error = "";
-  let active = false, ready = false;
+  let active = false, ready = false, openAsk = 0;
 
   // Saved per lesson: cur = line to resume at, ok = numbers of the lines finished, done = how many that is.
   // Older saves have only done (the furthest line reached): those count as lines 0..done-1.
   // Each user has their own saves, no login. The first user's keep the old names (ta:<id>), the others' are ta:<user>:<id>.
   let user = localStorage.getItem("ta:user") || "";
-  const saveKey = id => "ta:" + (user ? user + ":" : "") + id;
-  const load = id => { try { return JSON.parse(localStorage.getItem(saveKey(id))) || {}; } catch (e) { return {}; } };
+  const saveKey = (id, u = user) => "ta:" + (u ? u + ":" : "") + id;
+  const parse = s => { try { return JSON.parse(s) || {}; } catch (e) { return {}; } };
+  const load = (id, u) => parse(localStorage.getItem(saveKey(id, u)));
+
+  // ---------- the same progress on every device ----------
+  // Each save is also kept in Firebase, as JSON text in tienganh/<user, "bo" = the first>/<lesson id>. The page works from
+  // localStorage; with no network (or no permission there) it simply goes on alone. Two saves of one lesson are put
+  // together: every line finished on either of them counts, and the later one says where to resume.
+  const CLOUD = "https://a2-1011-thoi-gian-default-rtdb.asia-southeast1.firebasedatabase.app/tienganh/";
+  const cloudUrl = (u, id) => CLOUD + (u || "bo") + (id ? "/" + encodeURIComponent(id) : "") + ".json";
+  const okOf = p => p.ok || Array.from({ length: p.done || 0 }, (_, i) => i);
+  const merge = (a, b) => {
+    const ok = [...new Set([...okOf(a), ...okOf(b)])].sort((x, y) => x - y), late = (b.at || 0) > (a.at || 0) ? b : a;
+    return { cur: late.cur || 0, done: ok.length, ok, at: late.at || 0 };
+  };
+  const push = (id, u, text) => fetch(cloudUrl(u, id), { method: "PUT", body: JSON.stringify(text), keepalive: true }).catch(() => {});
+  let synced = Promise.resolve(); // the latest pull
+  function pull() {
+    const u = user;
+    return synced = fetch(cloudUrl(u), { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(all => {
+      let changed = false;
+      LESSON_INDEX.forEach(({ id }) => {
+        const mine = load(id, u), theirs = parse((all || {})[id]);
+        if (!mine.at && !mine.done && !theirs.at) return; // never opened anywhere
+        const both = merge(mine, theirs), text = JSON.stringify(both), same = p => JSON.stringify(merge(p, {})) === text;
+        if (!same(mine)) { localStorage.setItem(saveKey(id, u), text); changed = true; }
+        if (!theirs.at || !same(theirs)) push(id, u, text);
+      });
+      if (changed && u === user && D.onSync) D.onSync();
+    }).catch(() => {});
+  }
   const okLines = () => {
     const p = load(lesson.id);
-    return new Set((p.ok || Array.from({ length: p.done || 0 }, (_, i) => i)).filter(i => i < lesson.lines.length));
+    return new Set(okOf(p).filter(i => i < lesson.lines.length));
   };
   const firstMissed = () => { const ok = okLines(); return lesson.lines.findIndex((_, i) => !ok.has(i)); }; // -1 = none
   let completed = false;  // the last missing line was just done
@@ -153,7 +182,9 @@
     const ok = okLines(), n = lesson.lines.length, before = ok.size;
     if (lineDone) ok.add(cur);
     if (before < n && ok.size === n) completed = true;
-    localStorage.setItem(saveKey(lesson.id), JSON.stringify({ cur: resumeAt, done: ok.size, ok: [...ok], at: Date.now() }));
+    const text = JSON.stringify({ cur: resumeAt, done: ok.size, ok: [...ok], at: Date.now() });
+    localStorage.setItem(saveKey(lesson.id), text);
+    push(lesson.id, user, text);
   };
 
   // progressOnly: same moment, only the bar moved (the page then just resizes its bars, so buttons
@@ -294,7 +325,10 @@
     },
     progressOf: id => load(id),
     // Load lessons/<id>.js if needed, then start it.
-    open(id) {
+    async open(id) {
+      const ask = ++openAsk;
+      await Promise.race([synced, new Promise(ok => setTimeout(ok, 2000))]); // resume where another device stopped
+      if (ask !== openAsk) return; // left meanwhile
       const L = LESSONS.find(x => x.id === id);
       if (L) { D.pickLesson(L); return Promise.resolve(); }
       return new Promise((ok, fail) => {
@@ -305,7 +339,7 @@
         document.head.appendChild(sc);
       });
     },
-    close() { active = false; stopAll(); src.show(false); },
+    close() { openAsk++; active = false; stopAll(); src.show(false); },
     pickLesson(L) {
       stopAll();
       active = true; lesson = L; error = ""; ready = false; completed = catchUp = false;
@@ -347,7 +381,8 @@
     },
     // Who is learning ("" = the first user); kept between visits.
     get user() { return user; },
-    setUser(u) { user = u; localStorage.setItem("ta:user", u); },
+    setUser(u) { user = u; localStorage.setItem("ta:user", u); pull(); },
+    sync: pull, // get what the other devices did; D.onSync() is called when something changed here
     // The record button: on = the learner's turn in step 3 is recorded, then plays back (kept between visits).
     toggleRec() { recOn = !recOn; localStorage.setItem("ta:rec", recOn ? "1" : "0"); emit(); },
   };
