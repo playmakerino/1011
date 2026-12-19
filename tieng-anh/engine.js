@@ -138,7 +138,10 @@
 
   // Saved per lesson: cur = line to resume at, ok = numbers of the lines finished, done = how many that is.
   // Older saves have only done (the furthest line reached): those count as lines 0..done-1.
-  const load = id => { try { return JSON.parse(localStorage.getItem("ta:" + id)) || {}; } catch (e) { return {}; } };
+  // Each user has their own saves, no login. The first user's keep the old names (ta:<id>), the others' are ta:<user>:<id>.
+  let user = localStorage.getItem("ta:user") || "";
+  const saveKey = id => "ta:" + (user ? user + ":" : "") + id;
+  const load = id => { try { return JSON.parse(localStorage.getItem(saveKey(id))) || {}; } catch (e) { return {}; } };
   const okLines = () => {
     const p = load(lesson.id);
     return new Set((p.ok || Array.from({ length: p.done || 0 }, (_, i) => i)).filter(i => i < lesson.lines.length));
@@ -150,7 +153,7 @@
     const ok = okLines(), n = lesson.lines.length, before = ok.size;
     if (lineDone) ok.add(cur);
     if (before < n && ok.size === n) completed = true;
-    localStorage.setItem("ta:" + lesson.id, JSON.stringify({ cur: resumeAt, done: ok.size, ok: [...ok], at: Date.now() }));
+    localStorage.setItem(saveKey(lesson.id), JSON.stringify({ cur: resumeAt, done: ok.size, ok: [...ok], at: Date.now() }));
   };
 
   // progressOnly: same moment, only the bar moved (the page then just resizes its bars, so buttons
@@ -342,6 +345,9 @@
         else D.nextLine();
       }
     },
+    // Who is learning ("" = the first user); kept between visits.
+    get user() { return user; },
+    setUser(u) { user = u; localStorage.setItem("ta:user", u); },
     // The record button: on = the learner's turn in step 3 is recorded, then plays back (kept between visits).
     toggleRec() { recOn = !recOn; localStorage.setItem("ta:rec", recOn ? "1" : "0"); emit(); },
   };

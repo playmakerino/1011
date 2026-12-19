@@ -51,6 +51,7 @@
   /* one button for each difficulty the show has; the chosen one is white */
   .levels { display:flex; gap:8px; margin-left:auto; }
   .levels button { display:flex; align-items:center; gap:4px; padding:8px 14px; border-radius:8px; font-weight:700; background:#272727; }
+  .users { justify-content:flex-end; margin-bottom:18px; } /* who is learning: same buttons, top right of the first screen */
   .levels [aria-pressed="true"] { background:#fff; color:#111; }
   /* one kind of card for shows and episodes; the number of columns depends only on the screen, not on how many cards there are */
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:24px 20px; align-items:start; }
@@ -173,6 +174,7 @@
   /* low screens (TV box, small laptop window): the same column, smaller, to leave the picture free */
   @media (max-height:620px) and (min-aspect-ratio:1/1) {
     .lib { padding-top:14px; }
+    .users { margin-bottom:12px; }
     .resume { padding:10px; margin-bottom:16px; }
     .resume .pic { width:150px; }
     .resume .name { font-size:22px; }
@@ -304,6 +306,7 @@
 <section id="home">
   <div class="lib">
     <div id="first">
+      <div class="levels users" id="users" role="group" aria-label="User"></div>
       <div id="resume"></div>
       <div class="lvs" id="lvs" role="group" aria-label="Difficulty"></div>
       <input id="q" type="search" placeholder="Search" aria-label="Search shows" autocomplete="off">
@@ -395,6 +398,13 @@ function setPick(n) { // the same one again = all
   const b = document.querySelector('[data-pick="' + n + '"]');
   if (b) b.focus();
 }
+// Who is learning: each one has their own progress (engine.js). "" = the progress saved before there were users.
+const USERS = [["", "Bơ"], ["test", "Test"]];
+function setUser(u) {
+  Dictation.setUser(u);
+  renderHome();
+  document.querySelector('[data-user="' + u + '"]').focus();
+}
 function episodeHtml(x, i, next) {
   const { L, st } = x;
   return '<button class="card" data-go="' + esc(L.id) + '"' + (x === next ? " data-next" : "") + ' aria-label="' +
@@ -405,6 +415,8 @@ function episodeHtml(x, i, next) {
     (show ? '<span class="meta">' + starsHtml(L.level) + "</span>" : "") + "</button>";
 }
 function renderFirst(all) {
+  $("users").innerHTML = USERS.map(([u, name]) => '<button data-user="' + u + '" aria-pressed="' + (u === Dictation.user) + '">' + name + "</button>").join("");
+  document.querySelectorAll("[data-user]").forEach(b => b.onclick = () => setUser(b.dataset.user));
   const on = all.filter(x => x.st.state === "going").sort(latest)[0];
   $("resume").innerHTML = !on ? "" : '<div class="resume"><span class="pic">' + imgHtml(on.L, 0) + '</span><div class="text">' +
     (showOf(on.L) !== on.L.title ? '<div class="from">' + esc(showOf(on.L)) + "</div>" : "") + '<div class="name">' + esc(on.L.title) +
@@ -459,7 +471,7 @@ document.addEventListener("keydown", e => {
   const inPlayer = $("home").hidden; // on the TV the arrows choose a button in the player too (OK presses it)
   if (inPlayer && Dictation.arrows) return;
   const now = document.activeElement;
-  const items = [...document.querySelectorAll(inPlayer ? "#band button" : "#home [data-go]:not(:disabled), #home [data-pick]")]
+  const items = [...document.querySelectorAll(inPlayer ? "#band button" : "#home [data-go]:not(:disabled), #home [data-pick], #home [data-user]")]
     .filter(x => x.offsetParent && (x === now || !x.classList.contains("off"))); // a dimmed one is skipped, but can be left
   if (!items.length) return;
   e.preventDefault();
