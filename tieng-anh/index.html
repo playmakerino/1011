@@ -23,23 +23,6 @@
   .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .bar { display:block; height:4px; border-radius:2px; background:rgba(255,255,255,.3); overflow:hidden; }
   .bar i { display:block; height:100%; background:#f00; }
-  /* who is learning: a round picture at the top right; it opens the list of users (like YouTube's list of accounts) */
-  #users { position:relative; display:flex; justify-content:flex-end; margin-bottom:16px; }
-  .face { display:flex; align-items:center; justify-content:center; flex:none; border-radius:50%; color:#fff; font-weight:500; line-height:1; }
-  #bUser { width:44px; height:44px; padding:0; border:0; font-size:21px; }
-  #bUser:hover { filter:brightness(1.15); }
-  .accounts { position:absolute; z-index:5; right:0; top:54px; width:min(340px, 100%); padding-bottom:10px; overflow:hidden; border-radius:16px; background:#282828; box-shadow:0 8px 32px rgba(0,0,0,.6); }
-  .accounts header { display:flex; align-items:center; gap:10px; height:58px; margin-bottom:10px; padding:0 14px; border-bottom:1px solid #4a4a4a; font-size:21px; font-weight:700; }
-  .accounts header button { display:flex; padding:8px; border:0; border-radius:50%; background:none; }
-  .accounts header button:hover { background:#3f3f3f; }
-  .tv .accounts header button { display:none; } /* the remote has its own Back key */
-  .accounts .who { display:flex; align-items:center; gap:16px; width:100%; padding:10px 18px; border:0; border-radius:0; background:none; text-align:left; }
-  .accounts .who:hover, .accounts .who[aria-checked="true"] { background:#3f3f3f; }
-  .accounts .who:focus-visible { box-shadow:inset 0 0 0 4px #fff; } /* inside the edge: the list cuts off what is outside */
-  .accounts .face { width:56px; height:56px; font-size:27px; }
-  .accounts [aria-checked="true"] .face { box-shadow:0 0 0 2px #282828, 0 0 0 5px #3ea6ff; }
-  .accounts .text { flex:1; min-width:0; font-size:19px; line-height:1.3; }
-  .accounts small { display:block; font-size:15px; color:#aaa; }
   /* the episode to go on with: the only episode on the first screen */
   .resume { display:flex; align-items:center; gap:22px; padding:14px; border-radius:20px; background:#272727; margin-bottom:26px; }
   .resume .pic { width:210px; flex:none; }
@@ -190,7 +173,6 @@
   /* low screens (TV box, small laptop window): the same column, smaller, to leave the picture free */
   @media (max-height:620px) and (min-aspect-ratio:1/1) {
     .lib { padding-top:14px; }
-    #users { margin-bottom:10px; }
     .resume { padding:10px; margin-bottom:16px; }
     .resume .pic { width:150px; }
     .resume .name { font-size:22px; }
@@ -322,7 +304,6 @@
 <section id="home">
   <div class="lib">
     <div id="first">
-      <div id="users"></div>
       <div id="resume"></div>
       <div class="lvs" id="lvs" role="group" aria-label="Difficulty"></div>
       <input id="q" type="search" placeholder="Search" aria-label="Search shows" autocomplete="off">
@@ -383,7 +364,6 @@ const trackHtml = (n, done) => '<div class="track">' + railHtml(n, done) + "<b>"
 // The launcher calls TVNav.back() on the remote's Back: true = handled here (player -> episodes -> first screen),
 // false = let the launcher go back to its home screen.
 window.TVNav = { back() {
-  if (menu) { openMenu(false); return true; }
   if (pick && !$("home").hidden) { setPick(pick); return true; } // first back to all the episodes of the show
   if (here()) { goHome(); return true; }
   return false;
@@ -415,35 +395,6 @@ function setPick(n) { // the same one again = all
   const b = document.querySelector('[data-pick="' + n + '"]');
   if (b) b.focus();
 }
-// Who is learning: each one has their own progress (engine.js). "" = the progress saved before there were users.
-const USERS = [["", "Bơ", "#78909c"], ["test", "Test", "#5c6bc0"]]; // id, name, colour
-let menu = false; // the list of users is open
-function setUser(u) {
-  Dictation.setUser(u);
-  menu = false;
-  renderHome();
-  $("bUser").focus();
-}
-function openMenu(on) {
-  menu = on;
-  renderUsers();
-  (on ? document.querySelector('[data-user][aria-checked="true"]') : $("bUser")).focus();
-  if (on) USERS.forEach(([u]) => Dictation.sync(u)); // how far each of them is, from the other devices too
-}
-function renderUsers() {
-  const face = ([, name, colour], tag) => "<" + tag + ' style="background:' + colour + '">' + name[0] + "</" + tag.split(" ")[0] + ">";
-  const now = USERS.find(x => x[0] === Dictation.user) || USERS[0];
-  $("users").innerHTML = face(now, 'button id="bUser" class="face" data-menu aria-haspopup="menu" aria-expanded="' + menu + '" title="' + now[1] + '" aria-label="Account: ' + now[1] + '"') +
-    (!menu ? "" : '<div class="accounts" role="menu"><header><button id="bMenuBack" aria-label="Close">' + icon("back") + "</button>Accounts</header>" + USERS.map(x => {
-      const done = LESSON_INDEX.filter(L => (Dictation.progressOf(L.id, x[0]).done || 0) >= L.n).length;
-      return '<button class="who" role="menuitemradio" data-user="' + x[0] + '" aria-checked="' + (x === now) + '">' + face(x, 'span class="face"') +
-        '<span class="text">' + x[1] + "<small>" + done + " / " + LESSON_INDEX.length + " episodes</small></span>" + (x === now ? icon("tick") : "") + "</button>";
-    }).join("") + "</div>");
-  $("bUser").onclick = () => openMenu(!menu);
-  if (menu) $("bMenuBack").onclick = () => openMenu(false);
-  document.querySelectorAll("[data-user]").forEach(b => b.onclick = () => setUser(b.dataset.user));
-}
-document.addEventListener("pointerdown", e => { if (menu && !e.target.closest("#users")) { menu = false; renderUsers(); } });
 function episodeHtml(x, i, next) {
   const { L, st } = x;
   return '<button class="card" data-go="' + esc(L.id) + '"' + (x === next ? " data-next" : "") + ' aria-label="' +
@@ -454,7 +405,6 @@ function episodeHtml(x, i, next) {
     (show ? '<span class="meta">' + starsHtml(L.level) + "</span>" : "") + "</button>";
 }
 function renderFirst(all) {
-  renderUsers();
   const on = all.filter(x => x.st.state === "going").sort(latest)[0];
   $("resume").innerHTML = !on ? "" : '<div class="resume"><span class="pic">' + imgHtml(on.L, 0) + '</span><div class="text">' +
     (showOf(on.L) !== on.L.title ? '<div class="from">' + esc(showOf(on.L)) + "</div>" : "") + '<div class="name">' + esc(on.L.title) +
@@ -509,7 +459,7 @@ document.addEventListener("keydown", e => {
   const inPlayer = $("home").hidden; // on the TV the arrows choose a button in the player too (OK presses it)
   if (inPlayer && Dictation.arrows) return;
   const now = document.activeElement;
-  const items = [...document.querySelectorAll(inPlayer ? "#band button" : menu ? ".accounts button" : "#home [data-go]:not(:disabled), #home [data-pick], #bUser")]
+  const items = [...document.querySelectorAll(inPlayer ? "#band button" : "#home [data-go]:not(:disabled), #home [data-pick]")]
     .filter(x => x.offsetParent && (x === now || !x.classList.contains("off"))); // a dimmed one is skipped, but can be left
   if (!items.length) return;
   e.preventDefault();
@@ -545,7 +495,6 @@ function goHome() {
 }
 Dictation.onHome = goHome;
 function route() {
-  menu = false;
   Dictation.sync();
   const at = here(), L = LESSON_INDEX.find(x => x.id === at);
   if (L) {
@@ -574,7 +523,7 @@ function route() {
   }
 }
 window.addEventListener("hashchange", route);
-document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (menu) openMenu(false); else if (here()) goHome(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && here()) goHome(); });
 
 // ---------- player ----------
 // An imitated phone (device mode in Chrome's developer tools) whose screen is denser than the computer's real one: Chrome
@@ -653,7 +602,7 @@ Dictation.onSync = () => {
   const f = document.activeElement, d = f.dataset, resume = f.closest("#resume");
   renderHome();
   const again = resume ? document.querySelector("#resume [data-go]")
-    : [...document.querySelectorAll("#home button")].find(b => ["go", "user", "pick", "menu"].some(k => k in d && b.dataset[k] === d[k]));
+    : [...document.querySelectorAll("#home button")].find(b => ["go", "pick"].some(k => k in d && b.dataset[k] === d[k]));
   if (again) again.focus({ preventScroll: true });
 };
 document.addEventListener("visibilitychange", () => { if (!document.hidden) Dictation.sync(); });
