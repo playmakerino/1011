@@ -157,8 +157,7 @@
   };
   const push = (id, u, text) => fetch(cloudUrl(u, id), { method: "PUT", body: JSON.stringify(text), keepalive: true }).catch(() => {});
   let synced = Promise.resolve(); // the latest pull
-  function pull() {
-    const u = user;
+  function pull(u = user) {
     return synced = fetch(cloudUrl(u), { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(all => {
       let changed = false;
       LESSON_INDEX.forEach(({ id }) => {
@@ -168,7 +167,7 @@
         if (!same(mine)) { localStorage.setItem(saveKey(id, u), text); changed = true; }
         if (!theirs.at || !same(theirs)) push(id, u, text);
       });
-      if (changed && u === user && D.onSync) D.onSync();
+      if (changed && D.onSync) D.onSync();
     }).catch(() => {});
   }
   const okLines = () => {
@@ -323,7 +322,7 @@
       });
       document.addEventListener("click", e => { if (e.detail && e.target.closest("button")) e.target.closest("button").blur(); });
     },
-    progressOf: id => load(id),
+    progressOf: (id, u) => load(id, u), // u: another user than the one learning
     // Load lessons/<id>.js if needed, then start it.
     async open(id) {
       const ask = ++openAsk;
