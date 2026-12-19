@@ -303,12 +303,12 @@
 <body>
 <section id="home">
   <div class="lib">
-    <div id="first">
+    <div id="first" hidden> <!-- this and the next one: shown by renderHome(), not before the list of lessons is there -->
       <div id="resume"></div>
       <div class="lvs" id="lvs" role="group" aria-label="Difficulty"></div>
       <input id="q" type="search" placeholder="Search" aria-label="Search shows" autocomplete="off">
     </div>
-    <div class="libhead" id="libhead">
+    <div class="libhead" id="libhead" hidden>
       <button id="bShows" onclick="goHome()" title="Back (Esc)" aria-label="Back"></button>
       <h1 id="heading" class="s"></h1>
       <div class="levels s" id="levels" role="group" aria-label="Difficulty"></div>
