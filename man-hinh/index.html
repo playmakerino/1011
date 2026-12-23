@@ -47,7 +47,7 @@ canvas:active{cursor:grabbing}
   const dayText = m => { const d = new Date(dayOf(m) * MIN);
     return DAYS[d.getUTCDay()] + ', ' + d.getUTCDate() + '/' + (d.getUTCMonth() + 1); };
 
-  const NEAREST = 45, FARTHEST = 120;   // giới hạn phóng to, thu nhỏ (phút nhìn thấy); xa nhất vẫn đếm được từng chấm
+  const NEAREST = 45, FARTHEST = 120;   // giới hạn phóng to, thu nhỏ (phút nhìn thấy); xa nhất vẫn đếm được từng viên
   let W = 0, H = 0, u = 1;    // u = 1/100 cạnh ngắn, đơn vị đo mọi thứ
   let mid = nowMin();         // phút ở giữa màn hình
   let span = 70, near = 70;   // số phút nhìn thấy theo chiều ngang; near là mức gần thường dùng
@@ -117,7 +117,7 @@ canvas:active{cursor:grabbing}
     }
     const X = m => W / 2 + (m - mid) * W / span, aq = clamp((now - ask.t) / 700),
       al = calm ? +ask.on : ask.on ? ease(aq) : 1 - ease(aq), Y = Math.round(H * mix(.52, .68, al)); // có câu hỏi thì đường thẳng lùi xuống
-    const LONG = 1.4 * u, top = Y - LONG, low = Y + LONG; // viên thuốc đứng: nửa đoạn thẳng giữa hai đầu tròn; mọi thứ ở trên tính từ top, ở dưới tính từ low
+    const top = Y + .5 * u, low = Y - .5 * u; // mốc đo cho mọi thứ ở trên và ở dưới hàng viên: viên thấp nên kéo sát lại, khoảng hở vẫn 1,6u
     const font = (w, z) => { g.font = w + ' ' + z + 'px "Plus Jakarta Sans", system-ui, sans-serif'; };
     // Đặt cỡ chữ z, nhỏ lại nếu dài quá max; trả về [cỡ, chiều dài]
     const size = (text, weight, z, max) => {
@@ -134,20 +134,20 @@ canvas:active{cursor:grabbing}
 
     // Mỗi phút một viên ở mọi mức thu phóng, giữa hai viên luôn có khe để đếm được.
     // Viên nằm giữa phút của nó, nên vạch của một thời điểm chỉ vào khe giữa hai viên
-    const big = Math.min(1.25, .4 * W / span / u);
+    const big = .4 * W / span / u; // nửa bề ngang viên của hoạt động: 80% một phút, chừa khe 20%
     for (let m = Math.floor(mid - span / 2) - 1; m <= mid + span / 2 + 1; m++) {
       const x = X(m), f = fade(x), hour = mod(m, 60) === 0; if (!f) continue;
       let v = 0, q = null;
-      for (const s of on) { // mép đang chạy đổi màu dần qua vài chấm
+      for (const s of on) { // mép đang chạy đổi màu dần qua vài viên
         const n = Math.min(clamp((m - s.a) / (.01 + 5 * s.ea) + 1), clamp((s.b - 1 - m) / (.01 + 5 * s.eb) + 1));
         if (n > v) { v = n; q = s; }
       }
       const c = v ? blend(INK3, blend(rgb(q.e.color[0]), rgb(q.e.color[1]), (m - q.e.from) / q.e.len), v) : INK3;
       g.globalAlpha = f * mix(.3, 1, v); g.fillStyle = 'rgb(' + c + ')';
-      const w = mix(.4, big, v) * u, l = LONG * mix(.5, 1, v) + w; // việc đang có: viên to và cao hơn
-      g.beginPath(); g.roundRect(X(m + .5) - w, Y - l, 2 * w, 2 * l, w); g.fill();
+      const w = mix(.6, 1, v) * big * u, h = w / 2; // viên nằm ngang, dài gấp đôi cao; phút trống thì nhỏ hơn
+      g.beginPath(); g.roundRect(X(m + .5) - w, Y - h, 2 * w, 2 * h, h); g.fill();
       if (mod(m, 5)) continue;
-      // Vạch từ hàng chấm xuống số, cùng màu chấm; các khoảng hở theo chiều dọc đều là 1,6u
+      // Vạch từ hàng viên xuống số, cùng màu viên; các khoảng hở theo chiều dọc đều là 1,6u
       g.textAlign = 'center';
       if (!hour) {
         g.fillRect(x - .15 * u, low + 2.6 * u, .3 * u, 1.8 * u);
@@ -176,7 +176,7 @@ canvas:active{cursor:grabbing}
       const room = rows[row] - left - 3 * u; if (room < w) font(700, z * room / w);
       rows[row] = left;
       g.fillStyle = e.color[0]; const y = top - 8.2 * u - row * 11.7 * u;
-      if (row && x0 < Math.min(...rows.slice(0, row))) { // tên ở hàng trên có nét nối xuống chấm; tên bên trái không được đè lên nét đó
+      if (row && x0 < Math.min(...rows.slice(0, row))) { // tên ở hàng trên có nét nối xuống viên; tên bên trái không được đè lên nét đó
         g.globalAlpha = text; g.fillRect(x0 + .3 * u, y + 2 * u, .3 * u, top - y - 4.6 * u);
         for (let r = 0; r < row; r++) rows[r] = x0;
       }
@@ -204,7 +204,7 @@ canvas:active{cursor:grabbing}
     // Đang xem ngày khác thì ghi ngày đó
     if (dayOf(mid) !== dayOf(n)) { font(500, 4.4 * u); g.fillText(dayText(mid), 5 * u, 10 * u); }
 
-    // Giờ hiện tại: gạch nhỏ trên hàng chấm
+    // Giờ hiện tại: gạch nhỏ trên hàng viên
     g.beginPath(); g.roundRect(X(n) - .35 * u, top - 5.8 * u, .7 * u, 3.2 * u, .35 * u); g.fill();
     if (busy) redraw();
   }
