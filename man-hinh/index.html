@@ -185,8 +185,11 @@ canvas:active{cursor:grabbing}
   }
 
   /* ---------- Nhận lịch từ Firebase (/manhinh/<mã tivi>, do lich.py ghi) ---------- */
-  // Mã tivi tạo một lần rồi nhớ lại; ai không có mã thì không đọc, không ghi được lịch.
+  // Mở kèm mã (.../man-hinh/#F2FJ-TU5N-BZ3Y) thì dùng và nhớ mã đó, để nhiều máy cùng hiện một lịch.
+  // Không kèm thì mã tạo một lần rồi nhớ lại, mỗi trình duyệt một mã; ai không có mã thì không đọc, không ghi được lịch.
   function code(){
+    const h = location.hash.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (h.length === 12) { try { localStorage.setItem('ma-tivi', h); } catch (_) {} return h; }
     let m = ''; try { m = localStorage.getItem('ma-tivi') || ''; } catch (_) {}
     if (!m) {
       const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -196,6 +199,7 @@ canvas:active{cursor:grabbing}
     return m;
   }
   const ma = code();
+  addEventListener('hashchange', () => location.reload());
   $('ma').lastChild.textContent = ma.match(/.{4}/g).join('-');
 
   let loaded = false;
@@ -220,7 +224,7 @@ canvas:active{cursor:grabbing}
     loaded = true; redraw();
   }
 
-  // Câu hỏi tự ẩn sau 10 phút nếu không ai trả lời, thông báo sau 10 giây
+  // Câu hỏi tự ẩn sau 2 phút nếu không ai trả lời, thông báo sau 10 giây
   let hide = 0;
   function question(text, ms){
     clearTimeout(hide);
@@ -266,7 +270,7 @@ canvas:active{cursor:grabbing}
     db.ref('manhinh/' + ma).on('value', s => {
       const v = s.val(); fail(''); $('ma').hidden = !!v; // chưa có lịch: hiện mã để nhập vào session
       try { const d = v ? JSON.parse(v.d) : []; 
-        const age = !loaded && v ? Math.max(0, Date.now() - v.at) : 0, keep = d.hoi ? 600000 : 10000; // vừa mở trang: bỏ câu đã cũ
+        const age = !loaded && v ? Math.max(0, Date.now() - v.at) : 0, keep = d.hoi ? 120000 : 10000; // vừa mở trang: bỏ câu đã cũ
         apply(d.viec || d); question(age < keep ? d.hoi || d.bao || '' : '', keep - age);
         if (d.nhin && age < 120000) view(d.nhin); } catch (x) { fail('Lịch bị lỗi: ' + x.message); }
     }, x => { $('ma').hidden = false; fail('Firebase từ chối: ' + (x.code || x.message)); });
