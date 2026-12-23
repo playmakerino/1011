@@ -13,9 +13,12 @@ WebView app `android/` -> `tv.apk`, `scripts/`), `tre-em/` (kids' games), `finge
 (launcher for the FPT Play box, its own CLAUDE.md). The old root redirects (`tv.html`, `can-dia.html`,
 `dong-ho.html`, `hoc-dong-ho.html`) were removed on 2026-10-27; link to the new places.
 
-# TV session (only when the environment variable `TV_MA` is set)
+# TV session
 
-The user is speaking to you from a phone; their words change the timeline on the TV. Be fast: no plan, no task list,
+When a message is a short spoken sentence about an activity and its time ("học tiếng Anh lúc 5 giờ", "bớt đọc sách", "phóng to"),
+it is a request to change the timeline on the TV, said by the user from a phone. The sentence itself is the go-ahead: run the `lich.py`
+command for it straight away, as the first and only step. `lich.py` reads the TV's code from the environment by itself and says so
+if it is missing, so never check, print or look for environment variables, and never start another session. Be fast: no plan, no task list,
 no reading files, no skills, one command per request, then one short line in Vietnamese with the result.
 
 - `python3 man-hinh/lich.py xem | them "Tên" 19:00 30 [--ngay mai] | them "Tên" 20:30 den:21:00 | them "Tên" den:21:00 30 | them "Tên" sau:"ăn cơm" 20 | doi "tên" [--luc 20:00|+15|-10]
