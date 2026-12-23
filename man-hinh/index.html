@@ -185,11 +185,11 @@ canvas:active{cursor:grabbing}
   }
 
   /* ---------- Nhận lịch từ Firebase (/manhinh/<mã tivi>, do lich.py ghi) ---------- */
-  // Mở kèm mã (.../man-hinh/#F2FJ-TU5N-BZ3Y) thì dùng và nhớ mã đó, để nhiều máy cùng hiện một lịch.
+  // Mở kèm mã (.../man-hinh/#ABC123, 6 hoặc 12 ký tự) thì dùng và nhớ mã đó, để nhiều máy cùng hiện một lịch.
   // Không kèm thì mã tạo một lần rồi nhớ lại, mỗi trình duyệt một mã; ai không có mã thì không đọc, không ghi được lịch.
   function code(){
     const h = location.hash.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (h.length === 12) { try { localStorage.setItem('ma-tivi', h); } catch (_) {} return h; }
+    if (h.length === 6 || h.length === 12) { try { localStorage.setItem('ma-tivi', h); } catch (_) {} return h; }
     let m = ''; try { m = localStorage.getItem('ma-tivi') || ''; } catch (_) {}
     if (!m) {
       const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -200,7 +200,7 @@ canvas:active{cursor:grabbing}
   }
   const ma = code();
   addEventListener('hashchange', () => location.reload());
-  $('ma').lastChild.textContent = ma.match(/.{4}/g).join('-');
+  $('ma').lastChild.textContent = ma.length === 6 ? ma : ma.match(/.{4}/g).join('-');
 
   let loaded = false;
   function apply(list){
@@ -267,7 +267,8 @@ canvas:active{cursor:grabbing}
       storageBucket: "a2-1011-thoi-gian.firebasestorage.app"
     });
     const db = firebase.database();
-    db.ref('manhinh/' + ma).on('value', s => {
+    db.ref('manhinh/' + (ma.length === 6 ? ma + ma : ma))  // luật Firebase cần khoá 12 ký tự
+      .on('value', s => {
       const v = s.val(); fail(''); $('ma').hidden = !!v; // chưa có lịch: hiện mã để nhập vào session
       try { const d = v ? JSON.parse(v.d) : []; 
         const age = !loaded && v ? Math.max(0, Date.now() - v.at) : 0, keep = d.hoi ? 120000 : 10000; // vừa mở trang: bỏ câu đã cũ

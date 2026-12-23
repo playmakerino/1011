@@ -20,7 +20,7 @@
 
 Hai hoạt động không được trùng giờ: lệnh gây trùng bị từ chối, lịch giữ nguyên, tivi tự hiện thông báo.
 Giờ kiểu 24 giờ, thời lượng tính bằng phút. Tên không cần đúng dấu; trùng tên thì dùng mã #id trong lịch.
-Biến môi trường TV_MA là mã 12 ký tự hiện trên tivi."""
+Biến môi trường TV_MA là mã tivi, 6 hoặc 12 ký tự, giống phần sau dấu # trong địa chỉ mở trên tivi."""
 import argparse, datetime, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
 
 DB = os.environ.get("TV_DB", "https://a2-1011-thoi-gian-default-rtdb.asia-southeast1.firebasedatabase.app")
@@ -35,8 +35,9 @@ def die(msg):
 
 def call(method="GET", body=None):
     ma = re.sub(r"[^A-Z0-9]", "", os.environ.get("TV_MA", "").upper())
-    if len(ma) != 12:
-        die("TV_MA phải là mã 12 ký tự hiện trên tivi")
+    if len(ma) not in (6, 12):
+        die("TV_MA phải là mã tivi, 6 hoặc 12 ký tự")
+    ma *= 12 // len(ma)  # luật Firebase cần khoá 12 ký tự: mã 6 ký tự viết hai lần
     req = urllib.request.Request(f"{DB}/manhinh/{ma}.json", method=method,
                                  data=None if body is None else json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
