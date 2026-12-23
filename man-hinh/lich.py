@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Sửa lịch trên tivi (man-hinh/index.html) qua Firebase. Mỗi lệnh in ra cả lịch sau khi sửa.
+
+  lich.py xem
+  lich.py them "Học tiếng Anh" 7:00 30 [--ngay mai|2026-12-25]
+  lich.py them "Học tiếng Anh" 8:30 den:9:00       từ 8 rưỡi đến 9 giờ
+  lich.py them "Học tiếng Anh" den:9:00 30         30 phút, xong lúc 9 giờ
+  lich.py them "Đọc sách" sau:"ăn cơm" 20         bắt đầu ngay khi hoạt động kia xong
+  lich.py doi "học tiếng Anh" [--luc 8:00|+15|-10] [--dai 45|+15|-10] [--ngay mai] [--ten "Tên mới"]
+  lich.py doicho "học tiếng Anh" "đọc sách"        đổi chỗ hai hoạt động
+  lich.py bot "đọc sách"
+  lich.py xoahet
+  lich.py hoantac                                  bỏ lần sửa gần nhất
+  lich.py hoi "Học tiếng Anh từ mấy giờ?"          hiện câu hỏi trên tivi, lịch giữ nguyên; lệnh sửa kế tiếp tự xoá câu hỏi
+  lich.py hoi ""                                   bỏ câu hỏi
+
+Giờ kiểu 24 giờ, thời lượng tính bằng phút. Tên không cần đúng dấu; trùng tên thì dùng mã #id trong lịch.
+Biến môi trường TV_MA là mã 12 ký tự hiện trên tivi."""
+import argparse, datetime, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
+
+DB = os.environ.get("TV_DB", "https://a2-1011-thoi-gian-default-rtdb.asia-southeast1.firebasedatabase.app")
+DAY = 1440
+NOW = int(time.time() // 60) + 7 * 60  # phút theo giờ Việt Nam, máy đám mây chạy giờ khác
+TODAY = NOW // DAY
+
+
+def die(msg):
+    sys.exit("LỖI: " + msg)
+
+
+def call(method="GET", body=None):
+    ma = re.sub(r"[^A-Z0-9]", "", os.environ.get("TV_MA", "").upper())
+    if len(ma) != 12:
+        die("TV_MA phải là mã 12 ký tự hiện trên tivi")
+    req = urllib.request.Request(f"{DB}/manhinh/{ma}.json", method=method,
+                                 data=None if body is None else json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        die(f"máy chủ trả {e.code}: {e.read().decode(errors='replace')[:200]}")
+    except OSError as e:
+        die(f"không nối được Firebase ({e}); môi trường đám mây đã cho phép địa chỉ này chưa?")
+
+
+def plain(s):
+    s = unicodedata.normalize("NFD", s.lower()).replace("đ", "d")
+    return " ".join("".join(c for c in s if not unicodedata.combining(c)).split())
+
+
+def find(items, name):
+    if name.startswith("#"):
+        hit = [e for e in items if e["id"] == name[1:]]
+    else:
+        n = plain(name)
+        hit = [e for e in items if plain(e["ten"]) == n] or [e for e in items if n in plain(e["ten"])]
+        if len(hit) > 1:  # trùng tên: ưu tiên việc duy nhất chưa xong
+            hit = [e for e in hit if e["tu"] + e["dai"] > NOW] or hit
+    if not hit:
+        die(f"không có hoạt động \"{name}\"\n" + show(items))
+    if len(hit) > 1:
+        die(f"nhiều hoạt động khớp \"{name}\", hỏi lại hoặc dùng #id\n" + show(hit))
+    return hit[0]
+
+
+def clock(s):
+    m = re.fullmatch(r"(\d{1,2}):(\d{2})", s)
+    if not m or int(m[1]) > 23 or int(m[2]) > 59:
+        die(f"giờ \"{s}\" sai, viết kiểu 19:30")
+    return int(m[1]) * 60 + int(m[2])
+
+
+def day(s):
+    if s in ("nay", None):
+        return TODAY
+    if s == "mai":
+        return TODAY + 1
+    try:
+        return datetime.date.fromisoformat(s).toordinal() - datetime.date(1970, 1, 1).toordinal()
+    except ValueError:
+        die(f"ngày \"{s}\" sai, viết nay, mai hoặc 2026-12-25")
+
+
+def number(s, old=None):
+    if not re.fullmatch(r"[+-]?\d+", s) or (old is None and s[0] in "+-"):
+        die(f"số phút \"{s}\" sai")
+    return old + int(s) if s[0] in "+-" else int(s)
+
+
+def hm(m):
+    return f"{m % DAY // 60}:{m % 60:02d}"
+
+
+def show(items):
+    out = []
+    for e in sorted(items, key=lambda e: e["tu"]):
+        d = e["tu"] // DAY - TODAY
+        when = {0: "hôm nay", 1: "ngày mai", -1: "hôm qua"}.get(d) or time.strftime("%d/%m", time.gmtime(e["tu"] * 60))
+        out.append(f"#{e['id']} {e['ten']}: {hm(e['tu'])} đến {hm(e['tu'] + e['dai'])} {when}, {e['dai']} phút")
+    return "\n".join(out) or "(lịch trống)"
+
+
+def main():
+    for s in (sys.stdout, sys.stderr):
+        s.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="lenh", required=True)
+    for n in ("xem", "xoahet", "hoantac"):
+        sub.add_parser(n)
+    a = sub.add_parser("them")
+    a.add_argument("ten"), a.add_argument("luc"), a.add_argument("dai"), a.add_argument("--ngay")
+    a = sub.add_parser("doi")
+    a.add_argument("ten_cu")
+    for o in ("--luc", "--dai", "--ngay", "--ten"):
+        a.add_argument(o)
+    a = sub.add_parser("doicho")
+    a.add_argument("mot"), a.add_argument("hai")
+    sub.add_parser("bot").add_argument("ten")
+    sub.add_parser("hoi").add_argument("cau")
+    # "--luc -10": argparse coi -10 là tên tuỳ chọn, nên nối bằng dấu bằng
+    argv = re.sub(r"(--luc|--dai)\0(?=[+-]?\d)", r"\1=", "\0".join(sys.argv[1:])).split("\0")
+    o = p.parse_args(argv)
+
+    cur = call() or {}
+    # d là danh sách hoạt động, hoặc {"viec": danh sách, "hoi": câu hỏi} khi đang hỏi trên tivi
+    d = json.loads(cur.get("d", "[]"))
+    items, asked = (d["viec"], d["hoi"]) if isinstance(d, dict) else (d, "")
+    before = json.dumps(items, ensure_ascii=False)
+    if o.lenh == "xem":
+        print("Bây giờ", hm(NOW)), print(show(items))
+        if asked:
+            print("Đang hỏi trên tivi:", asked)
+        return
+    if o.lenh == "hoi":
+        new = {"viec": items, "hoi": o.cau.strip()} if o.cau.strip() else items
+        call("PUT", {"d": json.dumps(new, ensure_ascii=False), "truoc": cur.get("truoc", "[]"), "at": {".sv": "timestamp"}})
+        print("ĐANG HỎI TRÊN TIVI" if o.cau.strip() else "ĐÃ BỎ CÂU HỎI"), print(show(items))
+        return
+    if o.lenh == "hoantac":
+        if "truoc" not in cur:
+            die("không có gì để hoàn tác")
+        items = json.loads(cur["truoc"])
+    elif o.lenh == "xoahet":
+        items = []
+    elif o.lenh == "bot":
+        items.remove(find(items, o.ten))
+    elif o.lenh == "doicho":
+        x, y = find(items, o.mot), find(items, o.hai)
+        x, y = sorted((x, y), key=lambda e: e["tu"])
+        # việc sau lên đầu, việc trước kết thúc ở chỗ việc sau từng kết thúc: dài ngắn khác nhau cũng không đè lên nhau
+        x["tu"], y["tu"] = y["tu"] + y["dai"] - x["dai"], x["tu"]
+    elif o.lenh == "them":
+        if o.luc.startswith("sau:"):
+            e = find(items, o.luc[4:])
+            tu = e["tu"] + e["dai"]
+        elif o.luc.startswith("den:"):
+            tu = day(o.ngay) * DAY + clock(o.luc[4:]) - number(o.dai)
+            if tu < day(o.ngay) * DAY:  # "đến 0:00": nửa đêm cuối ngày, không phải đầu ngày
+                tu += DAY
+        else:
+            tu = day(o.ngay) * DAY + clock(o.luc)
+        # den: ở ô thời lượng; giờ kết thúc nhỏ hơn giờ bắt đầu là sang ngày hôm sau
+        dai = (clock(o.dai[4:]) - tu) % DAY if o.dai.startswith("den:") else number(o.dai)
+        used = [e["mau"] for e in items if e["tu"] // DAY == tu // DAY]
+        ids = {int(e["id"]) for e in items + json.loads(cur.get("truoc", "[]"))}
+        items.append({"id": str(max(ids, default=0) + 1), "ten": o.ten[:1].upper() + o.ten[1:], "tu": tu, "dai": dai,
+                      "mau": min(range(5), key=used.count)})
+    else:
+        e = find(items, o.ten_cu)
+        if not (o.luc or o.dai or o.ngay or o.ten):
+            die("chưa nói đổi gì: --luc, --dai, --ngay hoặc --ten")
+        if o.ngay:
+            e["tu"] = day(o.ngay) * DAY + e["tu"] % DAY
+        if o.luc:
+            e["tu"] = number(o.luc, e["tu"]) if o.luc[0] in "+-" else e["tu"] // DAY * DAY + clock(o.luc)
+        if o.dai:
+            e["dai"] = number(o.dai, e["dai"])
+        if o.ten:
+            e["ten"] = o.ten
+    if any(not 1 <= e["dai"] <= DAY for e in items):
+        die("thời lượng phải từ 1 phút đến 24 tiếng")
+    if o.lenh != "hoantac":
+        items = [e for e in items if e["tu"] > NOW - 7 * DAY]  # bỏ việc cũ hơn 7 ngày
+    call("PUT", {"d": json.dumps(items, ensure_ascii=False), "truoc": before, "at": {".sv": "timestamp"}})
+    print("XONG"), print(show(items))
+
+
+main()

@@ -9,6 +9,25 @@
 
 One folder per project (see README.md): `avocado-tv/` (page `index.html`, data `tiktok/` `drive/`,
 WebView app `android/` -> `tv.apk`, `scripts/`), `tre-em/` (kids' games), `fingerstyle/`, `thuyetminh/` (Vietnamese dubbing tools; per-episode folders are gitignored, finished films go to `D:\phim`), `btvn/` (homework page;
-`?tv` is the read-only view opened by the launcher's Bài tập tile), `tieng-anh/` (English dictation, opened by the launcher's Tiếng Anh tile), `1011-tv/`
+`?tv` is the read-only view opened by the launcher's Bài tập tile), `tieng-anh/` (English dictation, opened by the launcher's Tiếng Anh tile), `man-hinh/` (timeline of the day's activities for the TV, edited by voice), `1011-tv/`
 (launcher for the FPT Play box, its own CLAUDE.md). The old root redirects (`tv.html`, `can-dia.html`,
 `dong-ho.html`, `hoc-dong-ho.html`) were removed on 2026-10-27; link to the new places.
+
+# TV session (only when the environment variable `TV_MA` is set)
+
+The user is speaking to you from a phone; their words change the timeline on the TV. Be fast: no plan, no task list,
+no reading files, no skills, one command per request, then one short line in Vietnamese with the result.
+
+- `python3 man-hinh/lich.py xem | them "Tên" 19:00 30 [--ngay mai] | them "Tên" 20:30 den:21:00 | them "Tên" den:21:00 30 | them "Tên" sau:"ăn cơm" 20 | doi "tên" [--luc 20:00|+15|-10]
+  [--dai 45|+15|-10] [--ngay mai] [--ten "Mới"] | doicho "a" "b" | bot "tên" | xoahet | hoantac | hoi "câu hỏi"`
+- Every command prints the whole timeline, so call `xem` only when nothing has been printed yet and the request needs it.
+- Times are 24-hour. "7 giờ" without sáng/tối: the sense that fits the activity and the current time.
+- Adding an activity needs two of these three: start (a time, "bây giờ", or after another activity), length, end.
+  "từ 8 rưỡi đến 9 giờ": `20:30 den:21:00`. "30 phút đến 9 giờ": it ends at 9, `den:21:00 30`. Fewer than two: never guess. Run `hoi` with one short question that names the activity and asks for exactly what is missing
+  ("Học tiếng Anh từ mấy giờ?", "Học tiếng Anh trong bao lâu?", "Học tiếng Anh từ mấy giờ, trong bao lâu?"), and reply with the same
+  question. The next words are the answer: combine them with what was said before and run `them`, which also clears the question.
+  "thôi", "bỏ đi": `hoi ""`.
+- The text comes from speech recognition: fix obvious mishearings from context. If the time or the activity is really
+  unclear, ask with `hoi` too and change nothing else. "không phải", "sai rồi": `hoantac`, then the right command.
+- Any other question: answer briefly, leave the TV alone. Asked to change code or files: confirm first, never commit or push
+  on a spoken sentence alone.
