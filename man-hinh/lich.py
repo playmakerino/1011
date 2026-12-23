@@ -23,7 +23,7 @@ Hai hoạt động không được trùng giờ: lệnh gây trùng bị từ ch
 Giờ kiểu 24 giờ (hiểu cả "7 giờ rưỡi tối", "8 giờ kém 10"), thời lượng tính bằng phút (hiểu cả "1 tiếng rưỡi").
 Tên không cần đúng dấu; trùng tên thì dùng mã #id trong lịch.
 Biến môi trường TV_MA là mã tivi, 6 hoặc 12 ký tự, giống phần sau dấu # trong địa chỉ mở trên tivi."""
-import argparse, datetime, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
+import argparse, base64, datetime, http.client, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 
 DB = os.environ.get("TV_DB", "https://a2-1011-thoi-gian-default-rtdb.asia-southeast1.firebasedatabase.app")
 DAY = 1440
@@ -35,21 +35,37 @@ def die(msg):
     sys.exit("LỖI: " + msg)
 
 
+def connect():
+    """Một kết nối dùng cho cả lần đọc và lần ghi; đi qua proxy nếu máy (như môi trường đám mây) có đặt."""
+    u = urllib.parse.urlsplit(DB)
+    kind = http.client.HTTPSConnection if u.scheme == "https" else http.client.HTTPConnection
+    proxy = urllib.request.getproxies().get(u.scheme)
+    if not proxy or urllib.request.proxy_bypass(u.netloc):
+        return kind(u.netloc, timeout=15)
+    p = urllib.parse.urlsplit(proxy if "://" in proxy else "http://" + proxy)
+    c = kind(p.hostname, p.port or 80, timeout=15)
+    who = urllib.parse.unquote(f"{p.username}:{p.password or ''}") if p.username else ""
+    c.set_tunnel(u.hostname, u.port, {"Proxy-Authorization": "Basic " + base64.b64encode(who.encode()).decode()} if who else {})
+    return c
+
+
+LINK = connect()
+
+
 def call(method="GET", body=None):
     ma = re.sub(r"[^A-Z0-9]", "", os.environ.get("TV_MA", "").upper())
     if len(ma) not in (6, 12):
         die("TV_MA phải là mã tivi, 6 hoặc 12 ký tự")
     ma *= 12 // len(ma)  # luật Firebase cần khoá 12 ký tự: mã 6 ký tự viết hai lần
-    req = urllib.request.Request(f"{DB}/manhinh/{ma}.json", method=method,
-                                 data=None if body is None else json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        die(f"máy chủ trả {e.code}: {e.read().decode(errors='replace')[:200]}")
-    except OSError as e:
+        LINK.request(method, f"/manhinh/{ma}.json", None if body is None else json.dumps(body).encode(), {"Content-Type": "application/json"})
+        r = LINK.getresponse()
+        text = r.read().decode(errors="replace")
+    except (OSError, http.client.HTTPException) as e:
         die(f"không nối được Firebase ({e}); môi trường đám mây đã cho phép địa chỉ này chưa?")
+    if r.status != 200:
+        die(f"máy chủ trả {r.status}: {text[:200]}")
+    return json.loads(text)
 
 
 def plain(s):
