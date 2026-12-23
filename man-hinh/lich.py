@@ -110,7 +110,7 @@ def clash(items, e):
         return ""
     o = min(hit, key=lambda o: o["tu"])
     m = max(o["tu"], e["tu"])
-    return f"{m % DAY // 60} giờ{f' {m % 60}' if m % 60 else ''} đang {o['ten'][:1].lower() + o['ten'][1:]} rồi"
+    return f"{m // 60 % 12 or 12} giờ{f' {m % 60}' if m % 60 else ''} đang {o['ten'][:1].lower() + o['ten'][1:]} rồi"
 
 
 def show(items):

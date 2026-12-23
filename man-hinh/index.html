@@ -130,10 +130,10 @@ canvas:active{cursor:grabbing}
       }
       const c = v ? blend(INK3, blend(rgb(q.e.color[0]), rgb(q.e.color[1]), (m - q.e.from) / q.e.len), v) : INK3;
       g.globalAlpha = f * mix(hour ? 1 : .3, 1, v); g.fillStyle = 'rgb(' + c + ')';
-      g.beginPath(); g.arc(x, Y, (hour ? big : mix(.4, big, v)) * u, 0, 2 * Math.PI); g.fill();
+      g.beginPath(); g.arc(x, Y, mix(.4, big, v) * u, 0, 2 * Math.PI); g.fill();
       if (hour) {
         g.fillRect(x - .2 * u, Y, .4 * u, 8.2 * u); // nét nối chấm với số giờ, cùng màu chấm
-        g.globalAlpha = f; g.fillStyle = INK; g.textAlign = 'center'; font(700, 9 * u); g.fillText(mod(m, DAY) / 60 + ':00', x, Y + 16 * u);
+        g.globalAlpha = f; g.fillStyle = INK; g.textAlign = 'center'; font(700, 9 * u); g.fillText((mod(m / 60, 12) || 12) + ':00', x, Y + 16 * u);
         if (mod(m, DAY) === 0) { font(500, 3.6 * u); g.fillText(dayText(m), x, Y + 22 * u); }
       }
     }
