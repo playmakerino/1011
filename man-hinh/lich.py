@@ -202,7 +202,7 @@ def main():
             ten = o.ten[:1].upper() + o.ten[1:]
             busy = clash(items, {"tu": tu, "dai": 1})
             say(cur, items, *(("bao", busy) if busy else ("hoi", f"{ten} trong bao lâu?")))
-            print(f"TỪ CHỐI, tivi đang báo: {busy}" if busy else f"ĐANG HỎI TRÊN TIVI: {ten} trong bao lâu?"), print(show(items))
+            print(f"TỪ CHỐI, tivi đang báo: {busy}" if busy else f"CHƯA THÊM, còn thiếu số phút. Tivi đang hỏi: {ten} trong bao lâu?"), print(show(items))
             return
         dai = (clock(o.dai[4:]) - tu) % DAY if o.dai.startswith("den:") else number(o.dai)
         used = [e["mau"] for e in items if e["tu"] // DAY == tu // DAY]

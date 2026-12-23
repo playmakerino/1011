@@ -220,7 +220,7 @@ canvas:active{cursor:grabbing}
     loaded = true; redraw();
   }
 
-  // Câu hỏi tự ẩn sau 2 phút nếu không ai trả lời, thông báo sau 10 giây
+  // Câu hỏi tự ẩn sau 10 phút nếu không ai trả lời, thông báo sau 10 giây
   let hide = 0;
   function question(text, ms){
     clearTimeout(hide);
@@ -265,9 +265,10 @@ canvas:active{cursor:grabbing}
     const db = firebase.database();
     db.ref('manhinh/' + ma).on('value', s => {
       const v = s.val(); fail(''); $('ma').hidden = !!v; // chưa có lịch: hiện mã để nhập vào session
-      try { const d = v ? JSON.parse(v.d) : []; const old = !loaded && v && Date.now() - v.at > 120000; // vừa mở trang: bỏ câu đã cũ
-        apply(d.viec || d); question(old ? '' : d.hoi || d.bao || '', d.hoi ? 120000 : 10000);
-        if (d.nhin && !old) view(d.nhin); } catch (x) { fail('Lịch bị lỗi: ' + x.message); }
+      try { const d = v ? JSON.parse(v.d) : []; 
+        const age = !loaded && v ? Math.max(0, Date.now() - v.at) : 0, keep = d.hoi ? 600000 : 10000; // vừa mở trang: bỏ câu đã cũ
+        apply(d.viec || d); question(age < keep ? d.hoi || d.bao || '' : '', keep - age);
+        if (d.nhin && age < 120000) view(d.nhin); } catch (x) { fail('Lịch bị lỗi: ' + x.message); }
     }, x => { $('ma').hidden = false; fail('Firebase từ chối: ' + (x.code || x.message)); });
     let off = 0;
     db.ref('.info/connected').on('value', s => {
