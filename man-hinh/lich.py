@@ -14,13 +14,14 @@
   lich.py xoahet
   lich.py hoantac                                  bỏ lần sửa gần nhất
   lich.py hoi "Học tiếng Anh từ mấy giờ?"          hiện câu hỏi trên tivi, lịch giữ nguyên; lệnh sửa kế tiếp tự xoá câu hỏi
+  lich.py hoi ""                                   bỏ câu hỏi
   lich.py nhin gan|xa|cangay|baygio                phóng to, thu nhỏ, xem cả ngày, về giờ hiện tại
   lich.py nhin 18:00 21:00 [--ngay mai]            xem một khoảng giờ
   lich.py nhin "đọc sách"                          xem một hoạt động
-  lich.py hoi ""                                   bỏ câu hỏi
 
 Hai hoạt động không được trùng giờ: lệnh gây trùng bị từ chối, lịch giữ nguyên, tivi tự hiện thông báo.
-Giờ kiểu 24 giờ (hiểu cả "7 giờ rưỡi tối", "8 giờ kém 10"), thời lượng tính bằng phút (hiểu cả "1 tiếng rưỡi"). Tên không cần đúng dấu; trùng tên thì dùng mã #id trong lịch.
+Giờ kiểu 24 giờ (hiểu cả "7 giờ rưỡi tối", "8 giờ kém 10"), thời lượng tính bằng phút (hiểu cả "1 tiếng rưỡi").
+Tên không cần đúng dấu; trùng tên thì dùng mã #id trong lịch.
 Biến môi trường TV_MA là mã tivi, 6 hoặc 12 ký tự, giống phần sau dấu # trong địa chỉ mở trên tivi."""
 import argparse, datetime, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
 
@@ -112,15 +113,9 @@ def hm(m):
     return f"{m % DAY // 60}:{m % 60:02d}"
 
 
-def say(cur, items, key, text):
-    """Hiện một câu trên tivi, lịch và lần hoàn tác giữ nguyên. key: hoi (chờ trả lời), bao (thông báo, tự ẩn) hoặc nhin (đổi chỗ xem)."""
-    d = {"viec": items, key: text} if text else items
-    call("PUT", {"d": json.dumps(d, ensure_ascii=False), "truoc": cur.get("truoc", "[]"), "at": {".sv": "timestamp"}})
-
-
 def clash(items, e):
     """Câu báo nếu e trùng giờ với một hoạt động khác."""
-    hit = [o for o in items if o is not e and o["tu"] < e["tu"] + e["dai"] and e["tu"] < o["tu"] + o["dai"]]
+    hit = [o for o in items if o["id"] != e["id"] and o["tu"] < e["tu"] + e["dai"] and e["tu"] < o["tu"] + o["dai"]]
     if not hit:
         return ""
     o = min(hit, key=lambda o: o["tu"])
@@ -137,124 +132,135 @@ def show(items):
     return "\n".join(out) or "(lịch trống)"
 
 
+def options():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="lenh", required=True)
+    for name, *args in (("xem",), ("xoahet",), ("hoantac",), ("bot", "ten"), ("hoi", "cau"), ("doicho", "mot", "hai"),
+                        ("them", "ten", "luc", "dai?", "--ngay"), ("nhin", "cho", "den?", "--ngay"),
+                        ("doi", "ten_cu", "--luc", "--dai", "--ngay", "--ten")):
+        a = sub.add_parser(name)
+        for x in args:
+            a.add_argument(x.rstrip("?"), **({"nargs": "?"} if x.endswith("?") else {}))
+    # "--luc -10": argparse coi -10 là tên tuỳ chọn, nên nối bằng dấu bằng
+    o = p.parse_args(re.sub(r"(--luc|--dai)\0(?=[+-]?\d)", r"\1=", "\0".join(sys.argv[1:])).split("\0"))
+    for k in ("luc", "dai"):  # "đến:9:00" cũng như "den:9:00"
+        if getattr(o, k, None):
+            setattr(o, k, re.sub(r"^(đến|den) ?: ?", "den:", getattr(o, k), flags=re.I))
+    return o
+
+
+def add(items, o, used_ids):
+    """Thêm hoạt động và trả về nó; chưa có số phút thì dai = 0 và chưa thêm vào lịch."""
+    d = day(o.ngay) * DAY
+    if o.luc.startswith("den:"):
+        if not o.dai:
+            die("chưa có số phút, dùng hoi")
+        tu = d + clock(o.luc[4:]) - number(o.dai)
+        if tu < d:  # "đến 0:00": nửa đêm cuối ngày, không phải đầu ngày
+            tu += DAY
+    elif o.luc.startswith("sau:"):
+        e = find(items, o.luc[4:])
+        tu = e["tu"] + e["dai"]
+    else:
+        tu = d + clock(o.luc)
+    used = [e["mau"] for e in items if e["tu"] // DAY == tu // DAY]
+    new = {"id": str(max(used_ids, default=0) + 1), "ten": o.ten[:1].upper() + o.ten[1:], "tu": tu, "dai": 0,
+           "mau": min(range(5), key=used.count)}
+    if o.dai:  # giờ kết thúc nhỏ hơn giờ bắt đầu là sang ngày hôm sau
+        new["dai"] = (clock(o.dai[4:]) - tu) % DAY if o.dai.startswith("den:") else number(o.dai)
+        items.append(new)
+    return new
+
+
+def change(items, o):
+    if not (o.luc or o.dai or o.ngay or o.ten):
+        die("chưa nói đổi gì: --luc, --dai, --ngay hoặc --ten")
+    e = find(items, o.ten_cu)
+    if o.ngay:
+        e["tu"] = day(o.ngay) * DAY + e["tu"] % DAY
+    if o.luc:
+        e["tu"] = number(o.luc, e["tu"]) if o.luc[0] in "+-" else e["tu"] // DAY * DAY + clock(o.luc)
+    if o.dai:
+        e["dai"] = number(o.dai, e["dai"])
+    if o.ten:
+        e["ten"] = o.ten
+    return [e] if o.luc or o.dai or o.ngay else []
+
+
+def swap(items, o):
+    """Việc sau lên đầu, việc trước kết thúc ở chỗ việc sau từng kết thúc: dài ngắn khác nhau cũng không đè lên nhau."""
+    x, y = sorted((find(items, o.mot), find(items, o.hai)), key=lambda e: e["tu"])
+    x["tu"], y["tu"] = y["tu"] + y["dai"] - x["dai"], x["tu"]
+    return [x, y]
+
+
+def place(items, o):
+    if o.den:
+        tu = day(o.ngay) * DAY + clock(o.cho)
+        return [tu, tu + ((clock(o.den) - tu) % DAY or DAY)]
+    if o.cho in ("gan", "xa", "cangay", "baygio"):
+        return o.cho
+    e = find(items, o.cho)
+    return [e["tu"], e["tu"] + e["dai"]]
+
+
 def main():
     for s in (sys.stdout, sys.stderr):
         s.reconfigure(encoding="utf-8")
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    sub = p.add_subparsers(dest="lenh", required=True)
-    for n in ("xem", "xoahet", "hoantac"):
-        sub.add_parser(n)
-    a = sub.add_parser("them")
-    a.add_argument("ten"), a.add_argument("luc"), a.add_argument("dai", nargs="?"), a.add_argument("--ngay")
-    a = sub.add_parser("doi")
-    a.add_argument("ten_cu")
-    for o in ("--luc", "--dai", "--ngay", "--ten"):
-        a.add_argument(o)
-    a = sub.add_parser("doicho")
-    a.add_argument("mot"), a.add_argument("hai")
-    sub.add_parser("bot").add_argument("ten")
-    sub.add_parser("hoi").add_argument("cau")
-    a = sub.add_parser("nhin")
-    a.add_argument("cho"), a.add_argument("den", nargs="?"), a.add_argument("--ngay")
-    # "--luc -10": argparse coi -10 là tên tuỳ chọn, nên nối bằng dấu bằng
-    argv = re.sub(r"(--luc|--dai)\0(?=[+-]?\d)", r"\1=", "\0".join(sys.argv[1:])).split("\0")
-    o = p.parse_args(argv)
-
-    for k in ("luc", "dai"):  # "đến:9:00" cũng như "den:9:00"
-        if getattr(o, k, None):
-            setattr(o, k, re.sub(r"^(đến|den) ?: ?", "den:", o.__dict__[k], flags=re.I))
-
+    o = options()
     cur = call() or {}
-    # d là danh sách hoạt động, hoặc {"viec": danh sách, "hoi": câu hỏi} khi đang hỏi trên tivi
+    # d là danh sách hoạt động, hoặc {"viec": danh sách, "hoi" | "bao" | "nhin": ...} khi tivi đang hỏi, báo hoặc đổi chỗ xem
     d = json.loads(cur.get("d", "[]"))
-    items, asked = (d["viec"], d.get("hoi", "")) if isinstance(d, dict) else (d, "")
-    before = json.dumps(items, ensure_ascii=False)
+    items, asked = (d["viec"], d.get("hoi")) if isinstance(d, dict) else (d, None)
+    before, undo = json.dumps(items, ensure_ascii=False), cur.get("truoc", "[]")
+
+    def finish(message, d, truoc):
+        call("PUT", {"d": json.dumps(d, ensure_ascii=False), "truoc": truoc, "at": {".sv": "timestamp"}})
+        print(message), print(show(d["viec"] if isinstance(d, dict) else d))
+
+    def tell(message, key, value):
+        """Hiện một điều trên tivi, lịch và lần hoàn tác giữ nguyên."""
+        old = json.loads(before)
+        finish(message, {"viec": old, key: value} if value else old, undo)
+
     if o.lenh == "xem":
         print("Bây giờ", hm(NOW)), print(show(items))
         if asked:
             print("Đang hỏi trên tivi:", asked)
         return
     if o.lenh == "hoi":
-        say(cur, items, "hoi", o.cau.strip())
-        print("ĐANG HỎI TRÊN TIVI" if o.cau.strip() else "ĐÃ BỎ CÂU HỎI"), print(show(items))
-        return
+        cau = o.cau.strip()
+        return tell("ĐANG HỎI TRÊN TIVI" if cau else "ĐÃ BỎ CÂU HỎI", "hoi", cau)
     if o.lenh == "nhin":
-        to = o.cho
-        if o.den:
-            tu = day(o.ngay) * DAY + clock(o.cho)
-            to = [tu, tu + ((clock(o.den) - tu) % DAY or DAY)]
-        elif to not in ("gan", "xa", "cangay", "baygio"):
-            e = find(items, to)
-            to = [e["tu"], e["tu"] + e["dai"]]
-        say(cur, items, "nhin", to)
-        print("XONG"), print(show(items))
-        return
+        return tell("XONG", "nhin", place(items, o))
+
     changed = []
     if o.lenh == "hoantac":
-        if "truoc" not in cur:
+        if not cur:
             die("không có gì để hoàn tác")
-        items = json.loads(cur["truoc"])
+        items = json.loads(undo)
     elif o.lenh == "xoahet":
         items = []
     elif o.lenh == "bot":
         items.remove(find(items, o.ten))
     elif o.lenh == "doicho":
-        x, y = find(items, o.mot), find(items, o.hai)
-        x, y = sorted((x, y), key=lambda e: e["tu"])
-        # việc sau lên đầu, việc trước kết thúc ở chỗ việc sau từng kết thúc: dài ngắn khác nhau cũng không đè lên nhau
-        x["tu"], y["tu"] = y["tu"] + y["dai"] - x["dai"], x["tu"]
-        changed = [x, y]
-    elif o.lenh == "them":
-        if o.luc.startswith("den:") and not o.dai:
-            die("chưa có số phút, dùng hoi")
-        if o.luc.startswith("sau:"):
-            e = find(items, o.luc[4:])
-            tu = e["tu"] + e["dai"]
-        elif o.luc.startswith("den:"):
-            tu = day(o.ngay) * DAY + clock(o.luc[4:]) - number(o.dai)
-            if tu < day(o.ngay) * DAY:  # "đến 0:00": nửa đêm cuối ngày, không phải đầu ngày
-                tu += DAY
-        else:
-            tu = day(o.ngay) * DAY + clock(o.luc)
-        # den: ở ô thời lượng; giờ kết thúc nhỏ hơn giờ bắt đầu là sang ngày hôm sau
-        if not o.dai:  # chưa biết dài bao lâu: giờ bắt đầu đã bận thì báo luôn, còn trống thì hỏi
-            ten = o.ten[:1].upper() + o.ten[1:]
-            busy = clash(items, {"tu": tu, "dai": 1})
-            say(cur, items, *(("bao", busy) if busy else ("hoi", f"{ten} trong bao lâu?")))
-            print(f"TỪ CHỐI, tivi đang báo: {busy}" if busy else f"CHƯA THÊM, còn thiếu số phút. Tivi đang hỏi: {ten} trong bao lâu?"), print(show(items))
-            return
-        dai = (clock(o.dai[4:]) - tu) % DAY if o.dai.startswith("den:") else number(o.dai)
-        used = [e["mau"] for e in items if e["tu"] // DAY == tu // DAY]
-        ids = {int(e["id"]) for e in items + json.loads(cur.get("truoc", "[]"))}
-        items.append({"id": str(max(ids, default=0) + 1), "ten": o.ten[:1].upper() + o.ten[1:], "tu": tu, "dai": dai,
-                      "mau": min(range(5), key=used.count)})
-        changed = [items[-1]]
+        changed = swap(items, o)
+    elif o.lenh == "doi":
+        changed = change(items, o)
     else:
-        e = find(items, o.ten_cu)
-        if not (o.luc or o.dai or o.ngay or o.ten):
-            die("chưa nói đổi gì: --luc, --dai, --ngay hoặc --ten")
-        if o.ngay:
-            e["tu"] = day(o.ngay) * DAY + e["tu"] % DAY
-        if o.luc:
-            e["tu"] = number(o.luc, e["tu"]) if o.luc[0] in "+-" else e["tu"] // DAY * DAY + clock(o.luc)
-        if o.dai:
-            e["dai"] = number(o.dai, e["dai"])
-        if o.ten:
-            e["ten"] = o.ten
-        if o.luc or o.dai or o.ngay:
-            changed = [e]
-    if any(not 1 <= e["dai"] <= DAY for e in items):
+        changed = [add(items, o, {int(e["id"]) for e in items + json.loads(undo)})]
+    ask = o.lenh == "them" and not o.dai
+    if not ask and any(not 1 <= e["dai"] <= DAY for e in items):
         die("thời lượng phải từ 1 phút đến 24 tiếng")
-    busy = next(filter(None, (clash(items, e) for e in changed)), "")
+    busy = next(filter(None, (clash(items, {**e, "dai": e["dai"] or 1}) for e in changed)), "")
     if busy:
-        items = json.loads(before)
-        say(cur, items, "bao", busy)
-        print("TỪ CHỐI, tivi đang báo:", busy), print(show(items))
-        return
+        return tell(f"TỪ CHỐI, tivi đang báo: {busy}", "bao", busy)
+    if ask:
+        cau = f"{changed[0]['ten']} trong bao lâu?"
+        return tell(f"CHƯA THÊM, còn thiếu số phút. Tivi đang hỏi: {cau}", "hoi", cau)
     if o.lenh != "hoantac":
         items = [e for e in items if e["tu"] > NOW - 7 * DAY]  # bỏ việc cũ hơn 7 ngày
-    call("PUT", {"d": json.dumps(items, ensure_ascii=False), "truoc": before, "at": {".sv": "timestamp"}})
-    print("XONG"), print(show(items))
+    finish("XONG", items, before)
 
 
 main()
