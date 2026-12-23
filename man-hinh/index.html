@@ -119,7 +119,8 @@ canvas:active{cursor:grabbing}
     const segs = events.map(e => ({e, ...seg(e, now)})); if (segs.some(q => q.busy)) busy = true;
     const on = segs.filter(q => q.show);
 
-    // Mỗi phút một chấm ở mọi mức thu phóng, giữa hai chấm luôn có khe để đếm được
+    // Mỗi phút một chấm ở mọi mức thu phóng, giữa hai chấm luôn có khe để đếm được.
+    // Chấm nằm giữa phút của nó, nên vạch của một thời điểm chỉ vào khe giữa hai chấm
     const big = Math.min(1.25, .4 * W / span / u);
     for (let m = Math.floor(mid - span / 2) - 1; m <= mid + span / 2 + 1; m++) {
       const x = X(m), f = fade(x), hour = mod(m, 60) === 0; if (!f) continue;
@@ -130,14 +131,14 @@ canvas:active{cursor:grabbing}
       }
       const c = v ? blend(INK3, blend(rgb(q.e.color[0]), rgb(q.e.color[1]), (m - q.e.from) / q.e.len), v) : INK3;
       g.globalAlpha = f * mix(.3, 1, v); g.fillStyle = 'rgb(' + c + ')';
-      g.beginPath(); g.arc(x, Y, mix(.4, big, v) * u, 0, 2 * Math.PI); g.fill();
-      if (!hour && mod(m, 5) === 0) { // mỗi 5 phút: vạch ngắn và số phút, cùng màu chấm
-        g.fillRect(x - .15 * u, Y + 2.6 * u, .3 * u, 1.6 * u);
-        g.globalAlpha = f * mix(.55, 1, v); g.textAlign = 'center'; font(600, 3.6 * u); g.fillText(mod(m, 60), x, Y + 8 * u);
+      g.beginPath(); g.arc(X(m + .5), Y, mix(.4, big, v) * u, 0, 2 * Math.PI); g.fill();
+      if (!hour && mod(m, 5) === 0) { // mỗi 5 phút: vạch ngắn và số phút, cùng màu chấm; các khoảng hở theo chiều dọc đều là 1,6u
+        g.fillRect(x - .15 * u, Y + 2.6 * u, .3 * u, 1.8 * u);
+        g.globalAlpha = f * mix(.55, 1, v); g.textAlign = 'center'; font(600, 3.6 * u); g.fillText(mod(m, 60), x, Y + 8.6 * u);
       }
       if (hour) {
-        g.fillRect(x - .2 * u, Y + 2.6 * u, .4 * u, 7.4 * u); // nét từ chấm xuống số giờ, cùng màu chấm, không chạm chấm
-        g.globalAlpha = f; g.fillStyle = INK; g.textAlign = 'center'; font(700, 9 * u); g.fillText((mod(m / 60, 12) || 12) + ':00', x, Y + 18 * u);
+        g.fillRect(x - .2 * u, Y + 2.6 * u, .4 * u, 7.6 * u); // nét từ chấm xuống số giờ, cùng màu chấm, không chạm chấm
+        g.globalAlpha = f; g.fillStyle = INK; g.textAlign = 'center'; font(700, 9 * u); g.fillText((mod(m / 60, 12) || 12) + ':00', x, Y + 18.2 * u);
         if (mod(m, DAY) === 0) { font(500, 3.6 * u); g.fillText(dayText(m), x, Y + 24 * u); }
       }
     }
@@ -152,16 +153,16 @@ canvas:active{cursor:grabbing}
     // Tên hoạt động, xét từ phải sang trái: hơi chật thì thu nhỏ, chật quá thì lên hàng trên
     const rows = []; g.textAlign = 'left';
     for (const {e, a, b, text} of on.sort((p, q) => q.a - p.a)) {
-      const x0 = X(a) - 1.05 * u, x1 = X(b); if (x1 < 0 || x0 > W || !text) continue;
+      const x0 = X(a + .5) - big * u, x1 = X(b); if (x1 < 0 || x0 > W || !text) continue;
       let z = 9 * u; font(700, z); let w = g.measureText(e.title).width;
       if (w > W - 10 * u) { z *= (W - 10 * u) / w; w = W - 10 * u; }
       const left = Math.max(5 * u, Math.min(x0, W - w - 5 * u));
       let row = 0; while (rows[row] - left - 3 * u < w * .7) row++;
       const room = rows[row] - left - 3 * u; if (room < w) { z *= room / w; }
       rows[row] = left; font(700, z);
-      g.fillStyle = e.color[0]; const y = Y - 9 * u - row * 11.7 * u;
+      g.fillStyle = e.color[0]; const y = Y - 8.2 * u - row * 11.7 * u;
       if (row && x0 < Math.min(...rows.slice(0, row))) { // tên ở hàng trên có nét nối xuống chấm; tên bên trái không được đè lên nét đó
-        g.globalAlpha = text; g.fillRect(x0 + .3 * u, y + 2 * u, .3 * u, Y - y - 4.5 * u);
+        g.globalAlpha = text; g.fillRect(x0 + .3 * u, y + 2 * u, .3 * u, Y - y - 4.6 * u);
         for (let r = 0; r < row; r++) rows[r] = x0;
       }
       write(e.title, left, y, text);
@@ -180,7 +181,7 @@ canvas:active{cursor:grabbing}
     if (Math.floor(mid / DAY) !== Math.floor(nowMin() / DAY)) { font(500, 4.4 * u); g.fillText(dayText(mid), 5 * u, 10 * u); }
 
     // Giờ hiện tại: gạch nhỏ trên hàng chấm (bên dưới là nét nối của giờ)
-    g.beginPath(); g.roundRect(X(nowMin()) - .35 * u, Y - 5.4 * u, .7 * u, 3.2 * u, .35 * u); g.fill();
+    g.beginPath(); g.roundRect(X(nowMin()) - .35 * u, Y - 5.8 * u, .7 * u, 3.2 * u, .35 * u); g.fill();
     if (busy) redraw();
   }
 
