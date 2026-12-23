@@ -13,6 +13,9 @@
   lich.py xoahet
   lich.py hoantac                                  bỏ lần sửa gần nhất
   lich.py hoi "Học tiếng Anh từ mấy giờ?"          hiện câu hỏi trên tivi, lịch giữ nguyên; lệnh sửa kế tiếp tự xoá câu hỏi
+  lich.py nhin gan|xa|cangay|baygio                phóng to, thu nhỏ, xem cả ngày, về giờ hiện tại
+  lich.py nhin 18:00 21:00 [--ngay mai]            xem một khoảng giờ
+  lich.py nhin "đọc sách"                          xem một hoạt động
   lich.py hoi ""                                   bỏ câu hỏi
 
 Hai hoạt động không được trùng giờ: lệnh gây trùng bị từ chối, lịch giữ nguyên, tivi tự hiện thông báo.
@@ -95,7 +98,7 @@ def hm(m):
 
 
 def say(cur, items, key, text):
-    """Hiện một câu trên tivi, lịch và lần hoàn tác giữ nguyên. key: hoi (chờ trả lời) hoặc bao (thông báo, tự ẩn)."""
+    """Hiện một câu trên tivi, lịch và lần hoàn tác giữ nguyên. key: hoi (chờ trả lời), bao (thông báo, tự ẩn) hoặc nhin (đổi chỗ xem)."""
     d = {"viec": items, key: text} if text else items
     call("PUT", {"d": json.dumps(d, ensure_ascii=False), "truoc": cur.get("truoc", "[]"), "at": {".sv": "timestamp"}})
 
@@ -136,6 +139,8 @@ def main():
     a.add_argument("mot"), a.add_argument("hai")
     sub.add_parser("bot").add_argument("ten")
     sub.add_parser("hoi").add_argument("cau")
+    a = sub.add_parser("nhin")
+    a.add_argument("cho"), a.add_argument("den", nargs="?"), a.add_argument("--ngay")
     # "--luc -10": argparse coi -10 là tên tuỳ chọn, nên nối bằng dấu bằng
     argv = re.sub(r"(--luc|--dai)\0(?=[+-]?\d)", r"\1=", "\0".join(sys.argv[1:])).split("\0")
     o = p.parse_args(argv)
@@ -153,6 +158,17 @@ def main():
     if o.lenh == "hoi":
         say(cur, items, "hoi", o.cau.strip())
         print("ĐANG HỎI TRÊN TIVI" if o.cau.strip() else "ĐÃ BỎ CÂU HỎI"), print(show(items))
+        return
+    if o.lenh == "nhin":
+        to = o.cho
+        if o.den:
+            tu = day(o.ngay) * DAY + clock(o.cho)
+            to = [tu, tu + ((clock(o.den) - tu) % DAY or DAY)]
+        elif to not in ("gan", "xa", "cangay", "baygio"):
+            e = find(items, to)
+            to = [e["tu"], e["tu"] + e["dai"]]
+        say(cur, items, "nhin", to)
+        print("XONG"), print(show(items))
         return
     changed = []
     if o.lenh == "hoantac":

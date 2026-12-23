@@ -41,6 +41,8 @@ canvas:active{cursor:grabbing}
   let W = 0, H = 0, u = 1;    // u = 1/100 cạnh ngắn, đơn vị đo mọi thứ
   let mid = nowMin();      // phút ở giữa màn hình
   let span = 70;           // số phút nhìn thấy theo chiều ngang
+  const NEAREST = 45, FARTHEST = 120;   // giới hạn phóng to, thu nhỏ (phút nhìn thấy); xa nhất vẫn đếm được từng chấm
+  let near = 70;           // mức gần thường dùng: mỗi phút một chấm
   let events = [];         // {title, from, len, color, born, wait, old, gone}
   let move = null, queued = false;
   let ask = {text: '', t: -1e6, on: false};   // câu hỏi đang hiện
@@ -50,7 +52,7 @@ canvas:active{cursor:grabbing}
     W = innerWidth; H = innerHeight;
     cv.width = W * r; cv.height = H * r;
     g.setTransform(r, 0, 0, r, 0, 0);
-    u = Math.min(H, W * .62) / 100; span = W / (2.5 * u);
+    u = Math.min(H, W * .62) / 100; near = W / (2.5 * u);
     draw();
   }
   const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
@@ -77,19 +79,36 @@ canvas:active{cursor:grabbing}
     if (e.gone) { const q = clamp((now - e.gone - 300) / 1000); a = mix(a, b, ease(q)); ea = bump(q); busy = true; }
     return {a, b, ea, eb, busy, show: p > 0, text: clamp((p - .35) * 1.6) * (e.gone ? 1 - clamp((now - e.gone) / 350) : 1)};
   }
-  function goTo(m){
-    if (calm) { mid = m; move = null; redraw(); return; }
-    move = {a: mid, b: m, t: performance.now()}; redraw();
+  const limit = s => Math.max(NEAREST, Math.min(FARTHEST, s));
+  // then: chỗ trôi chậm tới sau khi đến nơi (xem một khoảng dài hơn màn hình)
+  function goTo(m, s, then){
+    s = limit(s);
+    if (calm) { mid = m; span = s; move = null; redraw(); return; }
+    move = {a: mid, b: m, sa: span, sb: s, t: performance.now(), ms: 1700, then}; redraw();
+  }
+  const fit = (a, b) => [(a + b) / 2, Math.max(near, (b - a) / .7)];   // chừa 15% mỗi bên
+  // Nhìn bao quát: từ bây giờ đến hết hoạt động cuối trong ngày
+  function home(){
+    const n = nowMin(), end = (Math.floor(n / DAY) + 1) * DAY, rest = events.filter(e => !e.gone && e.from + e.len > n && e.from < end);
+    if (!rest.length) return [n, near];
+    const a = Math.min(n, ...rest.map(e => e.from)), [m, s] = fit(a, Math.max(...rest.map(e => e.from + e.len)));
+    return s > FARTHEST ? [n + FARTHEST * .35, FARTHEST] : [m, s];
   }
 
   function draw(){
     const now = performance.now();
     if (move) {
-      const t = Math.min(1, (now - move.t) / 1700);
-      mid = move.a + (move.b - move.a) * ease(t);
-      if (t === 1) move = null;
+      const t = Math.min(1, (now - move.t) / move.ms);
+      mid = mix(move.a, move.b, ease(t)); span = Math.exp(mix(Math.log(move.sa), Math.log(move.sb), ease(t)));
+      if (t === 1) {
+        const to = move.then; move = null;
+        if (to != null) { // 2 tiếng trôi trong 10 giây; chưa về chỗ cũ trước khi trôi xong
+          move = {a: mid, b: to, sa: span, sb: span, t: now, ms: Math.abs(to - mid) / FARTHEST * 10000};
+          until = Math.max(until, now + move.ms + 5000);
+        }
+      }
     }
-    const X = m => W / 2 + (m - mid) * 2.5 * u, aq = clamp((now - ask.t) / 700),
+    const X = m => W / 2 + (m - mid) * W / span, aq = clamp((now - ask.t) / 700),
       al = calm ? +ask.on : ask.on ? ease(aq) : 1 - ease(aq), Y = Math.round(H * mix(.52, .68, al)); // có câu hỏi thì đường thẳng lùi xuống
     const font = (w, z) => { g.font = w + ' ' + z + 'px "Plus Jakarta Sans", system-ui, sans-serif'; };
     const fade = x => clamp(Math.min(x, W - x) / (W * .12));   // mờ dần về hai mép màn hình
@@ -100,15 +119,18 @@ canvas:active{cursor:grabbing}
     const segs = events.map(e => ({e, ...seg(e, now)})); if (segs.some(q => q.busy)) busy = true;
     const on = segs.filter(q => q.show);
 
-    // Mỗi phút một chấm; 30 phút được tô là 30 chấm. Mép đang chạy thì đổi màu dần qua vài chấm.
-    const first = Math.floor(mid - span / 2) - 2, last = Math.ceil(mid + span / 2) + 2;
-    for (let m = first; m <= last; m++) {
+    // Mỗi phút một chấm ở mọi mức thu phóng, giữa hai chấm luôn có khe để đếm được
+    const big = Math.min(1.25, .4 * W / span / u);
+    for (let m = Math.floor(mid - span / 2) - 1; m <= mid + span / 2 + 1; m++) {
       const x = X(m), f = fade(x), hour = mod(m, 60) === 0; if (!f) continue;
       let v = 0, q = null;
-      for (const s of on) { const n = Math.min(clamp((m - s.a) / (.01 + 5 * s.ea) + 1), clamp((s.b - 1 - m) / (.01 + 5 * s.eb) + 1)); if (n > v) { v = n; q = s; } }
+      for (const s of on) { // mép đang chạy đổi màu dần qua vài chấm
+        const n = Math.min(clamp((m - s.a) / (.01 + 5 * s.ea) + 1), clamp((s.b - 1 - m) / (.01 + 5 * s.eb) + 1));
+        if (n > v) { v = n; q = s; }
+      }
       const c = v ? blend(INK3, blend(rgb(q.e.color[0]), rgb(q.e.color[1]), (m - q.e.from) / q.e.len), v) : INK3;
       g.globalAlpha = f * mix(hour ? 1 : .3, 1, v); g.fillStyle = 'rgb(' + c + ')';
-      g.beginPath(); g.arc(x, Y, (hour ? 1.05 : mix(.4, 1.05, v)) * u, 0, 2 * Math.PI); g.fill();
+      g.beginPath(); g.arc(x, Y, (hour ? big : mix(.4, big, v)) * u, 0, 2 * Math.PI); g.fill();
       if (hour) {
         g.fillRect(x - .2 * u, Y, .4 * u, 8.2 * u); // nét nối chấm với số giờ, cùng màu chấm
         g.globalAlpha = f; g.fillStyle = INK; g.textAlign = 'center'; font(700, 9 * u); g.fillText(mod(m, DAY) / 60 + ':00', x, Y + 16 * u);
@@ -133,7 +155,12 @@ canvas:active{cursor:grabbing}
       let row = 0; while (rows[row] - left - 3 * u < w * .7) row++;
       const room = rows[row] - left - 3 * u; if (room < w) { z *= room / w; }
       rows[row] = left; font(700, z);
-      g.fillStyle = e.color[0]; write(e.title, left, Y - (9 + 12 * row) * u, text);
+      g.fillStyle = e.color[0]; const y = Y - 9 * u - row * 11.7 * u;
+      if (row && x0 < Math.min(...rows.slice(0, row))) { // tên ở hàng trên có nét nối xuống chấm; tên bên trái không được đè lên nét đó
+        g.globalAlpha = text; g.fillRect(x0 + .3 * u, y + 2 * u, .3 * u, Y - y - 4.5 * u);
+        for (let r = 0; r < row; r++) rows[r] = x0;
+      }
+      write(e.title, left, y, text);
     }
     g.fillStyle = INK;
 
@@ -181,7 +208,11 @@ canvas:active{cursor:grabbing}
         if (e.from !== n.tu || e.len !== n.dai) { const q = seg(e, t); e.old = {a: q.a, b: q.b, t}; e.from = n.tu; e.len = n.dai; focus = e; }
       }
     }
-    if (loaded && focus) { touch(); goTo(focus.from + focus.len / 2); }
+    if (!loaded) [mid, span] = home().map((v, i) => i ? limit(v) : v);
+    else if (focus) { // phóng gần vào chỗ vừa sửa, rồi lùi ra nhìn cả ngày; việc của ngày khác thì để lâu hơn
+      goTo(...fit(focus.from, focus.from + focus.len));
+      until = t + (Math.floor(focus.from / DAY) === Math.floor(nowMin() / DAY) ? 8000 : 20000);
+    }
     loaded = true; redraw();
   }
 
@@ -194,13 +225,28 @@ canvas:active{cursor:grabbing}
     ask = {text: text || ask.text, t: performance.now(), on: !!text}; redraw();
   }
 
-  // Không ai chạm vào trong 2 phút thì về giờ hiện tại và đi theo giờ hiện tại.
-  let last = -Infinity;
-  function touch(){ last = performance.now(); }
+  // Hết giờ xem riêng (2 phút sau khi chạm hoặc nói "xem...") thì về nhìn bao quát và đi theo giờ hiện tại.
+  let until = 0;
+  function touch(){ until = performance.now() + 120000; }
   setInterval(() => {
-    if (performance.now() - last < 120000 || move) return;
-    const n = nowMin(); if (Math.abs(n - mid) > 1) goTo(n); else { mid = n; redraw(); }
-  }, 5000);
+    if (performance.now() < until || move || !loaded) return;
+    const [m, s] = home(), sp = limit(s);
+    if (Math.abs(m - mid) > span / 100 || Math.abs(sp - span) > span / 50) goTo(m, sp); else { mid = m; span = sp; redraw(); }
+  }, 1000);
+
+  // Lệnh nói "phóng to", "xem cả ngày", "xem buổi tối": v là gan, xa, cangay, baygio hoặc [từ phút, đến phút]
+  function view(v){
+    const m = move ? move.b : mid, s = move ? move.sb : span; touch();
+    if (v === 'gan' || v === 'xa') return goTo(m, v === 'gan' ? s / 1.5 : s * 1.5);
+    if (v === 'baygio') return goTo(nowMin(), near);
+    if (v === 'cangay') {
+      const d = Math.floor(nowMin() / DAY) * DAY, day = events.filter(e => !e.gone && e.from >= d && e.from < d + DAY);
+      if (!day.length) return goTo(nowMin(), FARTHEST);
+      v = [Math.min(...day.map(e => e.from)), Math.max(...day.map(e => e.from + e.len))];
+    }
+    const [c, w] = fit(v[0], v[1]), edge = FARTHEST * .35;
+    if (w > FARTHEST) goTo(v[0] + edge, FARTHEST, v[1] - edge); else goTo(c, w); // dài hơn 2 tiếng thì trôi từ đầu đến cuối
+  }
 
   const fail = m => { $('err').textContent = m; };
   if (typeof firebase === 'undefined') fail('Không tải được Firebase, kiểm tra mạng');
@@ -216,7 +262,8 @@ canvas:active{cursor:grabbing}
     db.ref('manhinh/' + ma).on('value', s => {
       const v = s.val(); fail(''); $('ma').hidden = !!v; // chưa có lịch: hiện mã để nhập vào session
       try { const d = v ? JSON.parse(v.d) : []; const old = !loaded && v && Date.now() - v.at > 120000; // vừa mở trang: bỏ câu đã cũ
-        apply(d.viec || d); question(old ? '' : d.hoi || d.bao || '', d.hoi ? 120000 : 10000); } catch (x) { fail('Lịch bị lỗi: ' + x.message); }
+        apply(d.viec || d); question(old ? '' : d.hoi || d.bao || '', d.hoi ? 120000 : 10000);
+        if (d.nhin && !old) view(d.nhin); } catch (x) { fail('Lịch bị lỗi: ' + x.message); }
     }, x => { $('ma').hidden = false; fail('Firebase từ chối: ' + (x.code || x.message)); });
     let off = 0;
     db.ref('.info/connected').on('value', s => {
