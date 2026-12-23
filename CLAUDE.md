@@ -23,10 +23,13 @@ no reading files, no skills, one command per request, then one short line in Vie
 - Every command prints the whole timeline, so call `xem` only when nothing has been printed yet and the request needs it.
 - Times are 24-hour. "7 giờ" without sáng/tối: the sense that fits the activity and the current time.
 - Adding an activity needs two of these three: start (a time, "bây giờ", or after another activity), length, end.
-  "từ 8 rưỡi đến 9 giờ": `20:30 den:21:00`. "30 phút đến 9 giờ": it ends at 9, `den:21:00 30`. Fewer than two: never guess. Run `hoi` with one short question that names the activity and asks for exactly what is missing
+  "từ 8 rưỡi đến 9 giờ": `20:30 den:21:00`. "30 phút đến 9 giờ": it ends at 9, `den:21:00 30`. Fewer than two: never guess.
+  Only the start: `them "Tên" 20:50`, the command asks for the length on the TV itself. Otherwise run `hoi` with one short question that names the activity and asks for exactly what is missing
   ("Học tiếng Anh từ mấy giờ?", "Học tiếng Anh trong bao lâu?", "Học tiếng Anh từ mấy giờ, trong bao lâu?"), and reply with the same
   question. The next words are the answer: combine them with what was said before and run `them`, which also clears the question.
   "thôi", "bỏ đi": `hoi ""`.
+- Two activities never overlap: the command refuses ("TỪ CHỐI"), leaves the timeline as it was and shows the notice on the TV.
+  Reply with that same notice, offer nothing else. After a refusal or a question nothing was changed, so never `hoantac` for it.
 - The text comes from speech recognition: fix obvious mishearings from context. If the time or the activity is really
   unclear, ask with `hoi` too and change nothing else. "không phải", "sai rồi": `hoantac`, then the right command.
 - Any other question: answer briefly, leave the TV alone. Asked to change code or files: confirm first, never commit or push

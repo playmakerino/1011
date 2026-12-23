@@ -6,6 +6,7 @@
   lich.py them "Học tiếng Anh" 8:30 den:9:00       từ 8 rưỡi đến 9 giờ
   lich.py them "Học tiếng Anh" den:9:00 30         30 phút, xong lúc 9 giờ
   lich.py them "Đọc sách" sau:"ăn cơm" 20         bắt đầu ngay khi hoạt động kia xong
+  lich.py them "Đọc sách" 8:50                     thiếu số phút: tự hỏi trên tivi, chưa thêm
   lich.py doi "học tiếng Anh" [--luc 8:00|+15|-10] [--dai 45|+15|-10] [--ngay mai] [--ten "Tên mới"]
   lich.py doicho "học tiếng Anh" "đọc sách"        đổi chỗ hai hoạt động
   lich.py bot "đọc sách"
@@ -14,6 +15,7 @@
   lich.py hoi "Học tiếng Anh từ mấy giờ?"          hiện câu hỏi trên tivi, lịch giữ nguyên; lệnh sửa kế tiếp tự xoá câu hỏi
   lich.py hoi ""                                   bỏ câu hỏi
 
+Hai hoạt động không được trùng giờ: lệnh gây trùng bị từ chối, lịch giữ nguyên, tivi tự hiện thông báo.
 Giờ kiểu 24 giờ, thời lượng tính bằng phút. Tên không cần đúng dấu; trùng tên thì dùng mã #id trong lịch.
 Biến môi trường TV_MA là mã 12 ký tự hiện trên tivi."""
 import argparse, datetime, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
@@ -92,6 +94,22 @@ def hm(m):
     return f"{m % DAY // 60}:{m % 60:02d}"
 
 
+def say(cur, items, key, text):
+    """Hiện một câu trên tivi, lịch và lần hoàn tác giữ nguyên. key: hoi (chờ trả lời) hoặc bao (thông báo, tự ẩn)."""
+    d = {"viec": items, key: text} if text else items
+    call("PUT", {"d": json.dumps(d, ensure_ascii=False), "truoc": cur.get("truoc", "[]"), "at": {".sv": "timestamp"}})
+
+
+def clash(items, e):
+    """Câu báo nếu e trùng giờ với một hoạt động khác."""
+    hit = [o for o in items if o is not e and o["tu"] < e["tu"] + e["dai"] and e["tu"] < o["tu"] + o["dai"]]
+    if not hit:
+        return ""
+    o = min(hit, key=lambda o: o["tu"])
+    m = max(o["tu"], e["tu"])
+    return f"{m % DAY // 60} giờ{f' {m % 60}' if m % 60 else ''} đang {o['ten'][:1].lower() + o['ten'][1:]} rồi"
+
+
 def show(items):
     out = []
     for e in sorted(items, key=lambda e: e["tu"]):
@@ -109,7 +127,7 @@ def main():
     for n in ("xem", "xoahet", "hoantac"):
         sub.add_parser(n)
     a = sub.add_parser("them")
-    a.add_argument("ten"), a.add_argument("luc"), a.add_argument("dai"), a.add_argument("--ngay")
+    a.add_argument("ten"), a.add_argument("luc"), a.add_argument("dai", nargs="?"), a.add_argument("--ngay")
     a = sub.add_parser("doi")
     a.add_argument("ten_cu")
     for o in ("--luc", "--dai", "--ngay", "--ten"):
@@ -125,7 +143,7 @@ def main():
     cur = call() or {}
     # d là danh sách hoạt động, hoặc {"viec": danh sách, "hoi": câu hỏi} khi đang hỏi trên tivi
     d = json.loads(cur.get("d", "[]"))
-    items, asked = (d["viec"], d["hoi"]) if isinstance(d, dict) else (d, "")
+    items, asked = (d["viec"], d.get("hoi", "")) if isinstance(d, dict) else (d, "")
     before = json.dumps(items, ensure_ascii=False)
     if o.lenh == "xem":
         print("Bây giờ", hm(NOW)), print(show(items))
@@ -133,10 +151,10 @@ def main():
             print("Đang hỏi trên tivi:", asked)
         return
     if o.lenh == "hoi":
-        new = {"viec": items, "hoi": o.cau.strip()} if o.cau.strip() else items
-        call("PUT", {"d": json.dumps(new, ensure_ascii=False), "truoc": cur.get("truoc", "[]"), "at": {".sv": "timestamp"}})
+        say(cur, items, "hoi", o.cau.strip())
         print("ĐANG HỎI TRÊN TIVI" if o.cau.strip() else "ĐÃ BỎ CÂU HỎI"), print(show(items))
         return
+    changed = []
     if o.lenh == "hoantac":
         if "truoc" not in cur:
             die("không có gì để hoàn tác")
@@ -150,7 +168,10 @@ def main():
         x, y = sorted((x, y), key=lambda e: e["tu"])
         # việc sau lên đầu, việc trước kết thúc ở chỗ việc sau từng kết thúc: dài ngắn khác nhau cũng không đè lên nhau
         x["tu"], y["tu"] = y["tu"] + y["dai"] - x["dai"], x["tu"]
+        changed = [x, y]
     elif o.lenh == "them":
+        if o.luc.startswith("den:") and not o.dai:
+            die("chưa có số phút, dùng hoi")
         if o.luc.startswith("sau:"):
             e = find(items, o.luc[4:])
             tu = e["tu"] + e["dai"]
@@ -161,11 +182,18 @@ def main():
         else:
             tu = day(o.ngay) * DAY + clock(o.luc)
         # den: ở ô thời lượng; giờ kết thúc nhỏ hơn giờ bắt đầu là sang ngày hôm sau
+        if not o.dai:  # chưa biết dài bao lâu: giờ bắt đầu đã bận thì báo luôn, còn trống thì hỏi
+            ten = o.ten[:1].upper() + o.ten[1:]
+            busy = clash(items, {"tu": tu, "dai": 1})
+            say(cur, items, *(("bao", busy) if busy else ("hoi", f"{ten} trong bao lâu?")))
+            print(f"TỪ CHỐI, tivi đang báo: {busy}" if busy else f"ĐANG HỎI TRÊN TIVI: {ten} trong bao lâu?"), print(show(items))
+            return
         dai = (clock(o.dai[4:]) - tu) % DAY if o.dai.startswith("den:") else number(o.dai)
         used = [e["mau"] for e in items if e["tu"] // DAY == tu // DAY]
         ids = {int(e["id"]) for e in items + json.loads(cur.get("truoc", "[]"))}
         items.append({"id": str(max(ids, default=0) + 1), "ten": o.ten[:1].upper() + o.ten[1:], "tu": tu, "dai": dai,
                       "mau": min(range(5), key=used.count)})
+        changed = [items[-1]]
     else:
         e = find(items, o.ten_cu)
         if not (o.luc or o.dai or o.ngay or o.ten):
@@ -178,8 +206,16 @@ def main():
             e["dai"] = number(o.dai, e["dai"])
         if o.ten:
             e["ten"] = o.ten
+        if o.luc or o.dai or o.ngay:
+            changed = [e]
     if any(not 1 <= e["dai"] <= DAY for e in items):
         die("thời lượng phải từ 1 phút đến 24 tiếng")
+    busy = next(filter(None, (clash(items, e) for e in changed)), "")
+    if busy:
+        items = json.loads(before)
+        say(cur, items, "bao", busy)
+        print("TỪ CHỐI, tivi đang báo:", busy), print(show(items))
+        return
     if o.lenh != "hoantac":
         items = [e for e in items if e["tu"] > NOW - 7 * DAY]  # bỏ việc cũ hơn 7 ngày
     call("PUT", {"d": json.dumps(items, ensure_ascii=False), "truoc": before, "at": {".sv": "timestamp"}})

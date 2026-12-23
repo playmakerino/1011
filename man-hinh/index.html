@@ -185,11 +185,11 @@ canvas:active{cursor:grabbing}
     loaded = true; redraw();
   }
 
-  // Câu hỏi tự ẩn sau 2 phút nếu không ai trả lời
+  // Câu hỏi tự ẩn sau 2 phút nếu không ai trả lời, thông báo sau 10 giây
   let hide = 0;
-  function question(text, age){
-    clearTimeout(hide); if (age > 120000) text = '';
-    if (text) hide = setTimeout(question, 120000 - Math.max(0, age), '', 0);
+  function question(text, ms){
+    clearTimeout(hide);
+    if (text) hide = setTimeout(question, ms, '');
     if (text ? ask.on && ask.text === text : !ask.on) return;
     ask = {text: text || ask.text, t: performance.now(), on: !!text}; redraw();
   }
@@ -215,7 +215,8 @@ canvas:active{cursor:grabbing}
     const db = firebase.database();
     db.ref('manhinh/' + ma).on('value', s => {
       const v = s.val(); fail(''); $('ma').hidden = !!v; // chưa có lịch: hiện mã để nhập vào session
-      try { const d = v ? JSON.parse(v.d) : []; apply(d.viec || d); question(d.hoi || '', v ? Date.now() - v.at : 0); } catch (x) { fail('Lịch bị lỗi: ' + x.message); }
+      try { const d = v ? JSON.parse(v.d) : []; const old = !loaded && v && Date.now() - v.at > 120000; // vừa mở trang: bỏ câu đã cũ
+        apply(d.viec || d); question(old ? '' : d.hoi || d.bao || '', d.hoi ? 120000 : 10000); } catch (x) { fail('Lịch bị lỗi: ' + x.message); }
     }, x => { $('ma').hidden = false; fail('Firebase từ chối: ' + (x.code || x.message)); });
     let off = 0;
     db.ref('.info/connected').on('value', s => {
