@@ -7,6 +7,7 @@
   lich.py them "Học tiếng Anh" den:9:00 30         30 phút, xong lúc 9 giờ
   lich.py them "Đọc sách" sau:"ăn cơm" 20         bắt đầu ngay khi hoạt động kia xong
   lich.py them "Đọc sách" 8:50                     thiếu số phút: tự hỏi trên tivi, chưa thêm
+  lich.py them "Đọc sách" "bây giờ" 20            bắt đầu ngay; +15: bắt đầu sau 15 phút nữa
   lich.py doi "học tiếng Anh" [--luc 8:00|+15|-10] [--dai 45|+15|-10] [--ngay mai] [--ten "Tên mới"]
   lich.py doicho "học tiếng Anh" "đọc sách"        đổi chỗ hai hoạt động
   lich.py bot "đọc sách"
@@ -19,7 +20,7 @@
   lich.py hoi ""                                   bỏ câu hỏi
 
 Hai hoạt động không được trùng giờ: lệnh gây trùng bị từ chối, lịch giữ nguyên, tivi tự hiện thông báo.
-Giờ kiểu 24 giờ, thời lượng tính bằng phút. Tên không cần đúng dấu; trùng tên thì dùng mã #id trong lịch.
+Giờ kiểu 24 giờ (hiểu cả "7 giờ rưỡi tối", "8 giờ kém 10"), thời lượng tính bằng phút (hiểu cả "1 tiếng rưỡi"). Tên không cần đúng dấu; trùng tên thì dùng mã #id trong lịch.
 Biến môi trường TV_MA là mã tivi, 6 hoặc 12 ký tự, giống phần sau dấu # trong địa chỉ mở trên tivi."""
 import argparse, datetime, json, os, re, sys, time, unicodedata, urllib.error, urllib.request
 
@@ -71,10 +72,20 @@ def find(items, name):
 
 
 def clock(s):
-    m = re.fullmatch(r"(\d{1,2}):(\d{2})", s)
-    if not m or int(m[1]) > 23 or int(m[2]) > 59:
+    """Phút tính từ 0 giờ: 19:30, 19h30, 7 giờ rưỡi tối, 8 giờ kém 10, bây giờ, +15 (15 phút nữa)."""
+    t = plain(s)
+    m = re.fullmatch(r"(?:bay ?gio|luc nay|ngay)?\s*(?:\+\s*(\d+)(?: phut)?)?", t)
+    if t and m:
+        return NOW - TODAY * DAY + int(m[1] or 0)  # qua nửa đêm thì lớn hơn một ngày, vẫn đúng
+    m = re.fullmatch(r"(\d{1,2}) ?(?::|h|gio)? ?(?:(\d{1,2})(?: phut)?|(ruoi)|kem (\d{1,2})(?: phut)?)? ?(sang|trua|chieu|toi|dem)?", t)
+    if not m or int(m[1]) > 23 or int(m[2] or 0) > 59 or int(m[4] or 0) > 59:
         die(f"giờ \"{s}\" sai, viết kiểu 19:30")
-    return int(m[1]) * 60 + int(m[2])
+    h, part = int(m[1]), m[5]
+    if part in ("chieu", "toi") and h < 12 or part == "trua" and h < 10 or part == "dem" and 6 < h < 12:
+        h += 12
+    elif h == 12 and part in ("sang", "toi", "dem"):
+        h = 0 if part != "toi" else 24
+    return h * 60 + int(m[2] or 0) + (30 if m[3] else 0) - int(m[4] or 0)
 
 
 def day(s):
@@ -89,9 +100,12 @@ def day(s):
 
 
 def number(s, old=None):
-    if not re.fullmatch(r"[+-]?\d+", s) or (old is None and s[0] in "+-"):
+    """Số phút: 30, 30 phút, 1 tiếng rưỡi, nửa tiếng; có dấu + hoặc - thì tính từ old."""
+    m = re.fullmatch(r"([+-]?) ?(?:(\d+)(?: ?phut)?|(?:(\d+)|(nua)) ?(?:tieng|gio|h)(?: ?dong ho)? ?(?:(\d+)(?: ?phut)?|(ruoi))?)", plain(s))
+    if not m or (old is None and m[1]):
         die(f"số phút \"{s}\" sai")
-    return old + int(s) if s[0] in "+-" else int(s)
+    n = int(m[2]) if m[2] else int(m[3] or 0) * 60 + (30 if m[4] else 0) + int(m[5] or 0) + (30 if m[6] else 0)
+    return n if not m[1] else old + n if m[1] == "+" else old - n
 
 
 def hm(m):
@@ -145,6 +159,10 @@ def main():
     # "--luc -10": argparse coi -10 là tên tuỳ chọn, nên nối bằng dấu bằng
     argv = re.sub(r"(--luc|--dai)\0(?=[+-]?\d)", r"\1=", "\0".join(sys.argv[1:])).split("\0")
     o = p.parse_args(argv)
+
+    for k in ("luc", "dai"):  # "đến:9:00" cũng như "den:9:00"
+        if getattr(o, k, None):
+            setattr(o, k, re.sub(r"^(đến|den) ?: ?", "den:", o.__dict__[k], flags=re.I))
 
     cur = call() or {}
     # d là danh sách hoạt động, hoặc {"viec": danh sách, "hoi": câu hỏi} khi đang hỏi trên tivi

@@ -25,6 +25,7 @@ no reading files, no skills, one command per request, then one short line in Vie
   [--dai 45|+15|-10] [--ngay mai] [--ten "Mới"] | doicho "a" "b" | bot "tên" | xoahet | hoantac | hoi "câu hỏi" | nhin gan|xa|cangay|baygio | nhin 18:00 21:00 [--ngay mai] | nhin "tên"`
 - Every command prints the whole timeline, so call `xem` only when nothing has been printed yet and the request needs it.
 - Times in commands are 24-hour; the TV shows 12-hour times (7:00, not 19:00), so say them that way in replies and questions. "7 giờ" without sáng/tối: the sense that fits the activity and the current time.
+- The command knows the current time: "bây giờ" is written `them "Tên" "bây giờ" 30`, "15 phút nữa" is `them "Tên" +15 30`. Never run `date` or any other command to find the time.
 - Adding an activity needs two of these three: start (a time, "bây giờ", or after another activity), length, end.
   "từ 8 rưỡi đến 9 giờ": `20:30 den:21:00`. "30 phút đến 9 giờ": it ends at 9, `den:21:00 30`. Fewer than two: never guess.
   Only the start: `them "Tên" 20:50`, the command asks for the length on the TV itself and adds nothing yet: reply with only that question, never "đã thêm". Otherwise run `hoi` with one short question that names the activity and asks for exactly what is missing
