@@ -151,7 +151,7 @@ canvas:active{cursor:grabbing}
       } };
 
     // Tên hoạt động, xét từ phải sang trái: hơi chật thì thu nhỏ, chật quá thì lên hàng trên
-    const rows = []; g.textAlign = 'left';
+    const rows = []; let right = 0; g.textAlign = 'left'; // right: mép phải của các tên ở hàng dưới cùng
     for (const {e, a, b, text} of on.sort((p, q) => q.a - p.a)) {
       const x0 = X(a + .5) - big * u, x1 = X(b); if (x1 < 0 || x0 > W || !text) continue;
       let z = 9 * u; font(700, z); let w = g.measureText(e.title).width;
@@ -165,7 +165,19 @@ canvas:active{cursor:grabbing}
         g.globalAlpha = text; g.fillRect(x0 + .3 * u, y + 2 * u, .3 * u, Y - y - 4.6 * u);
         for (let r = 0; r < row; r++) rows[r] = x0;
       }
+      if (!row) right = Math.max(right, left + Math.min(w, W));
       write(e.title, left, y, text);
+    }
+
+    // Việc kế tiếp trong ngày còn ở ngoài màn hình thì báo ở mép phải: "8:30 Học tiếng Anh →"
+    const n = nowMin(), next = events.filter(e => !e.gone && e.from > n && e.from < (Math.floor(n / DAY) + 1) * DAY).sort((p, q) => p.from - q.from)[0];
+    if (next && X(n) >= 0 && X(n) <= W && X(next.from) > W) {
+      const time = (mod(Math.floor(next.from / 60), 12) || 12) + ':' + String(mod(next.from, 60)).padStart(2, '0') + ' ';
+      let z = 4.6 * u; font(600, z); let w = g.measureText(time + next.title + ' →').width;
+      if (w > W * .6) { z *= W * .6 / w; w = W * .6; font(600, z); }
+      const x = W - 5 * u - w, y = Y - (x < right + 3 * u ? 19.9 : 8.2) * u; // vướng tên đang có thì lên hàng trên
+      g.globalAlpha = clamp((X(next.from) - W) / (6 * u)); g.fillStyle = INK; g.fillText(time, x, y);
+      g.fillStyle = next.color[0]; g.fillText(next.title + ' →', x + g.measureText(time).width, y); g.globalAlpha = 1;
     }
     g.fillStyle = INK;
 
