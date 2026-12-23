@@ -131,10 +131,14 @@ canvas:active{cursor:grabbing}
       const c = v ? blend(INK3, blend(rgb(q.e.color[0]), rgb(q.e.color[1]), (m - q.e.from) / q.e.len), v) : INK3;
       g.globalAlpha = f * mix(.3, 1, v); g.fillStyle = 'rgb(' + c + ')';
       g.beginPath(); g.arc(x, Y, mix(.4, big, v) * u, 0, 2 * Math.PI); g.fill();
+      if (!hour && mod(m, 5) === 0) { // mỗi 5 phút: vạch ngắn và số phút, cùng màu chấm
+        g.fillRect(x - .15 * u, Y + 2.6 * u, .3 * u, 1.6 * u);
+        g.globalAlpha = f * mix(.55, 1, v); g.textAlign = 'center'; font(600, 3.6 * u); g.fillText(mod(m, 60), x, Y + 8 * u);
+      }
       if (hour) {
-        g.fillRect(x - .2 * u, Y + 2.6 * u, .4 * u, 5.6 * u); // nét từ chấm xuống số giờ, cùng màu chấm, không chạm chấm
-        g.globalAlpha = f; g.fillStyle = INK; g.textAlign = 'center'; font(700, 9 * u); g.fillText((mod(m / 60, 12) || 12) + ':00', x, Y + 16 * u);
-        if (mod(m, DAY) === 0) { font(500, 3.6 * u); g.fillText(dayText(m), x, Y + 22 * u); }
+        g.fillRect(x - .2 * u, Y + 2.6 * u, .4 * u, 7.4 * u); // nét từ chấm xuống số giờ, cùng màu chấm, không chạm chấm
+        g.globalAlpha = f; g.fillStyle = INK; g.textAlign = 'center'; font(700, 9 * u); g.fillText((mod(m / 60, 12) || 12) + ':00', x, Y + 18 * u);
+        if (mod(m, DAY) === 0) { font(500, 3.6 * u); g.fillText(dayText(m), x, Y + 24 * u); }
       }
     }
 
