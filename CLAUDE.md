@@ -13,7 +13,7 @@ WebView app `android/` -> `tv.apk`, `scripts/`), `can-dia/` (balance scale game)
 `?tv` is the read-only view opened by the launcher's Bài tập tile), `tieng-anh/` (English dictation, opened by the launcher's Tiếng Anh tile), `1011-tv/`
 (launcher for the FPT Play box, its own CLAUDE.md). The old root redirects (`tv.html`, `can-dia.html`,
 `dong-ho.html`, `hoc-dong-ho.html`) were removed on 2026-10-27; link to the new places.
-`man-hinh/` and `tre-em/` only redirect to `dong-ho/` and `can-dia/`: the installed launcher and the TV's browser still open them.
+`tre-em/dong-ho.html` only redirects to `dong-ho/`: launcher 2.7 on the box opens it. Delete `tre-em/` once 2.8 is installed.
 
 # TV session
 

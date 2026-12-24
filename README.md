@@ -10,7 +10,7 @@ Trang GitHub Pages: https://playmakerino.github.io/1011/ (mục lục ở `index
 | `fingerstyle/` | Tab guitar fingerstyle | `/1011/fingerstyle/...` |
 | `btvn/` | Bài tập về nhà: một trang, mở thường là trang bố mẹ đăng tin nhắn và ảnh bài mẫu của cô (Firebase `/btvn`), mở với `?tv` là trang con xem trên tivi (ô "Bài tập" của launcher 1011 TV) | `/1011/btvn/` |
 | `tieng-anh/` | Học tiếng Anh bằng cách nghe, chép ra giấy, kiểm tra rồi nói theo từng câu của video YouTube (`index.html`, `engine.js`, bài học ở `lessons/`, thêm bài bằng `tools/make_lesson.py`). Trên tivi mở bằng ô "Tiếng Anh" của launcher 1011 TV | `/1011/tieng-anh/` |
-| `man-hinh/`, `tre-em/` | Địa chỉ cũ, chỉ tự chuyển sang `dong-ho/` và `can-dia/` | |
+| `tre-em/` | Địa chỉ cũ, chỉ tự chuyển sang `dong-ho/`; xoá khi đầu thu đã cài launcher 2.8 | |
 | `1011-tv/` | Launcher 1011 TV cho hộp FPT Play 650 (không phải trang web; xem `1011-tv/README.md`) | |
 
 ## Tự động (`.github/workflows/`)
