@@ -23,10 +23,12 @@ canvas:active{cursor:grabbing}
 <p id="err" role="status"></p>
 <script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-database-compat.js"></script>
+<script src="hinh.js"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
   const cv = $('c'), g = cv.getContext('2d');
+  const HINH = window.HINH || {}, sheet = document.createElement('canvas');
   const MIN = 60000, DAY = 1440;
   const INK = '#23252d';
   const COLORS = [['#ff4f6d','#ff9d5c'],['#4b6bff','#4fc3ff'],['#12b886','#a4de4f'],['#8b5cf6','#e07bff'],['#f08c00','#ffd43b']]; // đầu và cuối đoạn
@@ -186,8 +188,8 @@ canvas:active{cursor:grabbing}
       }
     };
 
-    // Hình (emoji) và tên ở giữa phần đang thấy của mỗi hoạt động. Đang diễn ra: to hơn; đã xong: nhỏ lại, mờ đi.
-    // Hình chỉ nhún lúc mới thêm. Chật thì cả hai nhỏ lại, chật quá thì chỉ còn hình
+    // Hình (bộ vẽ riêng trong hinh.js, việc lạ thì emoji) và tên ở giữa phần đang thấy của mỗi hoạt động. Đang diễn ra: to hơn; đã xong: nhỏ lại, mờ đi.
+    // Hình chỉ chuyển động 5 giây lúc mới thêm. Chật thì cả hai nhỏ lại, chật quá thì chỉ còn hình
     const soon = m => ease(clamp((n - m) * 60)); // từ 0 lên 1 trong một giây kể từ phút m
     let right = 0; const labels = [];            // right: mép phải của nhãn cuối cùng
     for (const {e, a, b, text} of on.sort((p, q) => p.a - q.a)) {
@@ -216,9 +218,19 @@ canvas:active{cursor:grabbing}
       if (!s || z * kw > 2.8 * u) write(e.title, x - w * kw / 2, top - 8.2 * u, text, mix(1, .55, done));
       if (!s) continue;
       const age = calm ? 1e6 : now - e.born - e.wait - 800, t = clamp(age / 550) - 1, pop = age <= 0 ? 0 : 1 + 2.7 * t * t * t + 1.7 * t * t;
-      const hop = clamp((3600 - age) / 1200) * clamp((age - 550) / 200), beat = (age - 550) / 1000 * 2 * Math.PI; if (age < 3600) busy = true;
+      const hop = clamp((5000 - age) / 800) * clamp((age - 550) / 300), beat = (age - 550) / 1000 * 2 * Math.PI; if (age < 5000) busy = true;
       if (!pop) continue;
-      g.save(); g.globalAlpha = (e.gone ? text : 1) * mix(1, .4, done); g.translate(x, top - 16.6 * u); g.scale(pop, pop);
+      const alpha = (e.gone ? text : 1) * mix(1, .4, done), art = HINH[e.icon.replace(/\uFE0F/g, '')], k = s * ks / 100;
+      g.save(); g.globalAlpha = alpha; g.translate(x, top - 16.6 * u); g.scale(pop, pop);
+      if (art && k) {
+        const paint = c => art(c, clamp(age / 5000) * 5, hop, e.color);
+        if (alpha === 1) { g.translate(0, -44 * k); g.scale(k, k); paint(g); }
+        else { // vẽ ra tấm riêng rồi mới làm mờ, để các lớp chồng nhau không lộ ra
+          const z = 140 * k, c = sheet.getContext('2d'), r = cv.width / W; sheet.width = sheet.height = Math.ceil(z * r);
+          c.setTransform(k * r, 0, 0, k * r, z * r / 2, z * r / 2); paint(c); g.drawImage(sheet, 0, 0, z * r, z * r, -z / 2, -44 * k - z / 2, z, z);
+        }
+      }
+      if (art) { g.restore(); continue; }
       g.translate(0, -hop * Math.abs(Math.sin(beat)) * 3 * u); g.rotate(hop * .08 * Math.sin(beat));
       g.font = s * ks * .82 + 'px "Noto Color Emoji", "Segoe UI Emoji", "Apple Color Emoji", sans-serif'; g.textAlign = 'center'; g.fillStyle = INK;
       g.fillText(e.icon, 0, -g.measureText(e.icon).actualBoundingBoxDescent); g.restore();

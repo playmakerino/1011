@@ -30,7 +30,8 @@ DAY = 1440
 NOW = int(time.time() // 60) + 7 * 60  # phút theo giờ Việt Nam, máy đám mây chạy giờ khác
 TODAY = NOW // DAY
 
-# Hình có sẵn: từ hoặc cụm từ trong tên, đủ dấu. Emoji từ năm 2018 trở về trước, tivi cũ mới có
+# Hình có sẵn: từ hoặc cụm từ trong tên, đủ dấu. Trang tivi thay emoji bằng hình vẽ cùng khoá trong hinh.js, thêm ở đây thì
+# vẽ thêm ở đó; chưa vẽ thì tivi hiện emoji. Emoji từ năm 2018 trở về trước, tivi cũ mới có
 PICTURES = {word: icon for icon, words in {
     "🎹": "đánh đàn, tập đàn, học đàn, chơi đàn, đàn, piano", "🎸": "ghi ta, guitar", "🎵": "hát, học hát, nghe nhạc", "💃": "nhảy, múa",
     "📖": "học tiếng anh, tiếng anh", "📚": "đọc sách, đọc truyện, kể chuyện, học", "🔢": "học toán, làm toán, toán",
