@@ -30,20 +30,21 @@ DAY = 1440
 NOW = int(time.time() // 60) + 7 * 60  # phút theo giờ Việt Nam, máy đám mây chạy giờ khác
 TODAY = NOW // DAY
 
-# Hình có sẵn: từ hoặc cụm từ trong tên, đủ dấu. Emoji chỉ là khoá để trang tivi tra hình vẽ trong hinh.js,
-# thêm ở đây thì vẽ thêm ở đó. Việc lạ và việc chỉ vài phút (uống nước, rửa tay...) không có hình
-PICTURES = {word: icon for icon, words in {
-    "🎹": "đánh đàn, tập đàn, học đàn, chơi đàn, đàn, piano", "🎸": "ghi ta, guitar", "🎵": "hát, học hát, nghe nhạc", "💃": "nhảy, múa",
-    "📖": "học tiếng anh, tiếng anh", "📚": "đọc sách, đọc truyện, kể chuyện, học", "🔢": "học toán, làm toán, toán",
-    "📝": "bài tập, làm bài, học bài, tập viết, viết, tiếng việt", "🏫": "đi học, đến trường", "🎨": "vẽ, tô màu, học vẽ",
-    "😴": "ngủ, đi ngủ, ngủ trưa, nghỉ trưa", "": "ngủ dậy", "🛋️": "nghỉ, nghỉ ngơi",
-    "🦷": "đánh răng", "🛁": "tắm, đi tắm, gội đầu",
-    "🍚": "ăn, ăn cơm, ăn trưa, ăn tối", "🍜": "ăn sáng, ăn phở, ăn bún", "🍎": "ăn nhẹ, ăn vặt, ăn hoa quả, ăn trái cây",
-    "🍳": "nấu ăn, nấu cơm", "🍽️": "rửa bát, rửa chén, dọn cơm", "🧹": "dọn dẹp, dọn nhà, dọn phòng, quét nhà, lau nhà", "🎒": "soạn sách, soạn cặp, chuẩn bị đồ",
-    "🧸": "chơi, chơi đồ chơi", "🧩": "xếp hình, lego", "🎮": "chơi game, điện tử", "📺": "xem tivi, xem ti vi, xem phim, xem hoạt hình", "♟️": "cờ, cờ vua, chơi cờ",
-    "🏸": "cầu lông, đánh cầu lông, chơi cầu lông", "⚽": "bóng đá, đá bóng, chơi bóng", "🏀": "bóng rổ", "🏊": "bơi, đi bơi, học bơi",
-    "🚲": "xe đạp, đạp xe", "🏃": "chạy, chạy bộ, thể dục, tập thể dục, thể thao", "🌳": "đi dạo, đi chơi, công viên", "🛒": "đi chợ, đi siêu thị, mua sắm", "📞": "gọi điện",
-}.items() for word in words.split(", ")}
+# Từ trong tên (đủ dấu) và hình của nó, từ đứng trước được chọn trước nên từ chung chung để cuối. Emoji chỉ là khoá
+# để trang tivi tra hình vẽ trong hinh.js: thêm ở đây thì vẽ thêm ở đó. Việc lạ và việc chỉ vài phút thì không có hình
+PICTURES = [(word, icon) for icon, words in (
+    ("", "ngủ dậy"), ("😴", "ngủ, nghỉ trưa"), ("🛋️", "nghỉ"),
+    ("🎹", "đàn, piano"), ("🎸", "ghi ta, guitar"), ("🎵", "hát, nghe nhạc"), ("💃", "nhảy, múa"), ("🎨", "vẽ, tô màu"),
+    ("📖", "tiếng anh"), ("🔢", "toán"), ("📝", "bài tập, làm bài, học bài, viết, tiếng việt"), ("🎒", "soạn sách, soạn cặp, chuẩn bị đồ"),
+    ("🏫", "đi học, đến trường"), ("📚", "đọc sách, đọc truyện, kể chuyện"),
+    ("🦷", "đánh răng"), ("🛁", "tắm, gội đầu"), ("🧹", "dọn dẹp, dọn nhà, dọn phòng, quét nhà, lau nhà"), ("📞", "gọi điện"),
+    ("🍳", "nấu ăn, nấu cơm"), ("🍽️", "rửa bát, rửa chén, dọn cơm"), ("🍜", "ăn sáng, ăn phở, ăn bún"),
+    ("🍎", "ăn nhẹ, ăn vặt, ăn hoa quả, ăn trái cây"),
+    ("🧩", "xếp hình, lego"), ("🎮", "chơi game, điện tử"), ("♟️", "cờ"), ("📺", "xem tivi, xem ti vi, xem phim, xem hoạt hình"),
+    ("🏸", "cầu lông"), ("🏀", "bóng rổ"), ("⚽", "bóng đá, đá bóng, chơi bóng"), ("🏊", "bơi"), ("🚲", "xe đạp, đạp xe"),
+    ("🏃", "chạy, thể dục, thể thao"), ("🌳", "đi dạo, đi chơi, công viên"), ("🛒", "đi chợ, đi siêu thị, mua sắm"),
+    ("🍚", "ăn"), ("🧸", "chơi"), ("📚", "học"),
+) for word in words.split(", ")]
 
 
 def die(msg):
@@ -181,9 +182,9 @@ def options():
 
 
 def picture(name):
-    """Khoá hình theo cụm từ dài nhất của PICTURES có trong tên; việc lạ thì rỗng, tivi chỉ hiện tên."""
+    """Khoá hình theo từ đầu tiên của PICTURES có trong tên; rỗng thì tivi chỉ hiện tên."""
     t = f" {' '.join(unicodedata.normalize('NFC', name.lower()).split())} "
-    return PICTURES.get(max((k for k in PICTURES if f" {k} " in t), key=len, default=""), "")
+    return next((icon for word, icon in PICTURES if f" {word} " in t), "")
 
 
 def add(items, o, used_ids):
