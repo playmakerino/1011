@@ -50,6 +50,8 @@ canvas:active{cursor:grabbing}
     return DAYS[d.getUTCDay()] + ', ' + d.getUTCDate() + '/' + (d.getUTCMonth() + 1); };
 
   const NEAREST = 45, FARTHEST = 120;   // giới hạn phóng to, thu nhỏ (phút nhìn thấy); xa nhất vẫn đếm được từng viên
+  const CLOSE = 60;                     // tự phóng gần cho nhãn khỏi chạm nhau thì gần nhất đến mức này
+  const NAME = 7, ART = 16;             // cỡ tên và cỡ hình (u), mọi hoạt động như nhau
   let W = 0, H = 0, u = 1;    // u = 1/100 cạnh ngắn, đơn vị đo mọi thứ
   let mid = nowMin();         // phút ở giữa màn hình
   let span = 70, near = 70;   // số phút nhìn thấy theo chiều ngang; near là mức gần thường dùng
@@ -106,11 +108,39 @@ canvas:active{cursor:grabbing}
   const fit = (a, b) => [(a + b) / 2, Math.max(near, (b - a) / .7)];   // chừa 15% mỗi bên
   const range = list => [Math.min(...list.map(e => e.from)), Math.max(...list.map(e => e.from + e.len))];
   const today = () => { const d = dayOf(nowMin()); return events.filter(e => !e.gone && e.from < d + DAY && e.from + e.len > d); };
-  // Nhìn bao quát: từ bây giờ đến hết hoạt động cuối trong ngày; không đủ chỗ thì từ bây giờ trở đi
+  const font = (w, z) => { g.font = w + ' ' + z + 'px "Plus Jakarta Sans", system-ui, sans-serif'; };
+
+  // Chỗ của hình và tên khi nhìn quanh phút m, rộng s phút: ở giữa phần đang thấy của hoạt động, không lọt ra ngoài màn hình.
+  // out: 1 là thấy rõ, giảm về 0 khi hoạt động khuất dần ở mép
+  function place(segs, m, s){
+    const X = v => W / 2 + (v - m) * W / s, out = []; font(700, NAME * u);
+    for (const q of [...segs].sort((p, q) => p.a - q.a)) {
+      const l = X(q.a), r = X(q.b), x0 = Math.max(0, l), x1 = Math.min(W, r); if (x1 <= x0) continue;
+      let name = q.e.title; while (name.length > 2 && g.measureText(name).width > W * .6) name = name.replace(/.…?$/u, '…');
+      const w = g.measureText(name).width, pic = q.e.art ? ART * u : 0, half = Math.max(w, pic) / 2 + 3 * u;
+      out.push({...q, name, w, pic, x: Math.max(half, Math.min(W - half, (x0 + x1) / 2)), out: clamp((x1 - x0) / Math.min(12 * u, r - l))});
+    }
+    return out;
+  }
+  const GAP = {w: 2, pic: .6}; // khoảng hở ít nhất giữa hai tên, giữa hai hình (u)
+  // Có hai tên hoặc hai hình chạm nhau không; bỏ qua việc đã xong và việc mới ló ở mép
+  function touching(m, s){
+    const n = nowMin(), list = place(events.filter(e => !e.gone && e.from + e.len > n).map(e => ({e, a: e.from, b: e.from + e.len})), m, s).filter(l => l.out === 1);
+    return ['w', 'pic'].some(k => { const row = list.filter(l => l[k]); return row.some((l, i) => i && l.x - row[i - 1].x < (l[k] + row[i - 1][k]) / 2 + GAP[k] * u); });
+  }
+  // Phóng gần dần, chỉ khi còn chạm nhau; at(s) là phút ở giữa khi nhìn s phút
+  function clear(at, s, close = CLOSE){
+    s = limit(s); while (s > close && touching(at(s), s)) s = Math.max(close, s - 5);
+    return [at(s), s];
+  }
+  // Nhìn bao quát: từ bây giờ đến hết hoạt động cuối trong ngày; không đủ chỗ hoặc nhãn chạm nhau thì gần lại, từ bây giờ trở đi
   function home(){
     const n = nowMin(), rest = today().filter(e => e.from + e.len > n); if (!rest.length) return [n, limit(near)];
     const [a, b] = range(rest), [m, s] = fit(Math.min(n, a), b);
-    return s > FARTHEST ? [n + FARTHEST * .35, FARTHEST] : [m, limit(s)];
+    if (s <= FARTHEST && !touching(m, limit(s))) return [m, limit(s)];
+    return clear(s => { // giờ hiện tại ở 1/4 bên trái; nếu vậy mà không thấy giờ tròn nào thì lùi lại cho thấy giờ tròn vừa qua
+      const k = mod(n, 60), lead = s / 4; return n + s / 2 - (k > lead - 7 && lead + 60 - k > s - 5 ? k + 7 : lead);
+    }, s);
   }
 
   function draw(){
@@ -129,7 +159,6 @@ canvas:active{cursor:grabbing}
     const X = m => W / 2 + (m - mid) * W / span, aq = clamp((now - ask.t) / 700),
       al = calm ? +ask.on : ask.on ? ease(aq) : 1 - ease(aq), Y = Math.round(H * mix(.6, .72, al)); // có câu hỏi thì đường thẳng lùi xuống
     const top = Y + .5 * u, low = Y - .5 * u; // mốc đo cho mọi thứ ở trên và ở dưới hàng viên: viên thấp nên kéo sát lại, khoảng hở vẫn 1,6u
-    const font = (w, z) => { g.font = w + ' ' + z + 'px "Plus Jakarta Sans", system-ui, sans-serif'; };
     // Đặt cỡ chữ z, nhỏ lại nếu dài quá max; trả về [cỡ, chiều dài]
     const size = (text, weight, z, max) => {
       font(weight, z); const w = g.measureText(text).width; if (w <= max) return [z, w];
@@ -188,42 +217,31 @@ canvas:active{cursor:grabbing}
       }
     };
 
-    // Hình (trong hinh.js, việc lạ thì không có) và tên ở giữa phần đang thấy của mỗi hoạt động. Đang diễn ra: to hơn; đã xong: nhỏ lại, mờ đi.
-    // Hình chỉ chuyển động 5 giây lúc mới thêm. Chật thì cả hai nhỏ lại, chật quá thì chỉ còn hình
-    const soon = m => ease(clamp((n - m) * 60)); // từ 0 lên 1 trong một giây kể từ phút m
-    let right = 0; const labels = [];            // right: mép phải của nhãn cuối cùng
-    for (const {e, a, b, text} of on.sort((p, q) => p.a - q.a)) {
-      const x0 = Math.max(0, X(a)), x1 = Math.min(W, X(b)); if (x1 <= x0 || !text) continue;
-      const done = soon(e.from + e.len), live = soon(e.from) * (1 - done) * (1 - al), out = clamp((x1 - x0) / Math.min(12 * u, X(b) - X(a)));
-      if ([e.from, e.from + e.len].some(m => n > m && (n - m) * 60 < 1)) busy = true;
-      const [z, w] = size(e.title, 700, mix(6.6, 7.6, live) * out * u, W * .6), s = e.art ? mix(mix(17, 26, live), 12, done) * out * u : 0;
-      const half = Math.max(w, s) / 2 + 3 * u, x = Math.max(half, Math.min(W - half, (x0 + x1) / 2));
-      labels.push({e, x, z, w, s, live, out, done, text, kw: 1, ks: 1});
+    // Hình (trong hinh.js, việc lạ thì không có) và tên, cỡ luôn bằng nhau. Đã xong thì mờ đi. Hình chỉ chuyển động 5 giây lúc mới thêm.
+    // Đã phóng gần mà vẫn chạm thì nhích ra một chút, không đủ nữa thì ẩn; được giữ trước: việc đang diễn ra, việc sắp tới, việc đã xong
+    const labels = place(on.filter(q => q.text), mid, span), soon = m => ease(clamp((n - m) * 60)); // soon: từ 0 lên 1 trong một giây kể từ phút m
+    if (labels.some(({e}) => n > e.from + e.len && (n - e.from - e.len) * 60 < 1)) busy = true;
+    const order = l => l.out < 1 ? 1e9 : n >= l.e.from + l.e.len ? 1e8 - l.e.from : l.e.from - (l.pic ? 0 : 5); // tên của việc không có hình được ưu tiên hơn một chút
+    for (const k of ['w', 'pic']) {
+      const put = [];
+      for (const l of labels.filter(l => l[k]).sort((p, q) => order(p) - order(q))) {
+        let lo = l[k] / 2 + u, hi = W - lo;
+        for (const p of put) { const d = (p[k] + l[k]) / 2 + GAP[k] * u; if (p.a < l.a) lo = Math.max(lo, p.at + d); else hi = Math.min(hi, p.at - d); }
+        const at = Math.max(lo, Math.min(hi, l.x)); if (lo > hi || Math.abs(at - l.x) > 5 * u) continue;
+        l[k + 'At'] = at; put.push({a: l.a, [k]: l[k], at});
+      }
     }
-    // Hai nhãn cạnh nhau, tâm cách d mà không đủ chỗ: cùng co lại; việc đã xong hoặc đang khuất ở mép nhường việc kia (lead từ -1 đến 1).
-    // Riêng tên thì việc đang diễn ra và việc không có hình được ưu tiên
-    const share = (d, wp, wq, lead) => {
-      const all = Math.min(1, d / ((wp + wq) / 2 || 1)), rest = (own, k, w) => w ? clamp((d - own * k / 2) / (w / 2)) : 1;
-      if (all === 1) return [1, 1];
-      const k = mix(all, 1, Math.abs(lead));
-      return lead > 0 ? [k, rest(wp, k, wq)] : [rest(wq, k, wp), k];
-    };
-    for (let i = 1; i < labels.length; i++) {
-      const p = labels[i - 1], q = labels[i], d = Math.max(0, q.x - p.x), lead = p.out - p.done - q.out + q.done, pm = v => Math.max(-1, Math.min(1, v));
-      const [a, b] = share(Math.max(0, d - 3 * u), p.w, q.w, pm(lead + p.live - q.live + !p.s - !q.s)), [c, h] = share(Math.max(0, d - u), p.s, q.s, pm(lead));
-      p.kw = Math.min(p.kw, a); q.kw = Math.min(q.kw, b); p.ks = Math.min(p.ks, c); q.ks = Math.min(q.ks, h);
-    }
-    for (const {e, x, z, w, s, done, text, kw, ks} of labels) {
-      right = Math.max(right, x + Math.max(w * kw, s * ks) / 2);
-      g.fillStyle = e.color[0]; g.textAlign = 'left'; font(700, z * kw);
-      if (!s || z * kw > 2.8 * u) write(e.title, x - w * kw / 2, top - 8.2 * u, text, mix(1, .55, done));
-      if (!s) continue;
+    let right = 0; // mép phải của nhãn cuối cùng
+    for (const {e, name, w, pic, wAt, picAt, out, text} of labels) {
+      const done = soon(e.from + e.len);
+      if (wAt != null) { g.fillStyle = e.color[0]; g.textAlign = 'left'; font(700, NAME * u); right = Math.max(right, wAt + w / 2); write(name, wAt - w / 2, top - 8.2 * u, text, out * mix(1, .55, done)); }
+      if (picAt == null) continue;
+      right = Math.max(right, picAt + pic / 2);
       const age = calm ? 1e6 : now - e.born - e.wait - 800, t = clamp(age / 550) - 1, pop = age <= 0 ? 0 : 1 + 2.7 * t * t * t + 1.7 * t * t;
-      const hop = clamp((5000 - age) / 800) * clamp((age - 550) / 300); if (age < 5000) busy = true;
-      if (!pop) continue;
-      const alpha = (e.gone ? text : 1) * mix(1, .4, done), k = s * ks / 100;
-      const paint = c => e.art(c, clamp(age / 5000) * 5, hop, e.color); if (!k) continue;
-      g.save(); g.globalAlpha = alpha; g.translate(x, top - 16.6 * u); g.scale(pop, pop); g.translate(0, -44 * k);
+      const hop = clamp((5000 - age) / 800) * clamp((age - 550) / 300), alpha = (e.gone ? text : 1) * out * mix(1, .4, done), k = pic / 100; if (age < 5000) busy = true;
+      if (!pop || !alpha) continue;
+      const paint = c => e.art(c, clamp(age / 5000) * 5, hop, e.color);
+      g.save(); g.globalAlpha = alpha; g.translate(picAt, top - 17 * u); g.scale(pop, pop); g.translate(0, -44 * k);
       if (alpha === 1) { g.scale(k, k); paint(g); }
       else { // vẽ ra tấm riêng rồi mới làm mờ, để các lớp chồng nhau không lộ ra
         const z = 140 * k, c = sheet.getContext('2d'), r = cv.width / W; sheet.width = sheet.height = Math.ceil(z * r);
@@ -233,10 +251,10 @@ canvas:active{cursor:grabbing}
     }
 
     // Việc kế tiếp trong ngày còn ở ngoài màn hình thì báo ở mép phải: "8:30 Học tiếng Anh →"
-    const next = today().filter(e => e.from > n).sort((p, q) => p.from - q.from)[0];
-    if (next && X(n) >= 0 && X(n) <= W && X(next.from) > W) {
+    const next = today().filter(e => e.from > n && X(e.from) > W).sort((p, q) => p.from - q.from)[0];
+    if (next && X(n) >= 0 && X(n) <= W) {
       const time = timeText(next.from) + ' ', title = next.title + ' →', w = size(time + title, 600, 4.6 * u, W * .6)[1];
-      const x = W - 5 * u - w, y = top - (x < right + 3 * u ? 47 : 8.2) * u; // vướng tên hoặc hình đang có thì lên trên cùng
+      const x = W - 5 * u - w, y = top - (x < right + 3 * u ? 38 : 8.2) * u; // vướng tên hoặc hình đang có thì lên trên cùng
       g.globalAlpha = clamp((X(next.from) - W) / (6 * u)) * (1 - al); g.fillStyle = INK; g.fillText(time, x, y);
       g.fillStyle = next.color[0]; g.fillText(title, x + g.measureText(time).width, y);
     }
@@ -290,7 +308,7 @@ canvas:active{cursor:grabbing}
     }
     if (!loaded) [mid, span] = home();
     else if (focus) { // phóng gần vào chỗ vừa sửa, rồi lùi ra nhìn cả ngày; việc của ngày khác thì để lâu hơn
-      goTo(...fit(focus.from, focus.from + focus.len));
+      const [m, s] = fit(focus.from, focus.from + focus.len); goTo(...clear(() => m, s, Math.max(CLOSE, focus.len / .7)));
       until = t + (dayOf(focus.from) === dayOf(nowMin()) ? 8000 : 20000);
     }
     loaded = true; redraw();
@@ -317,7 +335,7 @@ canvas:active{cursor:grabbing}
   function view(v){
     const m = move ? move.b : mid, s = move ? move.sb : span; touch();
     if (v === 'gan' || v === 'xa') return goTo(m, v === 'gan' ? s / 1.5 : s * 1.5);
-    if (v === 'baygio') return goTo(nowMin(), near);
+    if (v === 'baygio') return goTo(...clear(nowMin, near));
     if (v === 'cangay') {
       const list = today(); if (!list.length) return goTo(nowMin(), FARTHEST);
       v = range(list);
