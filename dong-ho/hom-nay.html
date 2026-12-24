@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hôm Nay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:#23252d;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+canvas:focus{outline:none}
+#ma{position:fixed;right:5vh;top:calc(5vh + 40px);margin:0;text-align:right;font-size:2.8vh;color:#5c6472;white-space:nowrap}
+#ma b{display:block;margin-top:1vh;font-size:6vh;font-weight:700;letter-spacing:.04em;color:#23252d}
+#ma input{display:block;width:11em;margin:2vh 0 0 auto;padding:1.2vh 1.6vh;border:2px solid #c3c9d4;border-radius:1.2vh;font:600 2.8vh 'Plus Jakarta Sans',system-ui,sans-serif;color:#23252d;text-align:center;text-transform:uppercase}
+#ma input::placeholder{color:#5c6472;text-transform:none}
+#err{position:fixed;left:5vh;bottom:5vh;margin:0;font-size:2.8vh;color:#c22a12}
+</style>
+</head>
+<body>
+<!-- data-tv-arrows: trong app tivi, phím trái/phải và OK để trang tự xử lý, xem tv-nav.js -->
+<canvas id="c" aria-label="Đường thời gian" tabindex="0" data-tv-arrows></canvas>
+<form id="ma" hidden>Mã tivi<b></b><input aria-label="Nhập mã có sẵn" placeholder="Nhập mã có sẵn" maxlength="14" autocomplete="off"></form>
+<p id="err" role="status"></p>
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-database-compat.js"></script>
+<script src="hinh.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const cv = $('c'), g = cv.getContext('2d');
+  const HINH = window.HINH || {};       // hình vẽ, từ hinh.js
+  const sheet = document.createElement('canvas');
+  const MIN = 60000, DAY = 1440;
+  const INK = '#23252d';
+  const COLORS = [['#ff4f6d','#ff9d5c'],['#4b6bff','#4fc3ff'],['#12b886','#a4de4f'],['#8b5cf6','#e07bff'],['#f08c00','#ffd43b']]; // đầu và cuối đoạn
+  const DAYS = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const clamp = v => Math.max(0, Math.min(1, v)), mix = (a, b, t) => a + (b - a) * t, mod = (a, b) => ((a % b) + b) % b;
+  const ease = t => t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+  const bump = t => t <= 0 || t >= 1 ? 0 : Math.sin(Math.PI * t);
+  const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const blend = (a, b, t) => a.map((v, i) => Math.round(mix(v, b[i], clamp(t))));
+  const INK3 = rgb(INK);
+
+  // Mọi mốc thời gian tính bằng phút theo giờ địa phương, kể từ 1/1/1970.
+  const nowMin = () => Date.now() / MIN - new Date().getTimezoneOffset();
+  const dayOf = m => Math.floor(m / DAY) * DAY;
+  const timeText = m => (mod(Math.floor(m / 60), 12) || 12) + ':' + String(mod(m, 60)).padStart(2, '0');
+  const dayText = m => { const d = new Date(dayOf(m) * MIN);
+    return DAYS[d.getUTCDay()] + ', ' + d.getUTCDate() + '/' + (d.getUTCMonth() + 1); };
+
+  const NEAREST = 45, FARTHEST = 120;   // giới hạn phóng to, thu nhỏ (phút nhìn thấy); xa nhất vẫn đếm được từng viên
+  const CLOSE = 60;                     // tự phóng gần cho nhãn khỏi chạm nhau thì gần nhất đến mức này
+  const NAME = 7, ART = 16;             // cỡ tên và cỡ hình (u), mọi hoạt động như nhau
+  const GAP = {w: 2, pic: .6};          // khoảng hở ít nhất giữa hai tên, giữa hai hình (u)
+  let W = 0, H = 0, u = 1;    // u = 1/100 cạnh ngắn, đơn vị đo mọi thứ
+  let mid = nowMin();         // phút ở giữa màn hình
+  let span = 70, near = 70;   // số phút nhìn thấy theo chiều ngang; near là mức gần thường dùng
+  let events = [];            // {id, title, art, from, len, color, born, old, gone}; born là lúc bắt đầu tô màu
+  let move = null;            // đang chạy tới chỗ khác: {a, b, sa, sb, t, ms, then}
+  let until = 0;              // giữ nguyên chỗ đang xem đến lúc này
+  let ask = {text: '', t: -1e6, on: false};   // câu hỏi hoặc thông báo đang hiện
+  let queued = false;
+
+  function resize(){
+    const r = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * r; cv.height = H * r;
+    g.setTransform(r, 0, 0, r, 0, 0);
+    u = Math.min(H, W * .62) / 100; near = W / (2.5 * u);
+    draw();
+  }
+  const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
+
+  // Đẩy các nhãn {x, w} cùng hàng ra xa nhau cho khỏi đè; nhãn fixed đứng yên
+  function spread(list, gap){
+    list.sort((p, q) => p.x - q.x);
+    for (let k = 0; k < 20; k++) for (let i = 1; i < list.length; i++) {
+      const p = list[i - 1], q = list[i], d = (p.w + q.w) / 2 + gap - (q.x - p.x); if (d <= 0) continue;
+      p.x -= p.fixed ? 0 : q.fixed ? d : d / 2; q.x += q.fixed ? 0 : p.fixed ? d : d / 2;
+    }
+  }
+
+  // Hai mép của hoạt động lúc này; ea, eb cho biết mép nào đang chạy
+  function seg(e, now){
+    let a = e.from, b = e.from + e.len, ea = 0, eb = 0;
+    if (calm) return {a, b, ea, eb, text: e.gone ? 0 : 1, show: !e.gone, busy: false};
+    const p = clamp((now - e.born) / 1200); b = mix(a, b, ease(p)); eb = bump(p);
+    let busy = p < 1;
+    if (e.old) {
+      const t = (now - e.old.t - 300) / 1500, right = a + e.from + e.len > e.old.a + e.old.b;
+      const lead = clamp(t * 1.35), lag = clamp(t * 1.35 - .35), ta = right ? lag : lead, tb = right ? lead : lag;
+      if (e.old.a !== a) ea = bump(ta);
+      if (e.old.b !== e.from + e.len) eb = Math.max(eb, bump(tb));
+      a = mix(e.old.a, a, ease(ta)); b = mix(e.old.b, b, ease(tb)); if (t < 1) busy = true;
+    }
+    if (e.gone) { const q = clamp((now - e.gone - 300) / 1000); a = mix(a, b, ease(q)); ea = bump(q); busy = true; }
+    return {a, b, ea, eb, busy, show: p > 0, text: clamp((p - .35) * 1.6) * (e.gone ? 1 - clamp((now - e.gone) / 350) : 1)};
+  }
+
+  const limit = s => Math.max(NEAREST, Math.min(FARTHEST, s));
+  // then: chỗ trôi chậm tới sau khi đến nơi (xem một khoảng dài hơn màn hình)
+  function goTo(m, s, then){
+    s = limit(s);
+    if (calm) { mid = m; span = s; move = null; }
+    else move = {a: mid, b: m, sa: span, sb: s, t: performance.now(), ms: 1700, then};
+    redraw();
+  }
+  const fit = (a, b) => [(a + b) / 2, Math.max(near, (b - a) / .7)];   // chừa 15% mỗi bên
+  const range = list => [Math.min(...list.map(e => e.from)), Math.max(...list.map(e => e.from + e.len))];
+  const today = () => { const d = dayOf(nowMin()); return events.filter(e => !e.gone && e.from < d + DAY && e.from + e.len > d); };
+  const font = (w, z) => { g.font = w + ' ' + z + 'px "Plus Jakarta Sans", system-ui, sans-serif'; };
+
+  // Chỗ của hình và tên khi nhìn quanh phút m, rộng s phút: ở giữa phần đang thấy của hoạt động, không lọt ra ngoài màn hình.
+  // out: 1 là thấy rõ, giảm về 0 khi hoạt động khuất dần ở mép
+  function place(segs, m, s){
+    const X = v => W / 2 + (v - m) * W / s, out = []; font(700, NAME * u);
+    for (const q of [...segs].sort((p, q) => p.a - q.a)) {
+      const l = X(q.a), r = X(q.b), x0 = Math.max(0, l), x1 = Math.min(W, r); if (x1 <= x0) continue;
+      let name = q.e.title; while (name.length > 2 && g.measureText(name).width > W * .6) name = name.replace(/.…?$/u, '…');
+      const w = g.measureText(name).width, pic = q.e.art ? ART * u : 0, half = Math.max(w, pic) / 2 + 3 * u;
+      out.push({...q, name, w, pic, x: Math.max(half, Math.min(W - half, (x0 + x1) / 2)), out: clamp((x1 - x0) / Math.min(12 * u, r - l))});
+    }
+    return out;
+  }
+  // Có hai tên hoặc hai hình chạm nhau không; bỏ qua việc đã xong và việc mới ló ở mép
+  function touching(m, s){
+    const n = nowMin(), list = place(events.filter(e => !e.gone && e.from + e.len > n).map(e => ({e, a: e.from, b: e.from + e.len})), m, s).filter(l => l.out === 1);
+    return ['w', 'pic'].some(k => { const row = list.filter(l => l[k]); return row.some((l, i) => i && l.x - row[i - 1].x < (l[k] + row[i - 1][k]) / 2 + GAP[k] * u); });
+  }
+  // Phóng gần dần, chỉ khi còn chạm nhau; at(s) là phút ở giữa khi nhìn s phút
+  function clear(at, s, close = CLOSE){
+    s = limit(s); while (s > close && touching(at(s), s)) s = Math.max(close, s - 5);
+    return [at(s), s];
+  }
+  // Nhìn bao quát: từ bây giờ đến hết hoạt động cuối trong ngày; không đủ chỗ hoặc nhãn chạm nhau thì gần lại, từ bây giờ trở đi
+  function home(){
+    const n = nowMin(), rest = today().filter(e => e.from + e.len > n); if (!rest.length) return [n, limit(near)];
+    const [a, b] = range(rest), [m, s] = fit(Math.min(n, a), b);
+    if (s <= FARTHEST && !touching(m, limit(s))) return [m, limit(s)];
+    return clear(s => { // giờ hiện tại ở 1/4 bên trái; nếu vậy mà không thấy giờ tròn nào thì lùi lại cho thấy giờ tròn vừa qua
+      const k = mod(n, 60), lead = s / 4; return n + s / 2 - (k > lead - 7 && lead + 60 - k > s - 5 ? k + 7 : lead);
+    }, s);
+  }
+
+  // Vẽ hình của hoạt động e, đáy ở (x, y), cỡ k lần khung 100; trả về true khi còn chuyển động
+  function picture(e, x, y, k, alpha, now){
+    const age = calm ? 1e6 : now - e.born - 800, moving = age < 5000, t = clamp(age / 550) - 1; if (age <= 0 || !alpha) return moving;
+    const pop = 1 + 2.7 * t * t * t + 1.7 * t * t; // bật ra, quá cỡ một chút rồi về đúng cỡ
+    const paint = c => e.art(c, clamp(age / 5000) * 5, clamp((5000 - age) / 800) * clamp((age - 550) / 300), e.color);
+    g.save(); g.globalAlpha = alpha; g.translate(x, y); g.scale(pop, pop); g.translate(0, -44 * k);
+    if (alpha === 1) { g.scale(k, k); paint(g); }
+    else { // vẽ ra tấm riêng rồi mới làm mờ, để các lớp chồng nhau không lộ ra
+      const z = 140 * k, r = cv.width / W, c = sheet.getContext('2d'); sheet.width = sheet.height = Math.ceil(z * r);
+      c.setTransform(k * r, 0, 0, k * r, z * r / 2, z * r / 2); paint(c); g.drawImage(sheet, 0, 0, z * r, z * r, -z / 2, -z / 2, z, z);
+    }
+    g.restore(); return moving;
+  }
+
+  function draw(){
+    const now = performance.now(), n = nowMin();
+    if (move) {
+      const t = Math.min(1, (now - move.t) / move.ms);
+      mid = mix(move.a, move.b, ease(t)); span = Math.exp(mix(Math.log(move.sa), Math.log(move.sb), ease(t)));
+      if (t === 1) {
+        const to = move.then; move = null;
+        if (to != null) { // 2 tiếng trôi trong 10 giây; chưa về chỗ cũ trước khi trôi xong
+          move = {a: mid, b: to, sa: span, sb: span, t: now, ms: Math.abs(to - mid) / FARTHEST * 10000};
+          until = Math.max(until, now + move.ms + 5000);
+        }
+      }
+    }
+    const X = m => W / 2 + (m - mid) * W / span, aq = clamp((now - ask.t) / 700),
+      al = calm ? +ask.on : ask.on ? ease(aq) : 1 - ease(aq), Y = Math.round(H * mix(.6, .72, al)); // có câu hỏi thì đường thẳng lùi xuống
+    const top = Y + .5 * u, low = Y - .5 * u; // mốc đo cho mọi thứ ở trên và ở dưới hàng viên: viên thấp nên kéo sát lại, khoảng hở vẫn 1,6u
+    // Đặt cỡ chữ z, nhỏ lại nếu dài quá max; trả về chiều dài
+    const size = (text, weight, z, max) => {
+      font(weight, z); const w = g.measureText(text).width; if (w <= max) return w;
+      font(weight, z * max / w); return max;
+    };
+    const fade = x => clamp(Math.min(x, W - x) / (W * .12));   // mờ dần về hai mép màn hình
+    g.globalAlpha = 1; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+
+    let busy = !!move || aq < 1 || (ask.on && now - ask.t < 1600);
+    events = events.filter(e => !e.gone || now - e.gone < 1400);
+    const segs = events.map(e => ({e, ...seg(e, now)})); if (segs.some(q => q.busy)) busy = true;
+    const on = segs.filter(q => q.show);
+
+    // Mỗi phút một viên ở mọi mức thu phóng, giữa hai viên luôn có khe để đếm được.
+    // Viên nằm giữa phút của nó, nên vạch của một thời điểm chỉ vào khe giữa hai viên
+    const big = .4 * W / span / u; // nửa bề ngang viên của hoạt động: 80% một phút, chừa khe 20%
+    for (let m = Math.floor(mid - span / 2) - 1; m <= mid + span / 2 + 1; m++) {
+      const x = X(m), f = fade(x), hour = mod(m, 60) === 0; if (!f) continue;
+      let v = 0, q = null;
+      for (const s of on) { // mép đang chạy đổi màu dần qua vài viên
+        const n = Math.min(clamp((m - s.a) / (.01 + 5 * s.ea) + 1), clamp((s.b - 1 - m) / (.01 + 5 * s.eb) + 1));
+        if (n > v) { v = n; q = s; }
+      }
+      const c = v ? blend(INK3, blend(rgb(q.e.color[0]), rgb(q.e.color[1]), (m - q.e.from) / q.e.len), v) : INK3;
+      g.globalAlpha = f * mix(.3, 1, v); g.fillStyle = 'rgb(' + c + ')';
+      const w = mix(.6, 1, v) * big * u, h = w / 2; // viên nằm ngang, dài gấp đôi cao; phút trống thì nhỏ hơn
+      g.beginPath(); g.roundRect(X(m + .5) - w, Y - h, 2 * w, 2 * h, h); g.fill();
+      if (mod(m, 5)) continue;
+      // Vạch từ hàng viên xuống số, cùng màu viên; các khoảng hở theo chiều dọc đều là 1,6u
+      g.textAlign = 'center';
+      if (!hour) {
+        g.fillRect(x - .15 * u, low + 2.6 * u, .3 * u, 1.8 * u);
+        g.globalAlpha = f * mix(.55, 1, v); font(600, 3.6 * u); g.fillText(mod(m, 60), x, low + 8.6 * u); continue;
+      }
+      g.fillRect(x - .2 * u, low + 2.6 * u, .4 * u, 7.6 * u);
+      g.globalAlpha = f; g.fillStyle = INK; font(700, 9 * u); g.fillText(timeText(m), x, low + 18.2 * u);
+      if (mod(m, DAY) === 0) { font(500, 3.6 * u); g.fillText(dayText(m), x, low + 24 * u); }
+    }
+
+    // Số thứ tự trên viên đầu và viên cuối của hoạt động dưới 60 phút (1 và 14 nếu dài 14 phút), nhường chỗ cho gạch giờ hiện tại
+    const marks = [{x: X(n), w: .7 * u, fixed: true}]; font(700, 3.6 * u); g.textAlign = 'center';
+    for (const {e, a, b, text} of on) {
+      if (e.len >= 60) continue;
+      const len = Math.max(1, Math.round(b - a));
+      for (const [no, x] of len > 1 ? [[1, X(a + .5)], [len, X(b - .5)]] : [[1, X(a + .5)]])
+        if (text && x > 0 && x < W) marks.push({x, w: g.measureText(no).width, no, color: e.color[0], alpha: text * fade(x)});
+    }
+    spread(marks, .8 * u);
+    for (const k of marks) if (k.no) { g.globalAlpha = k.alpha; g.fillStyle = k.color; g.fillText(k.no, k.x, top - 2.6 * u); }
+
+    // Từng chữ cái hiện ra, p từ 0 đến 1; k là độ đậm
+    const write = (text, x, y, p, k = 1) => {
+      for (let i = 0; i < text.length; i++) {
+        const t = 1 - Math.pow(1 - clamp(p * (1 + text.length * .06) - i * .06), 4); if (!t) continue;
+        g.globalAlpha = t * k; g.fillText(text[i], x + g.measureText(text.slice(0, i + 1)).width - g.measureText(text[i]).width, y + (1 - t) * 1.6 * u);
+      }
+    };
+
+    // Hình (việc lạ thì không có) và tên, cỡ luôn bằng nhau; đã xong thì mờ đi; hình chỉ chuyển động 5 giây lúc mới thêm.
+    // Đã phóng gần mà vẫn chạm thì nhích ra một chút, không đủ nữa thì ẩn; được giữ trước: việc đang diễn ra, việc sắp tới, việc đã xong
+    const labels = place(on.filter(q => q.text), mid, span), soon = m => ease(clamp((n - m) * 60)); // soon: từ 0 lên 1 trong một giây kể từ phút m
+    if (labels.some(({e}) => n > e.from + e.len && (n - e.from - e.len) * 60 < 1)) busy = true;
+    const order = l => l.out < 1 ? 1e9 : n >= l.e.from + l.e.len ? 1e8 - l.e.from : l.e.from - (l.pic ? 0 : 5); // tên của việc không có hình được ưu tiên hơn một chút
+    for (const k of ['w', 'pic']) {
+      const put = [];
+      for (const l of labels.filter(l => l[k]).sort((p, q) => order(p) - order(q))) {
+        let lo = l[k] / 2 + u, hi = W - lo;
+        for (const p of put) { const d = (p[k] + l[k]) / 2 + GAP[k] * u; if (p.a < l.a) lo = Math.max(lo, p.at + d); else hi = Math.min(hi, p.at - d); }
+        const at = Math.max(lo, Math.min(hi, l.x)); if (lo > hi || Math.abs(at - l.x) > 5 * u) continue;
+        l[k + 'At'] = at; put.push({a: l.a, [k]: l[k], at});
+      }
+    }
+    let right = 0; // mép phải của nhãn cuối cùng
+    for (const {e, name, w, pic, wAt, picAt, out, text} of labels) {
+      const done = soon(e.from + e.len);
+      if (wAt != null) {
+        g.fillStyle = e.color[0]; g.textAlign = 'left'; font(700, NAME * u);
+        write(name, wAt - w / 2, top - 8.2 * u, text, out * mix(1, .55, done)); right = Math.max(right, wAt + w / 2);
+      }
+      if (picAt != null) {
+        if (picture(e, picAt, top - 17 * u, pic / 100, (e.gone ? text : 1) * out * mix(1, .4, done), now)) busy = true;
+        right = Math.max(right, picAt + pic / 2);
+      }
+    }
+
+    // Việc kế tiếp trong ngày còn ở ngoài màn hình thì báo ở mép phải: "8:30 Học tiếng Anh →"
+    const next = today().filter(e => e.from > n && X(e.from) > W).sort((p, q) => p.from - q.from)[0];
+    if (next && X(n) >= 0 && X(n) <= W) {
+      const time = timeText(next.from) + ' ', title = next.title + ' →', w = size(time + title, 600, 4.6 * u, W * .6);
+      const x = W - 5 * u - w, y = top - (x < right + 3 * u ? 38 : 8.2) * u; // vướng tên hoặc hình đang có thì lên trên cùng
+      g.globalAlpha = clamp((X(next.from) - W) / (6 * u)) * (1 - al); g.fillStyle = INK; g.fillText(time, x, y);
+      g.fillStyle = next.color[0]; g.fillText(title, x + g.measureText(time).width, y);
+    }
+    g.fillStyle = INK;
+
+    // Câu hỏi hoặc thông báo: chữ lớn giữa màn hình
+    if (al && ask.text) {
+      const w = size(ask.text, 700, 12 * u, W - 12 * u);
+      write(ask.text, (W - w) / 2, H * .3, ask.on ? calm ? 1 : clamp((now - ask.t - 250) / 1200) : al);
+    }
+    g.globalAlpha = 1;
+
+    // Đang xem ngày khác thì ghi ngày đó
+    if (dayOf(mid) !== dayOf(n)) { font(500, 4.4 * u); g.fillText(dayText(mid), 5 * u, Math.max(10 * u, 70)); } // dưới thanh chuyển trang
+
+    // Giờ hiện tại: gạch nhỏ trên hàng viên
+    g.beginPath(); g.roundRect(X(n) - .35 * u, top - 5.8 * u, .7 * u, 3.2 * u, .35 * u); g.fill();
+    if (busy) redraw();
+  }
+
+  /* ---------- Nhận lịch từ Firebase (/manhinh/<mã tivi>, do lich.py ghi) ---------- */
+  // Mở kèm mã (.../dong-ho/hom-nay.html#ABC123, 6 hoặc 12 ký tự) thì dùng và nhớ mã đó, để nhiều máy cùng hiện một lịch.
+  // Nhập mã vào ô dưới mã tivi cũng như vậy. Không có thì mã tạo một lần rồi nhớ lại, mỗi trình duyệt một mã; ai không có mã thì không đọc, không ghi được lịch.
+  function code(){
+    const save = m => { try { localStorage.setItem('ma-tivi', m); } catch (_) {} return m; };
+    const h = location.hash.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (h.length === 6 || h.length === 12) return save(h);
+    let m = ''; try { m = localStorage.getItem('ma-tivi') || ''; } catch (_) {}
+    if (m) return m;
+    const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    while (m.length < 12) { const n = crypto.getRandomValues(new Uint8Array(1))[0]; if (n < 248) m += abc[n % 31]; }
+    return save(m);
+  }
+  const ma = code();
+  addEventListener('hashchange', () => location.reload());
+  $('ma').querySelector('b').textContent = ma.length === 6 ? ma : ma.match(/.{4}/g).join('-');
+
+  $('ma').addEventListener('submit', ev => {
+    ev.preventDefault(); const m = $('ma').querySelector('input').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (m.length === 6 || m.length === 12) location.replace('#' + m); // đổi mã thì trang tự tải lại
+    else fail('Mã gồm 6 hoặc 12 ký tự');
+  });
+
+  let loaded = false;
+  const drawing = n => HINH[(n.hinh || '').replace(/\uFE0F/g, '')]; // bỏ ký tự ẩn đi kèm một số emoji
+  function apply(list){
+    const t = performance.now(); let focus = null;
+    for (const e of events) if (!e.gone && !list.some(n => n.id === e.id)) { e.gone = t; if (e.from + e.len > nowMin() - DAY) focus = e; } // việc cũ tự dọn thì không nhìn theo
+    for (const n of list) {
+      const e = events.find(x => x.id === n.id && !x.gone);
+      if (!e) {
+        const x = {id: n.id, title: n.ten, art: drawing(n), from: n.tu, len: n.dai, color: COLORS[n.mau % COLORS.length], born: loaded ? t + 1100 : -1e6};
+        events.push(x); focus = x;
+      } else {
+        e.title = n.ten; e.art = drawing(n);
+        if (e.from !== n.tu || e.len !== n.dai) { const q = seg(e, t); e.old = {a: q.a, b: q.b, t}; e.from = n.tu; e.len = n.dai; focus = e; }
+      }
+    }
+    if (!loaded) [mid, span] = home();
+    else if (focus) { // phóng gần vào chỗ vừa sửa, rồi lùi ra nhìn cả ngày; việc của ngày khác thì để lâu hơn
+      const [m, s] = fit(focus.from, focus.from + focus.len); goTo(...clear(() => m, s, Math.max(CLOSE, focus.len / .7)));
+      until = t + (dayOf(focus.from) === dayOf(nowMin()) ? 8000 : 20000);
+    }
+    loaded = true; redraw();
+  }
+
+  // Câu hỏi tự ẩn sau 2 phút nếu không ai trả lời, thông báo sau 10 giây
+  let hide = 0;
+  function question(text, ms){
+    clearTimeout(hide);
+    if (text) hide = setTimeout(question, ms, '');
+    if (text ? ask.on && ask.text === text : !ask.on) return;
+    ask = {text: text || ask.text, t: performance.now(), on: !!text}; redraw();
+  }
+
+  // Hết giờ xem riêng (2 phút sau khi chạm hoặc nói "xem...") thì về nhìn bao quát và đi theo giờ hiện tại.
+  function touch(){ until = performance.now() + 120000; }
+  setInterval(() => {
+    if (performance.now() < until || move || !loaded) return;
+    const [m, s] = home();
+    if (Math.abs(m - mid) > span / 100 || Math.abs(s - span) > span / 50) goTo(m, s); else { mid = m; span = s; redraw(); }
+  }, 1000);
+
+  // Lệnh nói "phóng to", "xem cả ngày", "xem buổi tối": v là gan, xa, cangay, baygio hoặc [từ phút, đến phút]
+  function view(v){
+    const m = move ? move.b : mid, s = move ? move.sb : span; touch();
+    if (v === 'gan' || v === 'xa') return goTo(m, v === 'gan' ? s / 1.5 : s * 1.5);
+    if (v === 'baygio') return goTo(...clear(nowMin, near));
+    if (v === 'cangay') {
+      const list = today(); if (!list.length) return goTo(nowMin(), FARTHEST);
+      v = range(list);
+    }
+    const [c, w] = fit(v[0], v[1]), edge = FARTHEST * .35;
+    if (w > FARTHEST) goTo(v[0] + edge, FARTHEST, v[1] - edge); else goTo(c, w); // dài hơn 2 tiếng thì trôi từ đầu đến cuối
+  }
+
+  const fail = m => { $('err').textContent = m; };
+  if (typeof firebase === 'undefined') fail('Không tải được Firebase, kiểm tra mạng');
+  else {
+    firebase.initializeApp({
+      apiKey: "AIzaSyCQnlQxrXyceuYHCNnyGIEAyU_KyBQUAXs",
+      authDomain: "a2-1011-thoi-gian.firebaseapp.com",
+      databaseURL: "https://a2-1011-thoi-gian-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "a2-1011-thoi-gian",
+      storageBucket: "a2-1011-thoi-gian.firebasestorage.app"
+    });
+    const db = firebase.database();
+    db.ref('manhinh/' + (ma.length === 6 ? ma + ma : ma)).on('value', s => { // luật Firebase cần khoá 12 ký tự
+      const v = s.val(); fail(''); $('ma').hidden = !!v; // chưa có lịch: hiện mã
+      try { // d là danh sách hoạt động, hoặc {viec: danh sách, hoi | bao | nhin: ...}
+        const d = v ? JSON.parse(v.d) : [], keep = d.hoi ? 120000 : 10000;
+        const age = !loaded && v ? Math.max(0, Date.now() - v.at) : 0; // vừa mở trang: bỏ câu đã cũ
+        apply(d.viec || d); question(age < keep ? d.hoi || d.bao || '' : '', keep - age);
+        if (d.nhin && age < 120000) view(d.nhin);
+      } catch (x) { fail('Lịch bị lỗi: ' + x.message); }
+    }, x => { $('ma').hidden = false; fail('Firebase từ chối: ' + (x.code || x.message)); });
+    let off = 0;
+    db.ref('.info/connected').on('value', s => {
+      clearTimeout(off);
+      if (s.val()) { if (/^Mất/.test($('err').textContent)) fail(''); }
+      else off = setTimeout(() => fail('Mất kết nối, đang nối lại'), 8000);
+    });
+  }
+
+  // Kéo, lăn chuột hoặc phím trái/phải của remote để đi dọc đường thẳng
+  let drag = null;
+  const pan = m => { touch(); move = null; mid += m; redraw(); };
+  cv.addEventListener('pointerdown', ev => { touch(); drag = {x: ev.clientX, mid}; move = null; cv.setPointerCapture(ev.pointerId); });
+  cv.addEventListener('pointermove', ev => { if (drag) { mid = drag.mid - (ev.clientX - drag.x) * span / W; redraw(); } });
+  for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, () => { drag = null; });
+  cv.addEventListener('wheel', ev => { ev.preventDefault(); pan((ev.deltaX + ev.deltaY) * span / W); }, {passive: false});
+  addEventListener('keydown', ev => {
+    if (ev.target.closest?.('a, input')) return; // đang ở thanh chuyển trang hoặc ô nhập mã
+    if (ev.key === 'Enter') { $('ma').hidden = !$('ma').hidden; return; } // OK: hiện hoặc ẩn mã tivi
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { pan((ev.key === 'ArrowRight' ? 1 : -1) * span / 30); ev.preventDefault(); }
+  });
+
+  addEventListener('resize', resize);
+  resize();
+  document.fonts.ready.then(redraw);
+})();
+</script>
+<script>window.TVNav = {first: '#c'};</script>
+<script src="tv-nav.js"></script>
+</body>
+</html>

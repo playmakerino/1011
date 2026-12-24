@@ -9,7 +9,7 @@
 
 One folder per project (see README.md): `avocado-tv/` (page `index.html`, data `tiktok/` `drive/`,
 WebView app `android/` -> `tv.apk`, `scripts/`), `can-dia/` (balance scale game),
-`dong-ho/` (the clock tile's three tabs: `index.html` Hôm Nay, the timeline of the day edited by voice with `lich.py`; `dong-ho.html`; `do-gio.html`), `fingerstyle/`, `thuyetminh/` (Vietnamese dubbing tools; local only, never on git; finished films go to `D:\phim`), `btvn/` (homework page;
+`dong-ho/` (the clock tile's three tabs: `hom-nay.html`, the timeline of the day edited by voice with `lich.py`; `dong-ho.html`; `do-gio.html`), `fingerstyle/`, `thuyetminh/` (Vietnamese dubbing tools; local only, never on git; finished films go to `D:\phim`), `btvn/` (homework page;
 `?tv` is the read-only view opened by the launcher's Bài tập tile), `tieng-anh/` (English dictation, opened by the launcher's Tiếng Anh tile), `1011-tv/`
 (launcher for the FPT Play box, its own CLAUDE.md). The old root redirects (`tv.html`, `can-dia.html`,
 `dong-ho.html`, `hoc-dong-ho.html`) were removed on 2026-10-27; link to the new places.

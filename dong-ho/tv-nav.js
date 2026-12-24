@@ -23,7 +23,7 @@
  * before loading this file. */
 (function () {
   var PAGES = [   // from this file's folder
-    { href: './', label: 'Hôm Nay' },
+    { href: 'hom-nay.html', label: 'Hôm Nay' },
     { href: 'dong-ho.html', label: 'Đồng Hồ' },
     { href: 'do-gio.html', label: 'Đố Giờ' }
   ];
@@ -44,7 +44,7 @@
 
   var seg = document.createElement('nav');
   seg.className = 'tv-seg';
-  var base = document.currentScript.src, here = location.pathname.replace(/index\.html$/, '');
+  var base = document.currentScript.src, here = location.pathname;
   PAGES.forEach(function (p) {
     // The current page is a plain label, so the focus only ever lands on the others.
     var url = new URL(p.href, base);
