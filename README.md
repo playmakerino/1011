@@ -5,7 +5,7 @@ Trang GitHub Pages: https://playmakerino.github.io/1011/ (mục lục ở `index
 | Thư mục | Nội dung | Địa chỉ web |
 |---|---|---|
 | `avocado-tv/` | Avocado TV: trang xem video (`index.html`), dữ liệu `tiktok/` và `drive/`, app Android bọc trang (`android/`, build thành `tv.apk`), script cập nhật dữ liệu (`scripts/`) | `/1011/avocado-tv/` |
-| `tre-em/` | Trò chơi cho trẻ: Cân Đĩa, Đồng Hồ, Đố Giờ. Trên tivi mở bằng ô "Đồng hồ" của launcher 1011 TV (công tắc nhỏ ở giữa phía trên chuyển qua lại với Học Đồng Hồ); `tv-nav.js` cho điều khiển bằng remote | `/1011/tre-em/` |
+| `tre-em/` | Trò chơi cho trẻ: Cân Đĩa, Đồng Hồ, Đố Giờ. Trên tivi mở bằng ô "Đồng hồ" của launcher 1011 TV (mở vào Hôm Nay của `man-hinh/`, thanh nhỏ ở giữa phía trên chuyển giữa Hôm Nay, Đồng Hồ, Đố Giờ); `tv-nav.js` cho điều khiển bằng remote | `/1011/tre-em/` |
 | `fingerstyle/` | Tab guitar fingerstyle | `/1011/fingerstyle/...` |
 | `btvn/` | Bài tập về nhà: một trang, mở thường là trang bố mẹ đăng tin nhắn và ảnh bài mẫu của cô (Firebase `/btvn`), mở với `?tv` là trang con xem trên tivi (ô "Bài tập" của launcher 1011 TV) | `/1011/btvn/` |
 | `tieng-anh/` | Học tiếng Anh bằng cách nghe, chép ra giấy, kiểm tra rồi nói theo từng câu của video YouTube (`index.html`, `engine.js`, bài học ở `lessons/`, thêm bài bằng `tools/make_lesson.py`). Trên tivi mở bằng ô "Tiếng Anh" của launcher 1011 TV | `/1011/tieng-anh/` |
