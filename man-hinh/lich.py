@@ -275,7 +275,7 @@ def main():
         cau = f"{changed[0]['ten']} trong bao lâu?"
         return tell(f"CHƯA THÊM, còn thiếu số phút. Tivi đang hỏi: {cau}", "hoi", cau)
     if o.lenh != "hoantac":
-        items = [e for e in items if e["tu"] > NOW - 7 * DAY]  # bỏ việc cũ hơn 7 ngày
+        items = [e for e in items if e["tu"] + e["dai"] > NOW - DAY]  # bỏ việc đã xong hơn 1 ngày
     finish("XONG", items, before)
 
 

@@ -248,7 +248,7 @@ canvas:active{cursor:grabbing}
   let loaded = false;
   function apply(list){
     const t = performance.now(); let focus = null;
-    for (const e of events) if (!e.gone && !list.some(n => n.id === e.id)) { e.gone = t; focus = e; }
+    for (const e of events) if (!e.gone && !list.some(n => n.id === e.id)) { e.gone = t; if (e.from + e.len > nowMin() - DAY) focus = e; } // việc cũ tự dọn thì không nhìn theo
     for (const n of list) {
       const e = events.find(x => x.id === n.id && !x.gone);
       if (!e) {
