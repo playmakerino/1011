@@ -25,7 +25,7 @@
   var PAGES = [   // from this file's folder
     { href: '../man-hinh/', label: 'Hôm Nay' },
     { href: 'dong-ho.html', label: 'Đồng Hồ' },
-    { href: 'hoc-dong-ho.html', label: 'Học Đồng Hồ' }
+    { href: 'hoc-dong-ho.html', label: 'Đố Giờ' }
   ];
   var cfg = window.TVNav = window.TVNav || {};
   var tv = /TVApp\//.test(navigator.userAgent);
