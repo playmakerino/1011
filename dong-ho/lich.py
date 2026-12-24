@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sửa lịch trên tivi (man-hinh/index.html) qua Firebase. Mỗi lệnh in ra cả lịch sau khi sửa.
+"""Sửa lịch trên tivi (dong-ho/index.html) qua Firebase. Mỗi lệnh in ra cả lịch sau khi sửa.
 
   lich.py xem
   lich.py them "Học tiếng Anh" 7:00 30 [--ngay mai|2026-12-25]

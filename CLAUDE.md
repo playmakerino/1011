@@ -8,10 +8,12 @@
 # Layout
 
 One folder per project (see README.md): `avocado-tv/` (page `index.html`, data `tiktok/` `drive/`,
-WebView app `android/` -> `tv.apk`, `scripts/`), `tre-em/` (kids' games), `fingerstyle/`, `thuyetminh/` (Vietnamese dubbing tools; per-episode folders are gitignored, finished films go to `D:\phim`), `btvn/` (homework page;
-`?tv` is the read-only view opened by the launcher's Bài tập tile), `tieng-anh/` (English dictation, opened by the launcher's Tiếng Anh tile), `man-hinh/` (timeline of the day's activities for the TV, edited by voice), `1011-tv/`
+WebView app `android/` -> `tv.apk`, `scripts/`), `can-dia/` (balance scale game),
+`dong-ho/` (the clock tile's three tabs: `index.html` Hôm Nay, the timeline of the day edited by voice with `lich.py`; `dong-ho.html`; `do-gio.html`), `fingerstyle/`, `thuyetminh/` (Vietnamese dubbing tools; per-episode folders are gitignored, finished films go to `D:\phim`), `btvn/` (homework page;
+`?tv` is the read-only view opened by the launcher's Bài tập tile), `tieng-anh/` (English dictation, opened by the launcher's Tiếng Anh tile), `1011-tv/`
 (launcher for the FPT Play box, its own CLAUDE.md). The old root redirects (`tv.html`, `can-dia.html`,
 `dong-ho.html`, `hoc-dong-ho.html`) were removed on 2026-10-27; link to the new places.
+`man-hinh/` and `tre-em/` only redirect to `dong-ho/` and `can-dia/`: the installed launcher and the TV's browser still open them.
 
 # TV session
 
@@ -20,7 +22,7 @@ user's phone and asks to change the timeline on the TV. The sentence itself is t
 as the first and only step, then reply with one short line in Vietnamese. No plan, task list, skills, file reading or new session.
 Never look up environment variables or the time (`date`): the command knows both and says so if the TV's code is missing.
 
-`python3 man-hinh/lich.py` followed by:
+`python3 dong-ho/lich.py` followed by:
 
 ```
 them "Tên" 19:00 30              length in minutes; also "bây giờ", +15 (in 15 minutes), sau:"ăn cơm" (right after it) as the start

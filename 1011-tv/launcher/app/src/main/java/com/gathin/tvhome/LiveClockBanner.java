@@ -19,7 +19,7 @@ import java.util.Locale;
 /**
  * The tile of "Đồng hồ" (DongHoActivity): the time as digits, hours and minutes (24 h), running, instead of a still
  * banner. Hours in the hour blue and minutes in the minute orange of the face on
- * https://playmakerino.github.io/1011/tre-em/dong-ho.html, with its pink between them as the colon.
+ * https://playmakerino.github.io/1011/dong-ho/dong-ho.html, with its pink between them as the colon.
  */
 final class LiveClockBanner extends Drawable {
 
