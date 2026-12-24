@@ -51,7 +51,7 @@ canvas:active{cursor:grabbing}
   let W = 0, H = 0, u = 1;    // u = 1/100 cạnh ngắn, đơn vị đo mọi thứ
   let mid = nowMin();         // phút ở giữa màn hình
   let span = 70, near = 70;   // số phút nhìn thấy theo chiều ngang; near là mức gần thường dùng
-  let events = [];            // {id, title, from, len, color, born, wait, old, gone}
+  let events = [];            // {id, title, icon, from, len, color, born, wait, old, gone}
   let move = null;            // đang chạy tới chỗ khác: {a, b, sa, sb, t, ms, then}
   let until = 0;              // giữ nguyên chỗ đang xem đến lúc này
   let ask = {text: '', t: -1e6, on: false};   // câu hỏi hoặc thông báo đang hiện
@@ -125,7 +125,7 @@ canvas:active{cursor:grabbing}
       }
     }
     const X = m => W / 2 + (m - mid) * W / span, aq = clamp((now - ask.t) / 700),
-      al = calm ? +ask.on : ask.on ? ease(aq) : 1 - ease(aq), Y = Math.round(H * mix(.52, .68, al)); // có câu hỏi thì đường thẳng lùi xuống
+      al = calm ? +ask.on : ask.on ? ease(aq) : 1 - ease(aq), Y = Math.round(H * mix(.6, .72, al)); // có câu hỏi thì đường thẳng lùi xuống
     const top = Y + .5 * u, low = Y - .5 * u; // mốc đo cho mọi thứ ở trên và ở dưới hàng viên: viên thấp nên kéo sát lại, khoảng hở vẫn 1,6u
     const font = (w, z) => { g.font = w + ' ' + z + 'px "Plus Jakarta Sans", system-ui, sans-serif'; };
     // Đặt cỡ chữ z, nhỏ lại nếu dài quá max; trả về [cỡ, chiều dài]
@@ -178,38 +178,58 @@ canvas:active{cursor:grabbing}
     spread(marks, .8 * u);
     for (const k of marks) if (k.no) { g.globalAlpha = k.alpha; g.fillStyle = k.color; g.fillText(k.no, k.x, top - 2.6 * u); }
 
-    // Từng chữ cái hiện ra, p từ 0 đến 1
-    const write = (text, x, y, p) => {
+    // Từng chữ cái hiện ra, p từ 0 đến 1; k là độ đậm
+    const write = (text, x, y, p, k = 1) => {
       for (let i = 0; i < text.length; i++) {
         const t = 1 - Math.pow(1 - clamp(p * (1 + text.length * .06) - i * .06), 4); if (!t) continue;
-        g.globalAlpha = t; g.fillText(text[i], x + g.measureText(text.slice(0, i + 1)).width - g.measureText(text[i]).width, y + (1 - t) * 1.6 * u);
+        g.globalAlpha = t * k; g.fillText(text[i], x + g.measureText(text.slice(0, i + 1)).width - g.measureText(text[i]).width, y + (1 - t) * 1.6 * u);
       }
     };
 
-    // Tên hoạt động, xét từ phải sang trái: hơi chật thì thu nhỏ, chật quá thì lên hàng trên
-    const rows = []; let right = 0; g.textAlign = 'left'; // right: mép phải của các tên ở hàng dưới cùng
-    for (const {e, a, b, text} of on.sort((p, q) => q.a - p.a)) {
-      const x0 = X(a + .5) - big * u, x1 = X(b); if (x1 < 0 || x0 > W || !text) continue;
-      const [z, w] = size(e.title, 700, 9 * u, W - 10 * u);
-      const left = Math.max(5 * u, Math.min(x0, W - w - 5 * u));
-      let row = 0; while (rows[row] - left - 3 * u < w * .7) row++;
-      const room = rows[row] - left - 3 * u; if (room < w) font(700, z * room / w);
-      rows[row] = left;
-      g.fillStyle = e.color[0]; const y = top - 8.2 * u - row * 11.7 * u;
-      if (row && x0 < Math.min(...rows.slice(0, row))) { // tên ở hàng trên có nét nối xuống số 1 hoặc viên đầu; tên bên trái không được đè lên nét đó
-        g.globalAlpha = text; g.fillRect(x0 + .3 * u, y + 2 * u, .3 * u, top - y - (e.len < 60 ? 8.2 : 4.6) * u);
-        for (let r = 0; r < row; r++) rows[r] = x0;
-      }
-      if (!row) right = Math.max(right, left + w);
-      write(e.title, left, y, text);
+    // Hình (emoji) và tên ở giữa phần đang thấy của mỗi hoạt động. Đang diễn ra: to hơn; đã xong: nhỏ lại, mờ đi.
+    // Hình chỉ nhún lúc mới thêm. Chật thì cả hai nhỏ lại, chật quá thì chỉ còn hình
+    const soon = m => ease(clamp((n - m) * 60)); // từ 0 lên 1 trong một giây kể từ phút m
+    let right = 0; const labels = [];            // right: mép phải của nhãn cuối cùng
+    for (const {e, a, b, text} of on.sort((p, q) => p.a - q.a)) {
+      const x0 = Math.max(0, X(a)), x1 = Math.min(W, X(b)); if (x1 <= x0 || !text) continue;
+      const done = soon(e.from + e.len), live = soon(e.from) * (1 - done) * (1 - al), out = clamp((x1 - x0) / Math.min(12 * u, X(b) - X(a)));
+      if ([e.from, e.from + e.len].some(m => n > m && (n - m) * 60 < 1)) busy = true;
+      const [z, w] = size(e.title, 700, mix(6.6, 7.6, live) * out * u, W * .6), s = e.icon ? mix(mix(17, 26, live), 12, done) * out * u : 0;
+      const half = Math.max(w, s) / 2 + 3 * u, x = Math.max(half, Math.min(W - half, (x0 + x1) / 2));
+      labels.push({e, x, z, w, s, live, out, done, text, kw: 1, ks: 1});
+    }
+    // Hai nhãn cạnh nhau, tâm cách d mà không đủ chỗ: cùng co lại; việc đã xong hoặc đang khuất ở mép nhường việc kia (lead từ -1 đến 1)
+    const share = (d, wp, wq, lead) => {
+      const all = Math.min(1, d / ((wp + wq) / 2 || 1)), rest = (own, k, w) => w ? clamp((d - own * k / 2) / (w / 2)) : 1;
+      if (all === 1) return [1, 1];
+      const k = mix(all, 1, Math.abs(lead));
+      return lead > 0 ? [k, rest(wp, k, wq)] : [rest(wq, k, wp), k];
+    };
+    for (let i = 1; i < labels.length; i++) {
+      const p = labels[i - 1], q = labels[i], d = Math.max(0, q.x - p.x), lead = p.out - p.done - q.out + q.done, pm = v => Math.max(-1, Math.min(1, v));
+      const [a, b] = share(Math.max(0, d - 3 * u), p.w, q.w, pm(lead + p.live - q.live)), [c, h] = share(Math.max(0, d - u), p.s, q.s, pm(lead));
+      p.kw = Math.min(p.kw, a); q.kw = Math.min(q.kw, b); p.ks = Math.min(p.ks, c); q.ks = Math.min(q.ks, h);
+    }
+    for (const {e, x, z, w, s, done, text, kw, ks} of labels) {
+      right = Math.max(right, x + Math.max(w * kw, s * ks) / 2);
+      g.fillStyle = e.color[0]; g.textAlign = 'left'; font(700, z * kw);
+      if (!s || z * kw > 2.8 * u) write(e.title, x - w * kw / 2, top - 8.2 * u, text, mix(1, .55, done));
+      if (!s) continue;
+      const age = calm ? 1e6 : now - e.born - e.wait - 800, t = clamp(age / 550) - 1, pop = age <= 0 ? 0 : 1 + 2.7 * t * t * t + 1.7 * t * t;
+      const hop = clamp((3600 - age) / 1200) * clamp((age - 550) / 200), beat = (age - 550) / 1000 * 2 * Math.PI; if (age < 3600) busy = true;
+      if (!pop) continue;
+      g.save(); g.globalAlpha = (e.gone ? text : 1) * mix(1, .4, done); g.translate(x, top - 16.6 * u); g.scale(pop, pop);
+      g.translate(0, -hop * Math.abs(Math.sin(beat)) * 3 * u); g.rotate(hop * .08 * Math.sin(beat));
+      g.font = s * ks * .82 + 'px "Noto Color Emoji", "Segoe UI Emoji", "Apple Color Emoji", sans-serif'; g.textAlign = 'center'; g.fillStyle = INK;
+      g.fillText(e.icon, 0, -g.measureText(e.icon).actualBoundingBoxDescent); g.restore();
     }
 
     // Việc kế tiếp trong ngày còn ở ngoài màn hình thì báo ở mép phải: "8:30 Học tiếng Anh →"
     const next = today().filter(e => e.from > n).sort((p, q) => p.from - q.from)[0];
     if (next && X(n) >= 0 && X(n) <= W && X(next.from) > W) {
       const time = timeText(next.from) + ' ', title = next.title + ' →', w = size(time + title, 600, 4.6 * u, W * .6)[1];
-      const x = W - 5 * u - w, y = top - (x < right + 3 * u ? 19.9 : 8.2) * u; // vướng tên đang có thì lên hàng trên
-      g.globalAlpha = clamp((X(next.from) - W) / (6 * u)); g.fillStyle = INK; g.fillText(time, x, y);
+      const x = W - 5 * u - w, y = top - (x < right + 3 * u ? 47 : 8.2) * u; // vướng tên hoặc hình đang có thì lên trên cùng
+      g.globalAlpha = clamp((X(next.from) - W) / (6 * u)) * (1 - al); g.fillStyle = INK; g.fillText(time, x, y);
       g.fillStyle = next.color[0]; g.fillText(title, x + g.measureText(time).width, y);
     }
     g.fillStyle = INK;
@@ -252,10 +272,10 @@ canvas:active{cursor:grabbing}
     for (const n of list) {
       const e = events.find(x => x.id === n.id && !x.gone);
       if (!e) {
-        const x = {id: n.id, title: n.ten, from: n.tu, len: n.dai, color: COLORS[n.mau % COLORS.length], born: loaded ? t : -1e6, wait: 1100};
+        const x = {id: n.id, title: n.ten, icon: n.hinh, from: n.tu, len: n.dai, color: COLORS[n.mau % COLORS.length], born: loaded ? t : -1e6, wait: 1100};
         events.push(x); focus = x;
       } else {
-        e.title = n.ten;
+        e.title = n.ten; e.icon = n.hinh;
         if (e.from !== n.tu || e.len !== n.dai) { const q = seg(e, t); e.old = {a: q.a, b: q.b, t}; e.from = n.tu; e.len = n.dai; focus = e; }
       }
     }
