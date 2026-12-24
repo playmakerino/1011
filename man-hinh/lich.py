@@ -2,13 +2,13 @@
 """Sửa lịch trên tivi (man-hinh/index.html) qua Firebase. Mỗi lệnh in ra cả lịch sau khi sửa.
 
   lich.py xem
-  lich.py them "Học tiếng Anh" 7:00 30 [--ngay mai|2026-12-25] [--hinh 📖]     emoji hiện trên tên, việc quen thì tự có
+  lich.py them "Học tiếng Anh" 7:00 30 [--ngay mai|2026-12-25]
   lich.py them "Học tiếng Anh" 8:30 den:9:00       từ 8 rưỡi đến 9 giờ
   lich.py them "Học tiếng Anh" den:9:00 30         30 phút, xong lúc 9 giờ
   lich.py them "Đọc sách" sau:"ăn cơm" 20         bắt đầu ngay khi hoạt động kia xong
   lich.py them "Đọc sách" 8:50                     thiếu số phút: tự hỏi trên tivi, chưa thêm
   lich.py them "Đọc sách" "bây giờ" 20            bắt đầu ngay; +15: bắt đầu sau 15 phút nữa
-  lich.py doi "học tiếng Anh" [--luc 8:00|+15|-10] [--dai 45|+15|-10] [--ngay mai] [--ten "Tên mới"] [--hinh 📖]
+  lich.py doi "học tiếng Anh" [--luc 8:00|+15|-10] [--dai 45|+15|-10] [--ngay mai] [--ten "Tên mới"]
   lich.py doicho "học tiếng Anh" "đọc sách"        đổi chỗ hai hoạt động
   lich.py bot "đọc sách"
   lich.py xoahet
@@ -30,15 +30,15 @@ DAY = 1440
 NOW = int(time.time() // 60) + 7 * 60  # phút theo giờ Việt Nam, máy đám mây chạy giờ khác
 TODAY = NOW // DAY
 
-# Hình có sẵn: từ hoặc cụm từ trong tên, đủ dấu. Trang tivi thay emoji bằng hình vẽ cùng khoá trong hinh.js, thêm ở đây thì
-# vẽ thêm ở đó; chưa vẽ thì tivi hiện emoji. Emoji từ năm 2018 trở về trước, tivi cũ mới có
+# Hình có sẵn: từ hoặc cụm từ trong tên, đủ dấu. Emoji chỉ là khoá để trang tivi tra hình vẽ trong hinh.js,
+# thêm ở đây thì vẽ thêm ở đó. Việc lạ và việc chỉ vài phút (uống nước, rửa tay...) không có hình
 PICTURES = {word: icon for icon, words in {
     "🎹": "đánh đàn, tập đàn, học đàn, chơi đàn, đàn, piano", "🎸": "ghi ta, guitar", "🎵": "hát, học hát, nghe nhạc", "💃": "nhảy, múa",
     "📖": "học tiếng anh, tiếng anh", "📚": "đọc sách, đọc truyện, kể chuyện, học", "🔢": "học toán, làm toán, toán",
     "📝": "bài tập, làm bài, học bài, tập viết, viết, tiếng việt", "🏫": "đi học, đến trường", "🎨": "vẽ, tô màu, học vẽ",
-    "😴": "ngủ, đi ngủ, ngủ trưa, nghỉ trưa", "⏰": "dậy, thức dậy, ngủ dậy", "🛋️": "nghỉ, nghỉ ngơi",
-    "🦷": "đánh răng", "🛁": "tắm, đi tắm, gội đầu", "🧼": "rửa mặt, rửa tay", "👕": "thay quần áo, mặc quần áo, gấp quần áo",
-    "🍚": "ăn, ăn cơm, ăn trưa, ăn tối", "🍜": "ăn sáng, ăn phở, ăn bún", "🍎": "ăn nhẹ, ăn vặt, ăn hoa quả, ăn trái cây", "🥛": "uống sữa", "💧": "uống nước", "💊": "uống thuốc",
+    "😴": "ngủ, đi ngủ, ngủ trưa, nghỉ trưa", "": "ngủ dậy", "🛋️": "nghỉ, nghỉ ngơi",
+    "🦷": "đánh răng", "🛁": "tắm, đi tắm, gội đầu",
+    "🍚": "ăn, ăn cơm, ăn trưa, ăn tối", "🍜": "ăn sáng, ăn phở, ăn bún", "🍎": "ăn nhẹ, ăn vặt, ăn hoa quả, ăn trái cây",
     "🍳": "nấu ăn, nấu cơm", "🍽️": "rửa bát, rửa chén, dọn cơm", "🧹": "dọn dẹp, dọn nhà, dọn phòng, quét nhà, lau nhà", "🎒": "soạn sách, soạn cặp, chuẩn bị đồ",
     "🧸": "chơi, chơi đồ chơi", "🧩": "xếp hình, lego", "🎮": "chơi game, điện tử", "📺": "xem tivi, xem ti vi, xem phim, xem hoạt hình", "♟️": "cờ, cờ vua, chơi cờ",
     "🏸": "cầu lông, đánh cầu lông, chơi cầu lông", "⚽": "bóng đá, đá bóng, chơi bóng", "🏀": "bóng rổ", "🏊": "bơi, đi bơi, học bơi",
@@ -167,8 +167,8 @@ def options():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="lenh", required=True)
     for name, *args in (("xem",), ("xoahet",), ("hoantac",), ("bot", "ten"), ("hoi", "cau"), ("doicho", "mot", "hai"),
-                        ("them", "ten", "luc", "dai?", "--ngay", "--hinh"), ("nhin", "cho", "den?", "--ngay"),
-                        ("doi", "ten_cu", "--luc", "--dai", "--ngay", "--ten", "--hinh")):
+                        ("them", "ten", "luc", "dai?", "--ngay"), ("nhin", "cho", "den?", "--ngay"),
+                        ("doi", "ten_cu", "--luc", "--dai", "--ngay", "--ten")):
         a = sub.add_parser(name)
         for x in args:
             a.add_argument(x.rstrip("?"), **({"nargs": "?"} if x.endswith("?") else {}))
@@ -180,11 +180,8 @@ def options():
     return o
 
 
-def picture(name, s=None):
-    """Emoji cho hoạt động: s nếu đúng là emoji, không thì theo cụm từ dài nhất của PICTURES có trong tên."""
-    s = (s or "").strip()
-    if s and len(s) <= 8 and ord(s[0]) > 0x2000 and not any(c.isalpha() for c in s):
-        return s
+def picture(name):
+    """Khoá hình theo cụm từ dài nhất của PICTURES có trong tên; việc lạ thì rỗng, tivi chỉ hiện tên."""
     t = f" {' '.join(unicodedata.normalize('NFC', name.lower()).split())} "
     return PICTURES.get(max((k for k in PICTURES if f" {k} " in t), key=len, default=""), "")
 
@@ -205,7 +202,7 @@ def add(items, o, used_ids):
         tu = d + clock(o.luc)
     used = [e["mau"] for e in items if e["tu"] // DAY == tu // DAY]
     new = {"id": str(max(used_ids, default=0) + 1), "ten": o.ten[:1].upper() + o.ten[1:], "tu": tu, "dai": 0,
-           "mau": min(range(5), key=used.count), "hinh": picture(o.ten, o.hinh)}
+           "mau": min(range(5), key=used.count), "hinh": picture(o.ten)}
     if o.dai:  # giờ kết thúc nhỏ hơn giờ bắt đầu là sang ngày hôm sau
         new["dai"] = (clock(o.dai[4:]) - tu) % DAY if o.dai.startswith("den:") else number(o.dai)
         items.append(new)
@@ -213,8 +210,8 @@ def add(items, o, used_ids):
 
 
 def change(items, o):
-    if not (o.luc or o.dai or o.ngay or o.ten or o.hinh):
-        die("chưa nói đổi gì: --luc, --dai, --ngay, --ten hoặc --hinh")
+    if not (o.luc or o.dai or o.ngay or o.ten):
+        die("chưa nói đổi gì: --luc, --dai, --ngay hoặc --ten")
     e = find(items, o.ten_cu)
     if o.ngay:
         e["tu"] = day(o.ngay) * DAY + e["tu"] % DAY
@@ -223,9 +220,7 @@ def change(items, o):
     if o.dai:
         e["dai"] = number(o.dai, e["dai"])
     if o.ten:
-        e["ten"] = o.ten
-    if o.ten or o.hinh:
-        e["hinh"] = picture(e["ten"], o.hinh) or e.get("hinh", "")
+        e["ten"], e["hinh"] = o.ten, picture(o.ten)
     return [e] if o.luc or o.dai or o.ngay else []
 
 

@@ -1,4 +1,4 @@
-// Hình vẽ cho các hoạt động quen, tra theo emoji mà lich.py ghi; emoji không có ở đây thì trang hiện chính emoji đó.
+// Hình vẽ cho các hoạt động quen, tra theo khoá emoji mà lich.py ghi; khoá không có ở đây thì tivi chỉ hiện tên.
 // Mỗi hình vẽ trong khung 100 x 100, gốc ở giữa: (g, t giây từ lúc bắt đầu, dừng ở 5; a mức chuyển động từ 0 đến 1, [màu đầu, màu cuối của dải]).
 window.HINH = (function(){
   const INK = '#23252d', FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
@@ -151,14 +151,6 @@ window.HINH = (function(){
     [[RED, -24, 0], [YELLOW, -13, -17], [GREEN, 6, -19], [BLUE, 22, -7], [c, -20, 19]].forEach(([k, x, y], i) => dot(g, x, y, 6.5 + a * Math.max(0, Math.sin(t * 5 - i * 1.2)) * 2, k));
     at(g, 6 + a * 6 * Math.sin(t * 5), 17, .75, () => { line(g, 5.5, INK, [0, -22], [0, -58]); box(g, -4, -24, 8, 10, 1, '#b9c2d3'); path(g, 'M-5 -14Q-7 -4 0 2Q7 -4 5 -14z', d); });
   }
-  function alarm(g, t, a, [c, d]){
-    at(g, a * 2 * Math.sin(t * 40), 4, a * .1 * Math.sin(t * 34), () => {
-      line(g, 7, INK, [-20, 28], [-28, 39]); line(g, 7, INK, [20, 28], [28, 39]);
-      for (const s of [-1, 1]) at(g, s * 25, -32, s * .7, () => path(g, 'M-15 4a15 15 0 0 1 30 0z', d)); line(g, 5, INK, [0, -34], [0, -44]); box(g, -8, -48, 16, 6, 3, INK);
-      dot(g, 0, 0, 36, c); dot(g, 0, 0, 28, '#fff'); for (let i = 0; i < 12; i++) { const r = i * Math.PI / 6; dot(g, 23 * Math.sin(r), 23 * Math.cos(r), i % 3 ? 1.2 : 2.2, GREY); }
-      line(g, 4.5, INK, [0, 0], [-10, -8]); line(g, 3.5, INK, [0, 0], [11, -14]); dot(g, 0, 0, 3.5, RED);
-    });
-  }
   function sofa(g, t, a, [c, d]){
     box(g, -34, 32, 6, 10, 2, WOOD); box(g, 28, 32, 6, 10, 2, WOOD); box(g, -38, -26, 76, 50, 13, c); line(g, 2, 'rgba(255,255,255,.5)', [0, -20], [0, 6]);
     box(g, -36, 8, 72, 17, 6, d); box(g, -48, -4, 17, 39, 8, c); box(g, 31, -4, 17, 39, 8, c); box(g, -40, 22, 80, 13, 4, c);
@@ -169,15 +161,6 @@ window.HINH = (function(){
     at(g, -4 + a * 5 * Math.sin(t * 2), -7 + a * 2.5 * Math.sin(t * 5), a * .1 * Math.sin(t * 5), () => { dot(g, 0, 2, 13, YELLOW); dot(g, 6, -14, 9.5, YELLOW); path(g, 'M14 -16l9 3l-9 4z', '#ff922b', '#ff922b', 2); dot(g, 8, -16, 1.9, INK); });
     for (const [x, r] of [[-37, 8], [-25, 10], [-10, 8], [4, 9], [17, 11], [31, 8]]) dot(g, x, 4 + a * Math.sin(t * 4 + x), r, '#d8f0ff');
     path(g, 'M-46 7H46C46 28 36 37 22 37H-22C-36 37 -46 28 -46 7z', c); box(g, -50, 3, 100, 8, 4, d); box(g, -30, 36, 9, 8, 3, INK); box(g, 21, 36, 9, 8, 3, INK); bubbles(g, t, a, 4, -42, -14, 40);
-  }
-  function wash(g, t, a, [c, d]){
-    path(g, 'M-48 -36H-8Q18 -36 18 -8H4Q4 -20 -8 -20H-48z', '#b9c2d3'); box(g, -33, -48, 22, 7, 3, c); box(g, -25, -44, 6, 10, 1, GREY);
-    for (let i = 0; i < 3; i++) { const y = mix(i * 11, (t * 1.4 + i / 3) % 1 * 28, a); path(g, `M11 ${-5 + y}q6 8 0 11q-6 -3 0 -11z`, SKY); }
-    at(g, 6 + a * 5 * Math.sin(t * 6), 33, a * .06 * Math.sin(t * 6), () => { box(g, -29, -11, 58, 22, 11, d); box(g, -20, -5, 40, 9, 4.5, 'rgba(255,255,255,.55)'); }); bubbles(g, t, a, 4, 28, 14, 20); bubbles(g, t + .3, a, 3, -40, 18, 20);
-  }
-  function shirt(g, t, a, [c, d]){
-    at(g, 0, -30, a * .12 * Math.sin(t * 4), () => { path(g, 'M-5 -8a5 5 0 1 1 7 4q-2 1 -2 5L-22 13M0 1L22 13', null, GREY, 3);
-      path(g, 'M-17 6L-45 21L-36 41L-26 36V70H26V36L36 41L45 21L17 6Q0 20 -17 6z', c, c, 5); box(g, -26, 42, 52, 10, 0, d); });
   }
   const bowl = (g, c, d) => { path(g, 'M-42 4H42C42 26 28 38 16 40H-16C-28 38 -42 26 -42 4z', c); box(g, -45, 0, 90, 8, 4, d); box(g, -15, 38, 30, 6, 2, c); };
   function rice(g, t, a, [c, d]){
@@ -191,16 +174,6 @@ window.HINH = (function(){
   function apple(g, t, a, [c, d]){
     at(g, 0, 38, a * .16 * Math.sin(t * 5), () => { path(g, 'M0 -58Q1 -70 7 -76', null, WOOD, 5); path(g, 'M5 -68Q14 -84 30 -78Q24 -62 5 -68z', GREEN);
       path(g, 'M0 -56C-12 -66 -37 -62 -37 -34C-37 -12 -20 6 -9 4Q0 1 9 4C20 6 37 -12 37 -34C37 -62 12 -66 0 -56z', '#f03e4f'); path(g, 'M-26 -34Q-26 -47 -16 -49', null, 'rgba(255,255,255,.75)', 5); });
-  }
-  const glass = (g, t, a, liquid, edge) => { const s = a * 3 * Math.sin(t * 6); path(g, `M-22.500 ${-14 + s}Q-10 ${-18 - s} 0 -14T22.500 ${-14 - s}L18 38Q0 42 -18 38z`, liquid); path(g, 'M-27 -34L-21 40Q0 45 21 40L27 -34z', null, edge, 4); };
-  function milk(g, t, a, [c, d]){
-    line(g, 6, c, [4, 30], [15, -36], [30, -46]); path(g, 'M-24 -20L-19 38Q0 42 19 38L24 -20z', '#fff'); g.save(); g.globalAlpha *= .94; glass(g, t, a, '#f1f3f8', '#a9b7cf'); g.restore();
-    dot(g, -6, 10, 2.4, INK); dot(g, 8, 10, 2.4, INK); path(g, 'M-3 16q4 4 8 0', null, INK, 2.4);
-  }
-  function water(g, t, a, [c, d]){ glass(g, t, a, '#7fd0ff', '#8fb4d8'); path(g, 'M-15 -4L-12 26', null, 'rgba(255,255,255,.8)', 4); const y = a * 5 * Math.sin(t * 5); path(g, `M38 ${-46 + y}q13 17 0 23q-13 -6 0 -23z`, SKY); path(g, `M-40 ${-20 - y}q8 11 0 15q-8 -4 0 -15z`, SKY); }
-  function pill(g, t, a, [c, d]){
-    at(g, -6, 2, -.7 + a * .3 * Math.sin(t * 4), () => { box(g, -38, -15, 76, 30, 15, '#eef1f8'); path(g, 'M0 -15H-23a15 15 0 0 0 0 30H0z', c); line(g, 4, 'rgba(255,255,255,.7)', [-24, -7], [-8, -7]); });
-    at(g, 28, 28 - a * 5 * Math.abs(Math.sin(t * 5)), .5, () => { dot(g, 0, 0, 14, d); line(g, 2.5, '#fff', [-9, 0], [9, 0]); });
   }
   function cook(g, t, a, [c, d]){
     const h = a * Math.max(0, Math.sin(t * 5)); at(g, 0, 0, -a * .08 * Math.sin(t * 5), () => { line(g, 10, c, [22, 21], [46, 37]); g.fillStyle = INK; g.beginPath(); g.ellipse(-8, 6, 40, 34, 0, 0, 7); g.fill(); g.fillStyle = '#454b5c'; g.beginPath(); g.ellipse(-8, 6, 33, 27.5, 0, 0, 7); g.fill(); });
@@ -273,7 +246,7 @@ window.HINH = (function(){
     [16, 28, 40].forEach((r, i) => faded(g, mix(1, .35 + .65 * Math.max(0, Math.sin(t * 7 - i)), a), () => { g.strokeStyle = d; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.arc(4, -8, r, -1.25, -.32); g.stroke(); }));
   }
 
-  return {'🎹': piano, '🎸': guitar, '🎵': sing, '💃': dance, '📖': book, '📚': books, '🔢': sums, '📝': write, '🏫': school, '🎨': paint, '😴': sleep, '⏰': alarm, '🛋': sofa,
-    '🦷': teeth, '🛁': bath, '🧼': wash, '👕': shirt, '🍚': rice, '🍜': noodles, '🍎': apple, '🥛': milk, '💧': water, '💊': pill, '🍳': cook, '🍽': dishes, '🧹': broom, '🎒': bag,
+  return {'🎹': piano, '🎸': guitar, '🎵': sing, '💃': dance, '📖': book, '📚': books, '🔢': sums, '📝': write, '🏫': school, '🎨': paint, '😴': sleep, '🛋': sofa,
+    '🦷': teeth, '🛁': bath, '🍚': rice, '🍜': noodles, '🍎': apple, '🍳': cook, '🍽': dishes, '🧹': broom, '🎒': bag,
     '🧸': toys, '🧩': puzzle, '🎮': game, '📺': telly, '♟': chess, '🏸': badminton, '⚽': soccer, '🏀': basket, '🏊': swim, '🚲': bike, '🏃': run, '🌳': tree, '🛒': cart, '📞': phone};
 })();

@@ -26,7 +26,7 @@ Never look up environment variables or the time (`date`): the command knows both
 them "Tên" 19:00 30              length in minutes; also "bây giờ", +15 (in 15 minutes), sau:"ăn cơm" (right after it) as the start
 them "Tên" 20:30 den:21:00       "từ 8 rưỡi đến 9 giờ"
 them "Tên" den:21:00 30          "30 phút đến 9 giờ": it ends at 9
-doi "tên" --luc 20:00 --dai 45 --ngay mai --ten "Mới" --hinh 🎂    any of these; --luc and --dai also take +15 or -10
+doi "tên" --luc 20:00 --dai 45 --ngay mai --ten "Mới"    any of these; --luc and --dai also take +15 or -10
 doicho "a" "b"                   swap two activities
 bot "tên" | xoahet | hoantac     remove one, remove all, undo the last change
 hoi "câu hỏi" | hoi ""           ask on the TV, drop the question
@@ -35,8 +35,6 @@ xem                              print the timeline; the others print it too, so
 ```
 
 - `them` and `nhin 18:00 21:00` take `--ngay mai` or a date. Morning is 6:00 12:00, afternoon 12:00 18:00, evening 18:00 22:00.
-- The command picks the picture itself for everyday activities (music, study, reading, drawing, sleep, washing, meals, chores, play,
-  sports, TV). Add `--hinh` with one emoji from before 2019 only for something unusual ("đi khám răng"); never think long about it.
 - Commands use 24-hour times. "7 giờ" without sáng/tối: the sense that fits the activity and the current time. The TV shows
   12-hour times, so replies and questions say 7 giờ, not 19 giờ.
 - Adding needs two of start, length and end; never guess a missing one. Only the start: run `them "Tên" 20:50`, the command asks
