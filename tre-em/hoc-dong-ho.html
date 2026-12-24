@@ -1479,7 +1479,6 @@
   // Điều khiển bằng remote trong app TV (trên trình duyệt tv-nav.js chỉ thêm thanh chuyển trang).
   window.TVNav = {
     scopes: ['#menu'],
-    pages: [{ href: 'dong-ho.html', label: 'Đồng Hồ' }, { href: 'hoc-dong-ho.html', label: 'Học Đồng Hồ' }],
     onBack: function(){
       var m = document.getElementById('menu');
       if(!m.hidden){ m.hidden = true; m.dataset.part = ''; return true; }

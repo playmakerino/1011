@@ -9,7 +9,7 @@ Trang GitHub Pages: https://playmakerino.github.io/1011/ (mục lục ở `index
 | `fingerstyle/` | Tab guitar fingerstyle | `/1011/fingerstyle/...` |
 | `btvn/` | Bài tập về nhà: một trang, mở thường là trang bố mẹ đăng tin nhắn và ảnh bài mẫu của cô (Firebase `/btvn`), mở với `?tv` là trang con xem trên tivi (ô "Bài tập" của launcher 1011 TV) | `/1011/btvn/` |
 | `tieng-anh/` | Học tiếng Anh bằng cách nghe, chép ra giấy, kiểm tra rồi nói theo từng câu của video YouTube (`index.html`, `engine.js`, bài học ở `lessons/`, thêm bài bằng `tools/make_lesson.py`). Trên tivi mở bằng ô "Tiếng Anh" của launcher 1011 TV | `/1011/tieng-anh/` |
-| `man-hinh/` | Đường thời gian các hoạt động trong ngày, xem trên tivi (`index.html`, hình vẽ các hoạt động trong `hinh.js`). Sửa bằng giọng nói qua session Claude trên đám mây, session chạy `lich.py` để ghi vào Firebase `/manhinh/<mã tivi>` | `/1011/man-hinh/` |
+| `man-hinh/` | Đường thời gian các hoạt động trong ngày, xem trên tivi (`index.html`, hình vẽ các hoạt động trong `hinh.js`). Sửa bằng giọng nói qua session Claude trên đám mây, session chạy `lich.py` để ghi vào Firebase `/manhinh/<mã tivi>`. Cũng là tab "Hôm Nay" trong thanh chuyển trang của hai trang đồng hồ (`tre-em/tv-nav.js`) | `/1011/man-hinh/` |
 | `1011-tv/` | Launcher 1011 TV cho hộp FPT Play 650 (không phải trang web; xem `1011-tv/README.md`) | |
 | `thuyetminh/` | Công cụ thuyết minh tiếng Việt cho phim tiếng Trung (`tools/dub.py`: nhận dạng lời, dịch, đọc giọng ElevenLabs, ghép). Video và bản dịch từng tập không lên git | |
 

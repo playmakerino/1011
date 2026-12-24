@@ -1,5 +1,5 @@
 /* Remote (D-pad) control for the kids' pages, used only inside the "Đồng hồ" tile of the 1011 TV launcher
- * (1011-tv/launcher, WebTileActivity), which adds "TVApp/" to the user agent. In a browser only the page switch (TVNav.pages) is added, nothing else.
+ * (1011-tv/launcher, WebTileActivity), which adds "TVApp/" to the user agent. In a browser only the page switch is added, nothing else.
  *
  * - Arrow keys move the focus between focusable elements (buttons, inputs, and anything with a tabindex), only
  *   inside an open popup when the page lists one in TVNav.scopes. Left / Right step through a group (elements
@@ -11,14 +11,22 @@
  * - The app's Back key calls TVNav.back(): the page's TVNav.onBack() closes what is open and returns true;
  *   false lets the app go back to the TV's home screen.
  *
- * - TVNav.pages adds a small switch at the top centre (on TV, computer and phone), drawn like the Chat / Code
- *   switch of the Claude desktop app: a soft grey track, the current page on a raised white segment. The other
+ * - A small switch between the PAGES below sits at the top centre (on TV, computer and phone), drawn like the Chat / Code
+ *   switch of the Claude desktop app: a soft grey track, the current page on a raised white segment. Another
  *   segment opens its page in place of this one, so the app's history stays one page deep and Back always
  *   leaves the app.
  *
- * A page sets window.TVNav = { scopes: [...popup selectors...], onBack: function(){...}, first: 'selector',
- * pages: [{ href: 'page.html', label: 'Name' }, ...] } before loading this file. */
+ * - An element with data-tv-arrows (the timeline) keeps Left / Right / OK for the page itself; Up leaves it, and Down
+ *   from the elements above comes back to it.
+ *
+ * A page sets window.TVNav = { scopes: [...popup selectors...], onBack: function(){...}, first: 'selector' }
+ * before loading this file. */
 (function () {
+  var PAGES = [   // from this file's folder
+    { href: '../man-hinh/', label: 'Hôm Nay' },
+    { href: 'dong-ho.html', label: 'Đồng Hồ' },
+    { href: 'hoc-dong-ho.html', label: 'Học Đồng Hồ' }
+  ];
   var cfg = window.TVNav = window.TVNav || {};
   var tv = /TVApp\//.test(navigator.userAgent);
 
@@ -34,22 +42,21 @@
     '.tv-seg>span{background:#fff;color:#3f3a5c;box-shadow:0 1px 3px rgba(60,40,20,.14)}';
   document.head.appendChild(css);
 
-  if (cfg.pages) {
-    var seg = document.createElement('nav');
-    seg.className = 'tv-seg';
-    var here = location.pathname.split('/').pop();
-    cfg.pages.forEach(function (p) {
-      // The current page is a plain label, so the focus only ever lands on the other one.
-      var el = document.createElement(p.href === here ? 'span' : 'a');
-      el.textContent = p.label;
-      if (el.tagName === 'A') {
-        el.href = p.href;
-        el.addEventListener('click', function (e) { e.preventDefault(); location.replace(el.href); });
-      }
-      seg.appendChild(el);
-    });
-    document.body.appendChild(seg);
-  }
+  var seg = document.createElement('nav');
+  seg.className = 'tv-seg';
+  var base = document.currentScript.src, here = location.pathname.replace(/index\.html$/, '');
+  PAGES.forEach(function (p) {
+    // The current page is a plain label, so the focus only ever lands on the others.
+    var url = new URL(p.href, base);
+    var el = document.createElement(url.pathname === here ? 'span' : 'a');
+    el.textContent = p.label;
+    if (el.tagName === 'A') {
+      el.href = url.href;
+      el.addEventListener('click', function (e) { e.preventDefault(); location.replace(el.href); });
+    }
+    seg.appendChild(el);
+  });
+  document.body.appendChild(seg);
 
   if (!tv) return;
   var FOCUSABLE = 'button, input, select, textarea, a[href], [tabindex]';
@@ -134,6 +141,11 @@
     var cur = document.activeElement;
     if (!cur || all.indexOf(cur) < 0) return restore(all);
     var side = dir === 'Left' || dir === 'Right';
+    if (cur.hasAttribute('data-tv-arrows')) {   // it fills the screen, so nothing lies wholly above it
+      var other = all.filter(function (el) { return el !== cur; })[0];
+      if (dir === 'Up' && other) focusEl(other);
+      return;
+    }
 
     // Left / Right inside a group (focusable elements sharing one parent, e.g. a row of chips): the previous or
     // next one in page order, wrapped lines included. At either end of the group the focus stays.
@@ -183,6 +195,7 @@
       var score = main + 2 * cross;
       if (score < bestScore) { bestScore = score; best = el; }
     });
+    if (!best && dir === 'Down') best = all.filter(function (el) { return el.hasAttribute('data-tv-arrows'); })[0];
     if (!best) return;
     var box = !side && best.closest('[data-tv-enter]');
     if (box && !box.contains(cur)) best = all.filter(function (el) { return box.contains(el); })[0] || best;
@@ -195,6 +208,7 @@
 
   document.addEventListener('keydown', function (e) {
     var k = e.key;
+    if (/^(ArrowLeft|ArrowRight|Enter)$/.test(k) && e.target.hasAttribute && e.target.hasAttribute('data-tv-arrows')) return;
     if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight') {
       e.preventDefault();
       e.stopPropagation();
