@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đồng Hồ</title>
+<script>
+  // Launcher tivi bản 2.7 trở về trước mở ô Đồng hồ bằng trang này: mở thẳng (không từ trang nào sang) thì về tab đầu tiên.
+  // Bấm tab để sang đây thì có referrer nên ở lại. Bỏ được khi đầu thu đã cài launcher 2.8.
+  if (/TVApp\//.test(navigator.userAgent) && !document.referrer) location.replace('../man-hinh/');
+</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap');
   /* ===== BIẾN & KHUNG TRANG ===== */
