@@ -67,6 +67,15 @@ canvas:active{cursor:grabbing}
   }
   const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
 
+  // Đẩy các nhãn {x, w} cùng hàng ra xa nhau cho khỏi đè; nhãn fixed đứng yên
+  function spread(list, gap){
+    list.sort((p, q) => p.x - q.x);
+    for (let k = 0; k < 20; k++) for (let i = 1; i < list.length; i++) {
+      const p = list[i - 1], q = list[i], d = (p.w + q.w) / 2 + gap - (q.x - p.x); if (d <= 0) continue;
+      p.x -= p.fixed ? 0 : q.fixed ? d : d / 2; q.x += q.fixed ? 0 : p.fixed ? d : d / 2;
+    }
+  }
+
   // Hai mép của hoạt động lúc này; ea, eb cho biết mép nào đang chạy
   function seg(e, now){
     let a = e.from, b = e.from + e.len, ea = 0, eb = 0;
@@ -158,6 +167,16 @@ canvas:active{cursor:grabbing}
       if (mod(m, DAY) === 0) { font(500, 3.6 * u); g.fillText(dayText(m), x, low + 24 * u); }
     }
 
+    // Số thứ tự trên viên đầu và viên cuối của mỗi hoạt động (1 và 14 nếu dài 14 phút), nhường chỗ cho gạch giờ hiện tại
+    const marks = [{x: X(n), w: .7 * u, fixed: true}]; font(700, 3.6 * u); g.textAlign = 'center';
+    for (const {e, a, b, text} of on) {
+      const len = Math.max(1, Math.round(b - a));
+      for (const [no, x] of len > 1 ? [[1, X(a + .5)], [len, X(b - .5)]] : [[1, X(a + .5)]])
+        if (text && x > 0 && x < W) marks.push({x, w: g.measureText(no).width, no, color: e.color[0], alpha: text * fade(x)});
+    }
+    spread(marks, .8 * u);
+    for (const k of marks) if (k.no) { g.globalAlpha = k.alpha; g.fillStyle = k.color; g.fillText(k.no, k.x, top - 2.6 * u); }
+
     // Từng chữ cái hiện ra, p từ 0 đến 1
     const write = (text, x, y, p) => {
       for (let i = 0; i < text.length; i++) {
@@ -176,8 +195,8 @@ canvas:active{cursor:grabbing}
       const room = rows[row] - left - 3 * u; if (room < w) font(700, z * room / w);
       rows[row] = left;
       g.fillStyle = e.color[0]; const y = top - 8.2 * u - row * 11.7 * u;
-      if (row && x0 < Math.min(...rows.slice(0, row))) { // tên ở hàng trên có nét nối xuống viên; tên bên trái không được đè lên nét đó
-        g.globalAlpha = text; g.fillRect(x0 + .3 * u, y + 2 * u, .3 * u, top - y - 4.6 * u);
+      if (row && x0 < Math.min(...rows.slice(0, row))) { // tên ở hàng trên có nét nối xuống số 1; tên bên trái không được đè lên nét đó
+        g.globalAlpha = text; g.fillRect(x0 + .3 * u, y + 2 * u, .3 * u, top - y - 8.2 * u);
         for (let r = 0; r < row; r++) rows[r] = x0;
       }
       if (!row) right = Math.max(right, left + w);
