@@ -1,8 +1,0 @@
-# Chi code va ghi chu nhan vat len git; thu muc tung tap (video, am thanh, loi goc, ban dich) va mau giong o lai may
-/*
-!/.gitignore
-!/CLAUDE.md
-!/tools/
-!/phim/
-/phim/*/*
-!/phim/*/notes.txt
