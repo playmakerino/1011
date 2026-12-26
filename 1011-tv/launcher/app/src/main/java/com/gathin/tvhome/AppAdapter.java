@@ -125,6 +125,8 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
     private Set<String> leanbackPackages = new HashSet<>();
     /** Open counts the tiles were last sorted by (LaunchCounts), to tell when the order is out of date. */
     private Map<String, Integer> launchCounts = Collections.emptyMap();
+    /** Counts launchOrderStale() has just found the tiles out of order by; the reload() that follows sorts by them. */
+    private Map<String, Integer> freshCounts;
     /** Show/hide mode (setChoosing): all apps listed, each with its check. */
     private boolean choosing;
     /** Packages that are on Home, as the show/hide mode ticks them. */
@@ -189,7 +191,8 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
             Drawable icon = banner == null ? ri.loadIcon(pm) : null;
             fresh.add(new Entry(label, component, banner, icon, ctx.getPackageName()));
         }
-        Map<String, Integer> opens = LaunchCounts.load(ctx);
+        Map<String, Integer> opens = freshCounts != null ? freshCounts : LaunchCounts.load(ctx);
+        freshCounts = null;
         launchCounts = opens;
         Collections.sort(fresh, (a, b) -> {
             // Most opened apps first; apps opened equally often by name.
@@ -331,6 +334,16 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
         });
     }
 
+    /**
+     * A tile going to the spare pool lets go of its pictures. A Drawable answers to one view only, so giving the spare
+     * another picture later would otherwise cut off the running clock (LiveClockBanner) that a new tile shows by then.
+     */
+    @Override
+    public void onViewRecycled(@NonNull Holder h) {
+        h.banner.setImageDrawable(null);
+        h.icon.setImageDrawable(null);
+    }
+
     /** Opens the tile's activity by explicit component. */
     private void launch(Entry e) {
         Intent i = new Intent(Intent.ACTION_MAIN)
@@ -358,12 +371,16 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
 
     /** True when an app was opened more often than one placed before it, so the tiles need sorting again. */
     boolean launchOrderStale() {
+        if (items.isEmpty()) return false;   // cold start, or dropped by onTrimMemory: reload() reads the counts itself
         Map<String, Integer> now = LaunchCounts.load(ctx);
         if (now.equals(launchCounts)) return false;
         int prev = Integer.MAX_VALUE;
         for (Entry e : items) {
             int n = LaunchCounts.of(now, e.countKey);
-            if (n > prev) return true;
+            if (n > prev) {
+                freshCounts = now;
+                return true;
+            }
             prev = n;
         }
         launchCounts = now;
@@ -382,7 +399,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
         return choosing;
     }
 
-    /** Flips the tile's app between shown and hidden, saves it, and redraws the tile. False if it could not save. */
+    /** Flips the tile's app between shown and hidden, saves it, and redraws its tiles. False if it could not save. */
     boolean toggleShown(int position) {
         if (position < 0 || position >= items.size()) return false;
         String pkg = items.get(position).pkg;
@@ -390,7 +407,10 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
         if (!LibraryApps.save(ctx, pkg, show)) return false;
         if (show) shownOnHome.add(pkg);
         else shownOnHome.remove(pkg);
-        notifyItemChanged(position);
+        // The choice is per package, and Home's page tiles (Đồng hồ, Bài tập, Tiếng Anh) share one: redraw them all.
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).pkg.equals(pkg)) notifyItemChanged(i);
+        }
         return true;
     }
 
@@ -406,10 +426,6 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
             if (items.get(i).component.flattenToShortString().equals(key)) return i;
         }
         return -1;
-    }
-
-    String labelAt(int position) {
-        return position >= 0 && position < items.size() ? items.get(position).label : "";
     }
 
     String packageAt(int position) {

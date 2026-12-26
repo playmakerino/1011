@@ -8,6 +8,7 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -63,6 +64,16 @@ abstract class WebTileActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 web.requestFocus();
+            }
+
+            /**
+             * The page's process was killed (low memory) or crashed. Unhandled, Android ends this whole app with it,
+             * and this app is Home. Only the tile closes instead; opening it again loads the page afresh.
+             */
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                finish();
+                return true;
             }
         });
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));

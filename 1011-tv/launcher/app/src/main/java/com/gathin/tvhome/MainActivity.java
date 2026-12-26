@@ -217,7 +217,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (wasChoosing) adapter.setChoosing(false);
         grid.scrollToPosition(0);
         lastFocused = 0;
-        lastFocusedKey = adapter.getItemCount() > 0 ? adapter.keyAt(0) : null;
+        lastFocusedKey = null;   // the first tile, whichever app it is once onResume has sorted the tiles again
         if (stopped) {
             tileRefresh.onHomeAgain();
         } else {
@@ -248,7 +248,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 break;
             case REFOCUS:
                 // The same tiles: only the focus goes back, as after a rebuild, without replaying the entrance.
-                reloadApps(true, false, false);
+                reloadApps(true, false);
                 break;
             default:
                 break;
@@ -257,15 +257,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
     /** Rebuilds the tiles, then puts focus back where it was. */
     private void reloadApps(boolean animate) {
-        reloadApps(animate, true, true);
+        reloadApps(animate, true);
     }
 
     /**
-     * @param rebuild  false keeps the tiles as they are and only puts focus back (TileRefresh.Action.REFOCUS).
-     * @param entrance false puts focus back as an animated reload would, without replaying the tiles' entrance:
-     *                 on a return to the same tiles it would only mark a change that didn't happen.
+     * @param rebuild false keeps the tiles as they are and only puts focus back (TileRefresh.Action.REFOCUS), without
+     *                replaying their entrance: on a return to the same tiles it would only mark a change that didn't
+     *                happen.
      */
-    private void reloadApps(boolean animate, boolean rebuild, boolean entrance) {
+    private void reloadApps(boolean animate, boolean rebuild) {
         cancelPendingFocusScroll();
         // Capture the app before rebinding can move focus and overwrite its key.
         final String returnKey = lastFocusedKey;
@@ -276,11 +276,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             ring.setAlpha(0f);
         }
         if (rebuild) reloadTiles();
-        if (animate && entrance && animations && !reducedMotion) {
-            grid.scheduleLayoutAnimation();
-            // A rebuild redraws the grid anyway; without one the entrance needs a draw to start.
-            if (!rebuild) grid.invalidate();
-        }
+        if (animate && rebuild && animations && !reducedMotion) grid.scheduleLayoutAnimation();
         if (restoreFocus) {
             // Return to the app we left from, or the same slot if that app is gone. Always refocus: after
             // reload() the view that holds focus may no longer show the app it had.
