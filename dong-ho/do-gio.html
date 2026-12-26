@@ -821,11 +821,15 @@
     });
 
     // Bán kính RIÊNG cho từng số: mép ngoài mỗi số cách đuôi vạch đúng G_NUM
-    numerals.forEach(el=>{
+    // ĐO hết 12 số trước rồi mới GHI: đo xen kẽ với ghi thì mỗi số bắt trình duyệt dàn lại trang một lần
+    const numBox = numerals.map(el=>{
+      const rg=document.createRange(); rg.selectNodeContents(el);
+      return rg.getBoundingClientRect();
+    });
+    numerals.forEach((el,i)=>{
       const n=+el.dataset.n;
       const [ux,uy]=polar(1, n*30);
-      const rg=document.createRange(); rg.selectNodeContents(el);
-      const r=rg.getBoundingClientRect();
+      const r=numBox[i];
       const halfReach=Math.abs(ux)*r.width/2 + Math.abs(uy)*r.height/2;
       const radius=(tickInner - G_NUM) - halfReach;
       el.style.left=`calc(50% + ${ux*radius}px)`;
@@ -977,7 +981,13 @@
       const mn = now.getMinutes();
       if(mn!==lastMin){
         lastMin=mn;
-        if(usingNow() && frozenNow===null) redraw();
+        if(usingNow() && frozenNow===null){
+          // Kiểu số: "bây giờ" nhích một phút là khoảng có thể vừa đủ ngón để đếm -> bỏ lời báo, mở lại phần trả lời
+          if(!elWarn.hidden && !tooManyToCount()) syncA();
+          redraw();
+        }
+        // Trang để mở qua nửa đêm: sao của hôm qua rỗng lại ngay, không đợi tới câu đúng kế tiếp
+        if(starDay !== today()){ starDay = today(); starCount = 0; drawStars(); }
       }
     }
     requestAnimationFrame(tick);
@@ -1129,7 +1139,7 @@
       setResult('');
     }else if(ans===sol){
       // đóng băng "bây giờ" đúng lúc trả lời đúng — cả phút lẫn giây
-      if(!state.solved && usingNow()){ frozenNow = liveNow(); frozenSec = new Date().getSeconds(); }
+      if(frozenNow===null && usingNow()){ frozenNow = liveNow(); frozenSec = new Date().getSeconds(); }
       state.solved=true;
       if(!state.awarded){ state.awarded=true; awardStar(); }
       setResult('Đúng rồi!','ok');
@@ -1184,6 +1194,9 @@
   const LAB_UP = 14;
 
   const SVGNS = 'http://www.w3.org/2000/svg';
+  // Chỉ ghi thuộc tính khi giá trị ĐỔI: ghi lại đúng giá trị cũ thì trình duyệt vẫn dựng lại hình
+  // (href của <use>) và vẽ lại cả khối tay (viewBox, transform).
+  const setAttr = (el, name, v) => { if(el.getAttribute(name) !== v) el.setAttribute(name, v); };
   const mk = (tag, attrs) => {
     const el = document.createElementNS(SVGNS, tag);
     for(const k in attrs) el.setAttribute(k, attrs[k]);
@@ -1300,17 +1313,17 @@
     const twoRows = n > HAND_MAX*2;
     const oneLine = twoRows && mqDesktop.matches;
     rowBot.classList.toggle('off', !twoRows);
-    rowBot.setAttribute('transform', oneLine ? `translate(${ROW_W + COL_GAP},0)`
-                                             : `translate(0,${CELL.h + ROW_GAP})`);
+    setAttr(rowBot, 'transform', oneLine ? `translate(${ROW_W + COL_GAP},0)`
+                                         : `translate(0,${CELL.h + ROW_GAP})`);
     elDigital.classList.toggle('wide', oneLine);
-    elHands.setAttribute('viewBox', oneLine
+    setAttr(elHands, 'viewBox', oneLine
       ? `0 0 ${ROW_W*2 + COL_GAP} ${CELL.h}`
       : `0 0 ${ROW_W} ${twoRows ? CELL.h*2 + ROW_GAP : CELL.h}`);
 
     handCells.forEach((hand, hi)=>{
       const base  = hi * HAND_MAX;                       // 0, 5, 10, 15
       const count = clamp(n - base, 0, HAND_MAX);
-      hand.use.setAttribute('href', '#tay' + count);
+      setAttr(hand.use, 'href', '#tay' + count);
       // Nhãn đi TỪ TRÁI SANG PHẢI, không theo thứ tự giơ ngón của bộ icon (trỏ→giữa→…→cái).
       // Phải lật toạ độ TRƯỚC rồi mới xếp, vì bàn bên trái là bản lật nên thứ tự x đảo lại.
       TIPS[count]
@@ -1414,7 +1427,26 @@
     closeMenu();
     frozenNow=null;
     syncQ(); syncA(); autoCheck();
+    // Remote trong app TV (tv-nav.js): nút vừa bấm nằm trong menu đã đóng, còn nút ▾ cũ đã bị syncQ()
+    // dựng lại, nên không còn gì giữ focus. Trả focus về nút ▾ của mốc vừa đặt (chỉ trong app TV).
+    if(document.documentElement.classList.contains('tv-nav')){
+      const caret = elQSay.querySelector(`[data-menu="${part}"]`);
+      if(caret) caret.focus();
+    }
   });
+  // Giữ OK thì phím tự lặp, mỗi lần lặp là một lần bấm nút đang có focus: chọn xong mà chưa kịp nhả
+  // tay thì menu mở lại ngay. Nút ▾ chỉ nhận lần bấm đầu, bỏ các lần lặp.
+  // okAt: lúc nhận OK gần nhất mà chưa thấy nhả (0 = đã nhả), vì WebView trên TV có thể không đặt
+  // e.repeat. Có phím khác, hoặc quá 1 giây, cũng coi là đã nhả: bàn phím trên màn hình có thể giữ mất
+  // sự kiện nhả phím. Nghe ở document, pha capture: lần bấm đầu rơi vào mục trong menu (ngoài #qSay),
+  // còn phím mũi tên thì tv-nav.js chặn không cho đi tiếp.
+  let okAt = 0;
+  document.addEventListener('keydown', e=>{
+    const ok = e.key==='Enter', held = e.repeat || (okAt && e.timeStamp - okAt < 1000);
+    if(ok && held && e.target.closest('[data-menu]')) e.preventDefault();
+    okAt = ok ? e.timeStamp : 0;
+  }, true);
+  document.addEventListener('keyup', e=>{ if(e.key==='Enter') okAt = 0; }, true);
   document.addEventListener('click', e=>{
     if(elMenu.hidden) return;
     if(e.target.closest('#menu') || e.target.closest('[data-menu]')) return;
