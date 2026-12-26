@@ -42,7 +42,8 @@ PICTURES = [(word, icon) for icon, words in (
     ("🍎", "ăn nhẹ, ăn vặt, ăn hoa quả, ăn trái cây"),
     ("🧩", "xếp hình, lego"), ("🎮", "chơi game, điện tử"), ("♟️", "cờ"), ("📺", "xem tivi, xem ti vi, xem phim, xem hoạt hình"),
     ("🏸", "cầu lông"), ("🏀", "bóng rổ"), ("⚽", "bóng đá, đá bóng, chơi bóng"), ("🏊", "bơi"), ("🚲", "xe đạp, đạp xe"),
-    ("🏃", "chạy, thể dục, thể thao"), ("🌳", "đi dạo, đi chơi, công viên"), ("🛒", "đi chợ, đi siêu thị, mua sắm"),
+    ("🏃", "chạy, thể dục, thể thao"), ("🌳", "nhà bóng"), ("🏡", "chơi nhà, chơi ở nhà bạn, sang nhà bạn, qua nhà bạn, đến nhà bạn"),
+    ("🌳", "đi dạo, đi chơi, công viên"), ("🛒", "đi chợ, đi siêu thị, mua sắm"),
     ("🍚", "ăn"), ("🧸", "chơi"), ("📚", "học"),
 ) for word in words.split(", ")]
 

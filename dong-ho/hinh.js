@@ -237,6 +237,16 @@ window.HINH = (function(){
     at(32, -32, t, () => { for (let i = 0; i < 8; i++) at(0, 0, i * Math.PI / 4, () => line(3, YELLOW, [0, -15], [0, -19])); dot(0, 0, 11, YELLOW); });
     path('M-48 43Q0 32 48 43z', '#a4de4f', '#a4de4f', 3); at(-8, 40, a * .06 * Math.sin(t * 3), () => { path('M-6 0L-4 -40H4L6 0z', WOOD); line(4, WOOD, [0, -22], [12, -34]); for (const [x, y, r, k] of [[-18, -45, 17, '#0fa577'], [17, -46, 17, '#0fa577'], [0, -61, 21, GREEN], [0, -44, 17, GREEN]]) dot(x, y, r, k); for (const [x, y] of [[-14, -50], [9, -62], [15, -44]]) dot(x, y, 3.4, RED); });
   }
+  function friends(t, a, [c, d]){ // nhà bạn: hai bạn đứng trước cửa nhà, nhún và vẫy tay
+    box(18, -46, 10, 22, 2, WOOD); box(-34, -16, 68, 56, 3, '#fff1d6'); path('M-44 -14L0 -48L44 -14z', c, c, 7);
+    dot(0, -25, 7.5, '#fff'); path('M0 -20.500C-9 -26 -4 -31 0 -27.500C4 -31 9 -26 0 -20.500z', RED); box(-9, 0, 18, 40, 3, WOOD);
+    path('M-48 43Q0 36 48 43z', '#a4de4f', '#a4de4f', 3);
+    const kid = (x, s, shirt, hair, more) => at(x, 44 - a * 5 * Math.abs(Math.sin(t * 5 + s)), 0, () => {
+      line(6, SKIN, [s * 9, -14], [s * 17, -25 + a * 3 * Math.sin(t * 10)]); path('M-12 0V-8Q-12 -19 0 -19T12 -8V0z', shirt, shirt, 2);
+      more(); dot(0, -29, 13, SKIN); path('M-13 -29a13 13 0 0 1 26 0Q4 -31 0 -37Q-4 -31 -13 -29z', hair, hair, 1.5);
+      dot(-5, -26, 1.8, INK); dot(5, -26, 1.8, INK); path('M-4 -22q4 4 8 0', null, '#c4574a', 2.2); });
+    kid(-24, -1, BLUE, INK, () => {}); kid(24, 1, YELLOW, '#6b4226', () => { dot(-14, -34, 5.5, '#6b4226'); dot(14, -34, 5.5, '#6b4226'); });
+  }
   function cart(t, a, [c, d]){
     at(a * 6 * Math.sin(t * 3), 0, 0, () => { box(-16, -38, 17, 30, 3, YELLOW); dot(12, -16, 12, RED); path('M12 -27q1 -6 6 -8', null, GREEN, 4); path('M20 -4L30 -36L37 -34L34 -2z', '#e8b98a');
       path('M-28 -14H42L34 16H-20z', c); for (const x of [-10, 4, 18]) line(2.5, 'rgba(255,255,255,.65)', [x, -8], [x + 1, 10]); path('M-48 -32H-34L-18 26H34', null, INK, 5); dot(-12, 36, 7, INK); dot(28, 36, 7, INK); dot(-12, 36, 2.5, '#fff'); dot(28, 36, 2.5, '#fff'); });
@@ -248,6 +258,6 @@ window.HINH = (function(){
 
   const ART = {'🎹': piano, '🎸': guitar, '🎵': sing, '💃': dance, '📖': book, '📚': books, '🔢': sums, '📝': write, '🏫': school, '🎨': paint, '😴': sleep, '🛋': sofa,
     '🦷': teeth, '🛁': bath, '🍚': rice, '🍜': noodles, '🍎': apple, '🍳': cook, '🍽': dishes, '🧹': broom, '🎒': bag,
-    '🧸': toys, '🧩': puzzle, '🎮': game, '📺': telly, '♟': chess, '🏸': badminton, '⚽': soccer, '🏀': basket, '🏊': swim, '🚲': bike, '🏃': run, '🌳': tree, '🛒': cart, '📞': phone};
+    '🧸': toys, '🧩': puzzle, '🎮': game, '📺': telly, '♟': chess, '🏸': badminton, '⚽': soccer, '🏀': basket, '🏊': swim, '🚲': bike, '🏃': run, '🌳': tree, '🏡': friends, '🛒': cart, '📞': phone};
   return Object.fromEntries(Object.entries(ART).map(([k, f]) => [k, (canvas, ...rest) => { g = canvas; f(...rest); }]));
 })();
