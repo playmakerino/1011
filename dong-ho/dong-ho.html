@@ -99,7 +99,6 @@
     position:absolute;left:50%;top:50%;
     transform-origin:50% 100%;
     border-radius:99px;
-    background:var(--ink);
   }
   .hour{width:5px;height:72px;margin-left:-2.5px;margin-top:-72px;background:var(--c-hour);}
   .minute{width:3px;height:104px;margin-left:-1.5px;margin-top:-104px;background:var(--c-min);}
@@ -133,18 +132,15 @@
   .connector{
     position:absolute;left:50%;
     width:1.5px;margin-left:-.75px;
-    background:var(--ink);
-    transform-origin:center;
   }
   #connH{background:var(--c-hour);}
   #connM{background:var(--c-min);}
   .badge{
     position:absolute;left:50%;top:0;
     transform:translate(-50%,-50%);
-    /* HÌNH TRÒN đều (Ø = --badge-dia khai báo ở :root): offsetHeight/2 = bán kính ở MỌI hướng
+    /* HÌNH TRÒN đều (Ø = --badge-dia khai báo ở :root): BADGE_HALF của JS = bán kính ở MỌI hướng
        -> nét nối chạm đúng viền ở mọi góc, không đâm xuyên (pill cũ sai khi nhãn ở góc xiên). */
     width:var(--badge-dia);height:var(--badge-dia);
-    min-width:0;padding:0;
     border-radius:50%;
     font-size:.72rem;font-weight:500;
     font-variant-numeric:tabular-nums;
@@ -172,22 +168,19 @@
   #badgeHt,#badgeMt{background:transparent;} /* chỉ hiện SỐ, không vòng tròn nền */
   .emoji-orbit.off{display:none;}          /* nhãn không thuộc thứ hôm nay -> ẩn hẳn */
   .emoji-orbit .connector{width:var(--ring-thin);margin-left:calc(var(--ring-thin)/-2);background:var(--c-hour);}
-  /* HÌNH TRÒN đều (bỏ min-width pill kế thừa): offsetHeight/2 = bán kính ở MỌI hướng
-     -> nét nối chạm đúng viền, không đâm xuyên khi nhãn ở góc xiên. */
-  .badge-emoji{width:var(--badge-dia);height:var(--badge-dia);border:var(--ring-thin) solid var(--c-hour);
+  .badge-emoji{border:var(--ring-thin) solid var(--c-hour);
     /* nền KÍNH trắng mờ --label-bg — ĐỒNG BỘ với nhãn hoạt động bên lịch (.wk-badge);
        mờ nên nét nối / kim chạy sau lưng vẫn thấy nhẹ qua nhãn */
     background:var(--label-bg);}
   /* CHƯA đến giờ -> nét nối + viền MỜ (khớp vòng track); ĐÃ đến/qua -> viền + nét ĐẶC (mặc định ở trên) */
   .emoji-orbit.upcoming .connector{background:var(--c-hour-faint);}
   .emoji-orbit.upcoming .badge-emoji{border-color:var(--c-hour-faint);}
-  /* 2 class -> đè .badge span{display:block}; flex để emoji vào ĐÚNG TÂM (không theo baseline) */
+  /* flex để emoji vào ĐÚNG TÂM (không theo baseline) */
   .badge-emoji .ic-emoji{display:flex;align-items:center;justify-content:center;
     width:100%;height:100%;font-size:var(--emoji-size);line-height:1;
     transform:translateY(.06em);}   /* glyph emoji nằm cao trong line-box -> bù xuống ~0.9px */
-  .badge span{display:block;}
   /* Nhãn PHÚT deadline: chấm TRÒN cam nhỏ ở MÉP XA TÂM NHẤT của nhãn hoạt động (JS đặt theo góc).
-     Mặc định ẩn; .show mới hiện (đè .badge span{display:block} bằng specificity 2 class). */
+     Mặc định ẩn; .show mới hiện. */
   .badge-emoji .deadline-min{
     display:none;
     position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);  /* JS thêm translate ra mép ngoài */
@@ -824,14 +817,16 @@
   function addUserLabel(emoji, hour){
     const u = {id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),
                emoji, hour, at: nextOccurrence(hour)};
-    if(labelsRef) labelsRef.child(u.id).set({emoji:u.emoji, hour:u.hour, at:u.at});
     userLabels.push(u); sortLabels(userLabels);
     refreshUserLabels();
+    // Ghi server SAU CÙNG: SDK bắn 'value' ngay trong .set()/.remove(). Lúc đó userLabels đã đúng nên
+    // listener thấy y hệt và thôi; ghi trước thì listener chèn nhãn rồi push() chèn thêm lần nữa.
+    if(labelsRef) labelsRef.child(u.id).set({emoji:u.emoji, hour:u.hour, at:u.at});
   }
   function removeUserLabel(id){
-    if(labelsRef) labelsRef.child(id).remove();
     userLabels = userLabels.filter(u => u.id !== id);
     refreshUserLabels();
+    if(labelsRef) labelsRef.child(id).remove();
   }
 
   // ĐẾN GIỜ hoạt động -> hiện emoji của nhãn NGAY TRÊN TÂM đồng hồ (x2 cỡ nhãn) trong 5 giây.
@@ -851,7 +846,7 @@
   //   rơi về kiểu mặc định (viền + nét đặc) — không có class 'reached', đừng thêm vào.
   function applyLabel(L, show, nowH){
     L.orbit.classList.toggle('off', !show);   // ẩn nhãn khi không thỏa điều kiện
-    if(!show){ if(L.dline) L.dline.classList.remove('show'); L.wasReached = undefined; return; }
+    if(!show){ L.dline.classList.remove('show'); L.wasReached = undefined; return; }
     // Nhãn người dùng có mốc tuyệt đối 'at' (một lần) -> so theo thời gian thật để không
     // lệch khi qua nửa đêm; nhãn cố định lặp hằng ngày -> so theo giờ trong ngày.
     const reached = L.at ? Date.now() >= L.at : nowH >= L.hour;
@@ -862,10 +857,8 @@
     L.wasReached = reached;
     L.orbit.classList.toggle('upcoming', !reached);
     // Nhãn phút deadline: chỉ hiện trong 59 phút TRƯỚC giờ hoạt động (ẩn đúng lúc tới giờ)
-    if(L.dline){
-      const deltaMin = L.at ? (L.at - Date.now())/60000 : (L.hour - nowH) * 60;
-      L.dline.classList.toggle('show', deltaMin > 0 && deltaMin <= 59);
-    }
+    const deltaMin = L.at ? (L.at - Date.now())/60000 : (L.hour - nowH) * 60;
+    L.dline.classList.toggle('show', deltaMin > 0 && deltaMin <= 59);
   }
   function updateLabelStates(nowH, dow){
     // Nhãn lịch tuần cố định: lọc theo THỨ — hiện TẤT CẢ nhãn của hôm đó suốt cả ngày
@@ -964,9 +957,6 @@
   // Nhãn là HÌNH TRÒN đều -> nửa bề ngang = nửa bề cao = bán kính.
   const BADGE_H    = cssVar('--badge-dia', 26);   // ĐƯỜNG KÍNH nhãn
   const BADGE_HALF = BADGE_H/2;   // BÁN KÍNH nhãn (điểm gần tâm nhất khi nhãn ở 3/9 giờ = tâm - bán kính)
-  // Bán kính THẬT của một nhãn đã dựng (đo được thì lấy số đo, chưa thì lấy cỡ danh nghĩa):
-  // nhãn emoji có viền nên chiều cao thật lệch chút so với --badge-dia.
-  const halfOf = el => el.offsetHeight/2 || BADGE_HALF;
   const RING_HALF  = cssVar('--ring-thin', 1)/2;  // nửa nét MẢNH — MỌI khe ở vành ngoài đo theo số này
   const EDGE       = 12;   // lề tối thiểu tới cạnh màn hình
 
@@ -976,7 +966,7 @@
   const FACE_MIN = 50;
   let FACE;
   let ARC_R_M = 0, ARC_R_D1 = 0, ARC_R_D2 = 0;
-  let HOUR_BADGE_R = 0, MIN_BADGE_R = 0, HOUR_HALF = 0, lastPm = null;   // bán kính đĩa kính giờ/phút (JS đặt vị trí) + nét nối giờ bám vòng ngày
+  let HOUR_BADGE_R = 0, MIN_BADGE_R = 0, lastPm = null;   // bán kính đĩa kính giờ/phút (JS đặt vị trí) + nét nối giờ bám vòng ngày
 
   // Chiều cao vùng nhìn thấy THẬT (đã trừ thanh công cụ Safari): visualViewport chính
   // xác nhất; 100dvh/clientHeight trên vài bản Safari trả vùng LỚN -> căn giữa bị lệch.
@@ -1090,6 +1080,7 @@
     ARC_R_M  = FACE + R_M_OFF;        // vòng phút (60') — trong cùng
     ARC_R_D1 = FACE + R_D1_OFF;       // vòng nửa ngày 1 (sáng 0-12h)
     ARC_R_D2 = FACE + R_D2_OFF;       // vòng nửa ngày 2 (chiều/tối 12-24h) — sát vòng 1
+    drawnSec = -1;                    // bán kính hoặc bộ nhãn vừa đổi -> tick() vẽ lại vòng + nhãn ngay frame kế
 
     // Tâm nhãn: nằm NGOÀI cả cụm vòng (đã tính ở trên), không đè vòng ngày khi quay tới 3/9 giờ
     const badgeM_r = FACE + badgeM_off;   // nhãn phút
@@ -1097,14 +1088,11 @@
 
     // Nét nối: nhãn PHÚT nối từ VÒNG PHÚT (ARC_R_M). Nhãn GIỜ nối từ vòng ngày ĐANG CHẠY
     //   (sáng -> vòng TRONG D1, chiều/tối -> vòng NGOÀI D2) nên LUÔN chạm vòng hiện hành.
-    //   Dùng chiều cao thật của nhãn đo được để nét nối kết thúc đúng tại mép nhãn.
-    const realHalfM = halfOf(elBadgeM);
-    const realHalfH = halfOf(elBadgeH);
     // Nét nối PHÚT + lớp số phút (đĩa kính phút là con .analog, tick() lo vị trí theo MIN_BADGE_R).
-    place(elConnM, elBadgeMt, ARC_R_M, badgeM_r, realHalfM);
+    place(elConnM, elBadgeMt, ARC_R_M, badgeM_r);
     MIN_BADGE_R = badgeM_r;                            // tick() đặt đĩa kính phút theo bán kính này
-    // Nhãn GIỜ: lưu bán kính nhãn + nửa chiều cao để placeHourConn() tính lại khi qua trưa/nửa đêm.
-    HOUR_BADGE_R = badgeH_r; HOUR_HALF = realHalfH;
+    // Nhãn GIỜ: lưu bán kính nhãn để placeHourConn() tính lại khi qua trưa/nửa đêm.
+    HOUR_BADGE_R = badgeH_r;
     elBadgeHt.style.marginTop = (-badgeH_r) + 'px';   // lớp số giờ trùng vị trí đĩa kính
     placeHourConn(new Date().getHours() >= 12);
 
@@ -1126,16 +1114,14 @@
       const deg = L.hour * 30;
       const ringR = L.hour < 12 ? ARC_R_D1 : ARC_R_D2;   // SÁNG -> vòng TRONG (AM); CHIỀU/TỐI -> vòng NGOÀI (PM)
       const badgeR = L.inner ? badgeM_r : badgeH_r;       // tầng nhãn: trong (badgeM_r) / ngoài (badgeH_r)
-      place(L.conn, L.badge, ringR, badgeR, halfOf(L.badge));              // nét nối CHẠM đúng vòng AM/PM
+      place(L.conn, L.badge, ringR, badgeR);                               // nét nối CHẠM đúng vòng AM/PM
       L.orbit.style.transform = `rotate(${deg}deg)`;                       // hướng nhãn ra đúng giờ
       L.badge.style.transform = `translate(-50%,-50%) rotate(${-deg}deg)`; // giữ nhãn thẳng đứng
       // Pill phút: đẩy ra ĐIỂM XA TÂM NHẤT của nhãn (mép ngoài, đối diện nét nối). Net xoay
       //   orbit(+deg)·badge(-deg)=0 nên offset (px,py) hiện đúng màn hình; hướng xa tâm = (sin, -cos).
-      if(L.dline){
-        // Đẩy chấm phút RA NGOÀI mép nhãn thêm chút nữa -> bớt đè lên emoji
-        const R = halfOf(L.badge) + 4;
-        L.dline.style.transform = `translate(-50%,-50%) ${polarTranslate(R, deg)}`;
-      }
+      // Đẩy chấm phút RA NGOÀI mép nhãn thêm chút nữa -> bớt đè lên emoji
+      const R = BADGE_HALF + 4;
+      L.dline.style.transform = `translate(-50%,-50%) ${polarTranslate(R, deg)}`;
     };
     for(const L of fixedLabels)   placeLabel(L);
     for(const o of userLabelObjs) placeLabel(o);
@@ -1156,18 +1142,18 @@
   }
   // Nét nối + nhãn của cùng một cặp. len tính ngay trong đây: nét nối luôn chạy từ vòng ra
   // tới đúng MÉP TRONG của nhãn, không chỗ gọi nào cần công thức khác.
-  function place(conn, badge, ringR, badgeR, badgeHalf){
-    placeConn(conn, ringR, (badgeR - badgeHalf) - ringR);
+  function place(conn, badge, ringR, badgeR){
+    placeConn(conn, ringR, (badgeR - BADGE_HALF) - ringR);
     badge.style.marginTop = (-badgeR)+'px';
   }
   // Nét nối nhãn GIỜ: bám vòng ngày đang chạy (pm -> vòng NGOÀI D2, sáng -> vòng TRONG D1).
-  //   Đầu xa (mép nhãn) cố định ở HOUR_BADGE_R - HOUR_HALF; chỉ đổi điểm đầu trong theo vòng.
+  //   Đầu xa (mép nhãn) cố định ở HOUR_BADGE_R - BADGE_HALF; chỉ đổi điểm đầu trong theo vòng.
   //   Gọi placeConn chứ không gọi place: nhãn giờ đã được layout() đặt rồi, hàm này chỉ
   //   chỉnh mỗi nét nối mỗi khi qua trưa/nửa đêm.
   function placeHourConn(pm){
     // ringR, KHÔNG đặt tên 'ring': ở phạm vi ngoài đã có object `ring` chứa các path SVG.
     const ringR = pm ? ARC_R_D2 : ARC_R_D1;
-    placeConn(elConnH, ringR, (HOUR_BADGE_R - HOUR_HALF) - ringR);
+    placeConn(elConnH, ringR, (HOUR_BADGE_R - BADGE_HALF) - ringR);
   }
 
   // Đặt lại vạch chia và số theo FACE hiện tại
@@ -1190,11 +1176,14 @@
     });
 
     // Đặt BÁN KÍNH RIÊNG cho từng số: mép ngoài mỗi số cách đuôi vạch đúng G_NUM
-    numerals.forEach(el=>{
-      const n=+el.dataset.n;
-      const [ux,uy]=polar(1, n*30);   // vector đơn vị từ tâm hướng ra số n
+    // Đo cả 12 số trước rồi mới đặt: đo xen với đặt thì mỗi số bắt trình duyệt tính lại bố cục một lần
+    const rects = numerals.map(el=>{
       const rg=document.createRange(); rg.selectNodeContents(el);
-      const r=rg.getBoundingClientRect();
+      return rg.getBoundingClientRect();
+    });
+    numerals.forEach((el,i)=>{
+      const n=+el.dataset.n, r=rects[i];
+      const [ux,uy]=polar(1, n*30);   // vector đơn vị từ tâm hướng ra số n
       const halfReach=Math.abs(ux)*r.width/2 + Math.abs(uy)*r.height/2;
       const radius=(tickInner - G_NUM) - halfReach;
       el.style.left=`calc(50% + ${ux*radius}px)`;
@@ -1235,13 +1224,10 @@
   }
   // Hai vòng nửa ngày (mỗi vòng 12h, đơn vị GIỜ = 30°): SÁNG -> vòng 1 chạy, CHIỀU/TỐI -> vòng 2.
   //   Vòng đang chạy: đủ 4 trạng thái. Vòng kia: nửa ĐÃ xong -> đầy đặc; chưa tới -> chỉ track mờ.
-  function drawDayRings(g1, g2, r1, r2, h, m, s){
-    const H = h % 12, doneDeg = H*30, liveDeg = (H + m/60 + s/3600)*30, pm = h >= 12;
-    drawRing(pm ? g2 : g1, pm ? r2 : r1, doneDeg, 30, liveDeg);   // nửa đang chạy: đủ 4 trạng thái
-    drawRing(pm ? g1 : g2, pm ? r1 : r2, pm ? FULL_DEG : 0, 0, 0); // nửa kia: đầy nếu đã qua / mờ nếu chưa tới
-  }
   function updateDayArcs(h, m, s){
-    drawDayRings(ring.day1, ring.day2, ARC_R_D1, ARC_R_D2, h, m, s);
+    const H = h % 12, doneDeg = H*30, liveDeg = (H + m/60 + s/3600)*30, pm = h >= 12;
+    drawRing(pm ? ring.day2 : ring.day1, pm ? ARC_R_D2 : ARC_R_D1, doneDeg, 30, liveDeg);   // nửa đang chạy: đủ 4 trạng thái
+    drawRing(pm ? ring.day1 : ring.day2, pm ? ARC_R_D1 : ARC_R_D2, pm ? FULL_DEG : 0, 0, 0); // nửa kia: đầy nếu đã qua / mờ nếu chưa tới
   }
 
   /* ===== 7. NHỊP NHÃN + ĐỒNG HỒ CÁT ===== */
@@ -1291,6 +1277,9 @@
     const BOT_Y=28, BOT_NECK=17;     // tam giác dưới: đáy y=28, đỉnh ở cổ y=17
     const rem=Math.sqrt(Math.max(0, 1-p));   // tỉ lệ CHIỀU CAO ứng với (1-p) thể tích
     const topStart=TOP_NECK - (TOP_NECK-TOP_Y)*rem;
+    const at=topStart.toFixed(3);
+    if(at===g.at) return;   // cát chưa nhích nổi 0,001 đơn vị (cát GIỜ gần như mọi frame) -> khỏi ghi lại
+    g.at=at;
     g.top.setAttribute('y', topStart);
     g.top.setAttribute('height', Math.max(0, TOP_NECK - topStart));
     const botStart=BOT_NECK + (BOT_Y-BOT_NECK)*rem;
@@ -1327,7 +1316,7 @@
     const axis = mkEl('div','wk-axis');
     for(let hh=WK_H0; hh<WK_H0+WK_HOURS; hh++){        // 7..22: 7 sáng ... 12 trưa ... 10 đêm (bỏ 11 đêm)
       const t = mkEl('div','wk-tick');
-      t.textContent = ((hh+11)%12)+1;                 // 12h: 7->7 ... 12->12(trưa) ... 22->10
+      t.textContent = gio12(hh);                      // 12h: 7->7 ... 12->12(trưa) ... 22->10
       t.style.left = wkPos(hh);                       // trùng vạch giờ (canh giữa)
       axis.appendChild(t);
     }
@@ -1376,6 +1365,11 @@
   // Nay tính một lần ở đầu frame và chỉ ghi lastSec ở CUỐI, nên thứ tự trong thân hàm muốn
   // đổi thế nào cũng được.
   let lastSec=-1;
+  // Vòng và nhãn đang vẽ theo giây nào, tính bằng giây epoch; layout() đặt lại -1 để frame kế vẽ lại.
+  // KHÔNG phải mốc giây thứ hai: chỉ nhớ "đã vẽ tới đâu" như lastPm, cùng lấy từ `now` của frame nên không
+  // lệch giây với phần chữ. Đừng gộp vào lastSec: lastSec chỉ có 0-59 (trang ẩn đúng tròn số phút rồi hiện
+  // lại thì không thấy đổi), và layout() đổi bán kính giữa giây thì vòng phải theo ngay.
+  let drawnSec=-1;
 
   function tick(){
     const now=new Date();
@@ -1383,9 +1377,6 @@
     const h=now.getHours(), m=now.getMinutes(), s=now.getSeconds();
     const secChanged   = s !== lastSec;
     const justSwitched = secChanged && lastSec===59 && s===0;   // vừa qua mốc 59->00
-
-    // Nhãn mốc: lọc theo thứ hôm nay + bật/tắt class 'upcoming' theo giờ hiện tại
-    updateLabelStates(h + m/60 + s/3600, now.getDay());
 
     // Nét nối nhãn giờ đổi vòng khi qua trưa/nửa đêm (sáng: vòng trong, chiều/tối: vòng ngoài)
     const pm = h >= 12;
@@ -1395,7 +1386,11 @@
     const totalSec = now.getTime()/1000 - now.getTimezoneOffset()*60;
     const secDeg  = totalSec*6;
     const minDeg  = (totalSec/60)*6;
-    const hourDeg = (totalSec/3600)*30;
+    // Phần GIỜ xoay theo bước 0,001 độ: chuỗi không đổi thì trình duyệt khỏi vẽ lại. Riêng bội của 90 độ giữ số thật:
+    //   làm tròn đúng vào đó thì trình duyệt bắt nét vào pixel, lúc 12 giờ kim và nét nối nhích nửa pixel rồi nhích lại.
+    //   Đĩa kính giờ dùng hourExact: polarTranslate đã tự làm tròn tới 0,01px.
+    const hourExact = (totalSec/3600)*30, hourStep = Math.round(hourExact*1000)/1000;
+    const hourDeg = hourStep%90 ? hourStep : hourExact;
     elSec.style.transform=`rotate(${secDeg}deg)`;
     elMin.style.transform=`rotate(${minDeg}deg)`;
     elHour.style.transform=`rotate(${hourDeg}deg)`;
@@ -1404,7 +1399,7 @@
     const sH = beatScale(beat.H, tNow), sM = beatScale(beat.M, tNow);
     // ĐĨA KÍNH giờ/phút (con .analog): đặt bằng TỌA ĐỘ CỰC (polarTranslate), đứng thẳng
     //   (không cần đối-xoay); translate(-50%,-50%) căn tâm đĩa vào điểm cực.
-    elBadgeH.style.transform=`translate(-50%,-50%) ${polarTranslate(HOUR_BADGE_R, hourDeg)} scale(${sH})`;
+    elBadgeH.style.transform=`translate(-50%,-50%) ${polarTranslate(HOUR_BADGE_R, hourExact)} scale(${sH})`;
     elBadgeM.style.transform=`translate(-50%,-50%) ${polarTranslate(MIN_BADGE_R, minDeg)} scale(${sM})`;
     // Lớp SỐ giờ/phút riêng (trong orbit xoay): đối-xoay cho số đứng thẳng + scale nhịp -> trùng khít đĩa kính, nổi TRÊN.
     elOrbitHt.style.transform=`rotate(${hourDeg}deg)`;
@@ -1412,9 +1407,15 @@
     elOrbitMt.style.transform=`rotate(${minDeg}deg)`;
     elBadgeMt.style.transform=`translate(-50%,-50%) rotate(${-minDeg}deg) scale(${sM})`;
 
-    // Cung: cập nhật mỗi frame để chạy theo kim mượt
-    updateDayArcs(h, m, s);
-    updateMinArc(m, s);
+    // Vòng và nhãn chỉ phụ thuộc giờ/phút/giây NGUYÊN và bán kính -> mỗi giây một lần là đủ
+    const sec = Math.floor(now.getTime()/1000);
+    if(sec !== drawnSec){
+      drawnSec = sec;
+      // Nhãn mốc: lọc theo thứ hôm nay + bật/tắt class 'upcoming' theo giờ hiện tại
+      updateLabelStates(h + m/60 + s/3600, now.getDay());
+      updateDayArcs(h, m, s);
+      updateMinArc(m, s);
+    }
 
     // Đồng hồ cát: giờ theo phút trôi trong giờ; phút theo giây trôi trong phút (mượt theo ms)
     const ms = now.getMilliseconds();
@@ -1460,7 +1461,7 @@
       }
 
       // Tô đậm số giờ hiện tại trên mặt (1-12; giờ 0/12 -> số 12)
-      const hourNum = (h%12)===0 ? 12 : (h%12);
+      const hourNum = gio12(h);
       numerals.forEach(el=>{
         el.classList.toggle('active', +el.dataset.n===hourNum);
       });
@@ -1552,7 +1553,7 @@
     // Chọn sẵn mốc 5 phút GẦN NHẤT SẮP TỚI (làm tròn LÊN theo thời điểm mở popup).
     function pickNextSlot(){
       const now=new Date();
-      selHour=now.getHours(); selMin=Math.ceil(now.getMinutes()/5)*5;
+      selHour=now.getHours(); selMin=(Math.floor(now.getMinutes()/5)+1)*5;   // phút đang trôi coi như đã qua, như updatePastDim()
       if(selMin>=60){ selMin=0; selHour=(selHour+1)%24; }
       selByVal(hourStrip, selHour);
       selByVal(minStrip, selMin);
