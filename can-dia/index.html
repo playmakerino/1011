@@ -317,6 +317,8 @@ const genId    = p => p + Date.now().toString(36) + Math.random().toString(36).s
 const sortByAt = a => a.sort((x,y)=>(x.at-y.at) || (x.id<y.id?-1:1));
 // deg đo từ 12 giờ theo chiều kim -> [dx,dy] lệch so với tâm
 const polar = (r,deg)=>{ const a=(deg-90)*Math.PI/180; return [r*Math.cos(a), r*Math.sin(a)]; };
+// chữ lấy từ Firebase / ô nhập -> ghép vào innerHTML mà không bị hiểu thành thẻ HTML
+const esc = s => String(s).replace(/[&<>]/g, c=>'&#'+c.charCodeAt(0)+';');
 // snapshot Firebase {id:{...}} -> mảng record đã lọc & sort
 const parseSnap = v => sortByAt(Object.keys(v||{})
   .map(id=>({id, side:v[id].side, type:v[id].type, event:String(v[id].event||''), at:+v[id].at}))
@@ -384,7 +386,7 @@ const itemsFor = side => { const seen=new Set();
 // event truyền vào -> kèm badge emoji sự việc ở góc. Ô trên ĐĨA dựng riêng tại buildBox.
 function boxHTML(side, type, cls, event){
   const faces = `<span class="f">${FACE[side]}</span>`.repeat(weightOf(type));
-  const badge = event ? `<span class="box-badge">${event}</span>` : '';
+  const badge = event ? `<span class="box-badge">${esc(event)}</span>` : '';
   return `<span class="box ${cls} ${side} ${type==='rect'?'rect':'square'}">${faces}${badge}</span>`;
 }
 function boxNode(side, type, cls){
@@ -550,9 +552,10 @@ function confirmPending(){
 /* ===== 7. RESPONSIVE SCALE + KHỞI ĐỘNG ===== */
 // Mobile: thu cân vừa BỀ NGANG (footprint = SCALE_W*s), cho cuộn dọc.
 // Desktop: thu cân vừa CHIỀU CAO (cân + reset) để KHÔNG cuộn; cap 1.4 = look gốc.
+// clientWidth, không phải innerWidth: trên Safari iPhone innerWidth đổi theo zoom hai ngón.
 function fitScale(){
   const s = window.matchMedia('(max-width:860px)').matches
-    ? Math.min(1,   Math.max(0.5, (window.innerWidth  - 24) / SCALE_W))
+    ? Math.min(1,   Math.max(0.5, (document.documentElement.clientWidth - 24) / SCALE_W))
     : Math.min(1.4, Math.max(0.7, (window.innerHeight - 80) / SCALE_H));
   $('scale').style.setProperty('--s', s.toFixed(3));
 }
