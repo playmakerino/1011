@@ -29,7 +29,7 @@ dump_path, out = sys.argv[1], sys.argv[2]
 dump = json.load(open(dump_path, encoding="utf-8"))
 try:
     old = json.load(open(out, encoding="utf-8"))
-except Exception:
+except FileNotFoundError:  # a damaged file must stop the run, not be replaced by the newest 20 videos
     old = {"handle": "", "title": "", "avatar": ""}
 existing = {v["id"]: v for v in old.get("videos") or []}
 

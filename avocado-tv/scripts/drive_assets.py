@@ -40,15 +40,15 @@ def main():
                 if not os.path.exists(dest):
                     try:
                         raw = fetch(fid)
+                        if is_pic:
+                            im = Image.open(io.BytesIO(raw)).convert("RGB")
+                            if im.width > 1280:
+                                im = im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS)
+                            im.save(dest, "JPEG", quality=82, optimize=True)
+                        else:
+                            open(dest, "wb").write(raw)
                     except Exception as e:
                         print("FAIL %s %s: %s" % (os.path.basename(path), fid, e)); failed += 1; continue
-                    if is_pic:
-                        im = Image.open(io.BytesIO(raw)).convert("RGB")
-                        if im.width > 1280:
-                            im = im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS)
-                        im.save(dest, "JPEG", quality=82, optimize=True)
-                    else:
-                        open(dest, "wb").write(raw)
                     print("got %s (%d bytes)" % (rel, os.path.getsize(dest)))
                 if v.get(field) != rel:
                     v[field] = rel; changed = True
