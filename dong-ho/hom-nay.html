@@ -251,10 +251,11 @@ canvas:focus{outline:none}
       }
     }
     let right = 0; // mép phải của nhãn cuối cùng
+    g.textAlign = 'left'; // cho mọi chữ từ đây tới cuối, kể cả khi không có tên nào trên màn hình
     for (const {e, name, w, pic, wAt, picAt, out, text} of labels) {
       const done = soon(e.from + e.len);
       if (wAt != null) {
-        g.fillStyle = e.color[0]; g.textAlign = 'left'; font(700, NAME * u);
+        g.fillStyle = e.color[0]; font(700, NAME * u);
         write(name, wAt - w / 2, top - 8.2 * u, text, out * mix(1, .55, done)); right = Math.max(right, wAt + w / 2);
       }
       if (picAt != null) {
@@ -345,7 +346,8 @@ canvas:focus{outline:none}
   // Hết giờ xem riêng (2 phút sau khi chạm hoặc nói "xem...") thì về nhìn bao quát và đi theo giờ hiện tại.
   function touch(){ until = performance.now() + 120000; }
   setInterval(() => {
-    if (performance.now() < until || move || !loaded) return;
+    if (!loaded) return;
+    if (performance.now() < until || move) return redraw(); // chỗ đang xem giữ nguyên, gạch giờ hiện tại vẫn chạy
     const [m, s] = home();
     if (Math.abs(m - mid) > span / 100 || Math.abs(s - span) > span / 50) goTo(m, s); else { mid = m; span = s; redraw(); }
   }, 1000);
@@ -364,7 +366,7 @@ canvas:focus{outline:none}
   }
 
   const fail = m => { $('err').textContent = m; };
-  if (typeof firebase === 'undefined') fail('Không tải được Firebase, kiểm tra mạng');
+  if (typeof firebase === 'undefined' || !firebase.database) fail('Không tải được Firebase, kiểm tra mạng');
   else {
     firebase.initializeApp({
       apiKey: "AIzaSyCQnlQxrXyceuYHCNnyGIEAyU_KyBQUAXs",
@@ -394,9 +396,10 @@ canvas:focus{outline:none}
   // Kéo, lăn chuột hoặc phím trái/phải của remote để đi dọc đường thẳng
   let drag = null;
   const pan = m => { touch(); move = null; mid += m; redraw(); };
-  cv.addEventListener('pointerdown', ev => { touch(); drag = {x: ev.clientX, mid}; move = null; cv.setPointerCapture(ev.pointerId); });
-  cv.addEventListener('pointermove', ev => { if (drag) { mid = drag.mid - (ev.clientX - drag.x) * span / W; redraw(); } });
-  for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, () => { drag = null; });
+  // Chỉ theo ngón chạm sau cùng: ngón khác nhúc nhích hoặc nhấc lên thì đường không nhảy
+  cv.addEventListener('pointerdown', ev => { touch(); drag = {id: ev.pointerId, x: ev.clientX, mid}; move = null; cv.setPointerCapture(ev.pointerId); });
+  cv.addEventListener('pointermove', ev => { if (drag?.id === ev.pointerId) { mid = drag.mid - (ev.clientX - drag.x) * span / W; redraw(); } });
+  for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, ev => { if (drag?.id === ev.pointerId) drag = null; });
   cv.addEventListener('wheel', ev => { ev.preventDefault(); pan((ev.deltaX + ev.deltaY) * span / W); }, {passive: false});
   addEventListener('keydown', ev => {
     if (ev.target.closest?.('a, input')) return; // đang ở thanh chuyển trang hoặc ô nhập mã

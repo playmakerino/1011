@@ -72,7 +72,8 @@
   var tracking = false;
   function trackRing() {
     var el = document.activeElement;
-    if (!el || el === document.body || el === document.documentElement) {
+    // The timeline (data-tv-arrows) fills the screen, so its ring would lie outside it: nothing to draw or follow.
+    if (!el || el === document.body || el === document.documentElement || el.hasAttribute('data-tv-arrows')) {
       ring.style.display = 'none';
       tracking = false;
       return;
