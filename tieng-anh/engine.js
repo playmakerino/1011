@@ -21,6 +21,7 @@
   // ---------- YouTube: load(lesson, onReady, onError), time(), seek(t), play() -> Promise, pause(), show(on) ----------
   function ytSource(host) {
     let p = null, apiP = null, ready = false, onReady = null, onFail = null, state = -1;
+    let want = "", up = false; // the video asked for last; the player has said it is ready and takes orders
     let lastT = 0, lastAt = 0, waitPlay = null;
     // A pause asked for takes effect a little later (a phone can run on 0.5 s into the next line): how much later
     // is measured at every stop at a line's end, kept between visits, and the next stop is asked for that much earlier.
@@ -36,7 +37,8 @@
     const api = () => apiP || (apiP = new Promise((ok, no) => {
       window.onYouTubeIframeAPIReady = ok;
       const s = document.createElement("script");
-      s.src = "https://www.youtube.com/iframe_api"; s.onerror = no;
+      s.src = "https://www.youtube.com/iframe_api";
+      s.onerror = () => { apiP = null; s.remove(); no(); }; // not kept: the next lesson opened asks again
       document.head.appendChild(s);
     }));
     function noCaptions() { try { p.unloadModule("captions"); p.unloadModule("cc"); } catch (e) {} }
@@ -60,7 +62,7 @@
     }
     return {
       load(L, readyCb, failCb) {
-        ready = false; onReady = readyCb; onFail = failCb;
+        ready = false; onReady = readyCb; onFail = failCb; want = L.yt;
         // subtitles burnt into the picture: a box hidden from cover[0] to cover[1] of its height (0 = top, 1 = bottom)
         // and from cover[2] to cover[3] of its width (whole width when not given)
         const c = L.cover || [1, 1];
@@ -90,6 +92,10 @@
                   // phone turned): tell the player its new size every time.
                   const f = p.getIframe();
                   new ResizeObserver(() => { if (f.clientWidth) p.setSize(f.clientWidth, f.clientHeight); }).observe(f);
+                  up = true;
+                  // another lesson was opened while the player was starting: it still holds the first one's video.
+                  // Ask for the right one; "cued" (onState) then says ready, as for every later video.
+                  if (want !== L.yt) { p.cueVideoById(want); return; }
                   ready = true; onReady && onReady();
                 },
                 onStateChange: onState,
@@ -97,7 +103,7 @@
                 onError: e => onFail && onFail("YouTube cannot play this video (" + (YT_ERR[e.data] || "error " + e.data) + ")."),
               },
             });
-          } else p.cueVideoById(L.yt);
+          } else if (up) p.cueVideoById(L.yt); // still starting: its onReady asks for the video wanted by then
         }, () => failCb("Could not reach YouTube. Check the internet connection."));
       },
       // getCurrentTime() only changes a few times a second: between changes, count forward from the last one,
@@ -203,7 +209,7 @@
     const v = voice; voice = null; v.dead = true;
     if (v.rec.state !== "inactive") v.rec.stop();
     v.stream.getTracks().forEach(t => t.stop());
-    if (v.audio) v.audio.pause();
+    if (v.audio) { v.audio.pause(); URL.revokeObjectURL(v.audio.src); } // the recording is not kept
   }
   function stopAll() { cancelAnimationFrame(raf); raf = 0; dropVoice(); if (ready) src.pause(); }
 
@@ -368,7 +374,7 @@
       else {
         save(true); // counts as done even when "Say it" was cut short
         const last = cur + 1 >= lesson.lines.length, missed = firstMissed();
-        if (completed || (missed < 0 ? last : last && !catchUp)) {
+        if (completed || (missed < 0 ? last || catchUp : last && !catchUp)) {
           stopAll(); completed = catchUp = false;
           save(false, Math.max(0, missed)); // opened again later: from the first missed line, or the first line
           set("finished");

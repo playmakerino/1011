@@ -109,7 +109,7 @@
      white = where the focus is, red = recording your voice. */
   .band { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:0 28px 22px; display:flex; flex-direction:column; }
   .stage { display:contents; } /* a box of its own only on the phone */
-  .art, #pTitle { display:none; } /* #pTitle: the phone only */
+  #pTitle { display:none; } /* the phone only */
   .answer { align-self:center; text-align:center; font-size:38px; line-height:1.55; max-width:1300px; margin-bottom:30px; }
   .answer span { background:rgba(8,8,8,.75); padding:0 .25em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
   .err { align-self:center; display:flex; align-items:center; gap:10px; margin-bottom:30px; padding:8px 22px; border-radius:999px; font-weight:600; background:rgba(0,0,0,.6); }
@@ -154,11 +154,11 @@
   .fin .t { font-size:40px; font-weight:800; line-height:1.1; }
   /* the icon of what to do now moves, each in its own way: headphones nod to the sound, the pencil writes, the eye
      blinks, the speech bubble and the microphone pulse, the tick pops once */
-  .now .i-listen, .art .i-listen { animation:nod 1s ease-in-out infinite; }
-  .now .i-write, .art .i-write { animation:scribble 2s ease-in-out infinite, hop .25s ease-in-out infinite alternate; }
-  .now .i-look, .art .i-look { animation:blink 1.6s ease-in-out infinite; }
-  .now .i-say, .art .i-say, .now .i-mic, .art .i-mic { animation:pulse .9s ease-in-out infinite; }
-  .now .i-tick, .art .i-tick { animation:pop .6s ease-out; }
+  .now .i-listen { animation:nod 1s ease-in-out infinite; }
+  .now .i-write { animation:scribble 2s ease-in-out infinite, hop .25s ease-in-out infinite alternate; }
+  .now .i-look { animation:blink 1.6s ease-in-out infinite; }
+  .now .i-say, .now .i-mic { animation:pulse .9s ease-in-out infinite; }
+  .now .i-tick { animation:pop .6s ease-out; }
   @keyframes nod { 0%, 100% { transform:translateY(0) rotate(0); } 25% { transform:translateY(-5px) rotate(-18deg); } 75% { transform:translateY(-5px) rotate(18deg); } }
   /* side to side, and while going, small hops up and down (four per way) */
   @keyframes scribble { 0%, 100% { transform:translateX(-7px) rotate(-10deg); } 50% { transform:translateX(7px) rotate(10deg); } }
@@ -166,7 +166,7 @@
   @keyframes blink { 0%, 60%, 76%, 100% { transform:scale(1); } 66%, 70% { transform:scale(1.2, .05); } 30% { transform:scale(1.2); } }
   @keyframes pulse { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.4); } }
   @keyframes pop { 0% { transform:scale(.2) rotate(-30deg); } 60% { transform:scale(1.6) rotate(8deg); } 100% { transform:scale(1) rotate(0); } }
-  @media (prefers-reduced-motion:reduce) { .spin { animation-duration:4s; } .now .ico, .art .ico { animation:none; } }
+  @media (prefers-reduced-motion:reduce) { .spin { animation-duration:4s; } .now .ico { animation:none; } }
 
   /* low screens (TV box, small laptop window): the same column, smaller, to leave the picture free */
   @media (max-height:620px) and (min-aspect-ratio:1/1) {
@@ -535,9 +535,15 @@ window.addEventListener("message", e => {
 });
 document.body.appendChild(probe);
 Dictation.arrows = !ON_TV; // on the TV the arrows choose a button, OK presses it
+// The two parts that move while the learner's own time is counted down (the ring on the phone reads --p, the bar
+// elsewhere has a width): found once when the band is drawn, so a frame of the countdown touches nothing else.
+let nowBox = null, nowFill = null;
 Dictation.start($("yt"), s => {
-  $("band").style.setProperty("--p", s.progress);
-  if (s.progressOnly) { document.querySelectorAll(".bar-fill").forEach(i => i.style.width = s.progress * 100 + "%"); return; }
+  if (s.progressOnly) {
+    if (nowBox) nowBox.style.setProperty("--p", s.progress);
+    if (nowFill) nowFill.style.width = s.progress * 100 + "%";
+    return;
+  }
   const c = Dictation.copy(s), fin = s.phase === "finished", band = $("band");
   const done = Math.min(s.n, Dictation.progressOf(s.lesson.id).done || 0);
   // a button chosen with the Tab key keeps the focus when the buttons are drawn again
@@ -561,7 +567,7 @@ Dictation.start($("yt"), s => {
     const noMain = s.phase === "loading" || (s.phase === "playing" && s.step === 1);
     const stepDone = ["write", "check", "done"].includes(s.phase); // nothing is playing, waiting for the learner
     band.innerHTML = '<div class="stage">' + (s.error ? '<div class="err" role="alert">' + icon("warn") + esc(s.error) + "</div>" : "") +
-      (s.text ? '<div class="answer"><span>' + esc(s.text) + "</span></div>" : s.error ? "" : '<div class="art">' + icon(c.icon) + "</div>") + "</div>" +
+      (s.text ? '<div class="answer"><span>' + esc(s.text) + "</span></div>" : "") + "</div>" +
       railHtml(s.n, done, s.cur) +
       '<div class="ctl"><div class="side l">' +
       btn("prev", "circle" + (s.cur === 0 ? " off" : ""), "prevLine()", "prev", "", "Previous line") +
@@ -575,6 +581,8 @@ Dictation.start($("yt"), s => {
       (ON_TV ? "" : btn("record", "mic" + (s.rec ? " on" : ""), "toggleRec()", "", '<span class="sw"><b>' + icon("mic") + "</b></span>", s.rec ? "Recording on" : "Recording off")) +
       "</div></div>";
   }
+  nowBox = band.querySelector(".now"); nowFill = band.querySelector(".bar-fill");
+  if (nowBox) nowBox.style.setProperty("--p", s.progress);
   // on the TV a button is always chosen: the same one again, or else the main button
   // (a dimmed one too: after Replay the focus stays on Replay)
   const again = (keep && band.querySelector('[data-k="' + keep + '"]')) || (ON_TV && band.querySelector('[data-k="primary"]:not(.off)'));
