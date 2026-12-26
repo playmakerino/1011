@@ -17,7 +17,6 @@ import sys
 import time
 
 from adb_shell.adb_device import AdbDeviceTcp
-from adb_shell.auth.keygen import keygen
 from adb_shell.auth.sign_pythonrsa import PythonRSASigner
 
 # Windows consoles often use an old code page (cp1251, cp1252 and others) that cannot print every character
@@ -83,6 +82,7 @@ def get_signer():
     # on every run, so a key written by an earlier version of this script is repaired too.
     os.makedirs(KEYDIR, mode=0o700, exist_ok=True)
     if not os.path.exists(KEY):
+        from adb_shell.auth.keygen import keygen   # only here: it loads cryptography, 0.1 s on every start
         keygen(KEY)
     if KEY != ADB_KEY:   # the stock key belongs to the user's own adb; don't touch its permissions
         restrict(KEY)

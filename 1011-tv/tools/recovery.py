@@ -25,25 +25,13 @@ import time
 # Every name from the TV or from the list ends up inside a command run by the TV's shell, so nothing
 # that could carry shell syntax is allowed through.
 PACKAGE_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+")
-HOME_RE = re.compile(r"[A-Za-z_][\w.]*/[\w.$]+")
+HOME_RE = re.compile(PACKAGE_RE.pattern + r"/[\w.$]+")
 SCALE_RE = re.compile(r"-?\d+(\.\d+)?")
 SETTINGS = ("window_animation_scale", "transition_animation_scale", "animator_duration_scale")
 # This project's own launcher. When it already owned Home before debloating, restoring Home to it
 # would leave the stock launcher off, so restore goes back to the stock one instead.
 CUSTOM_LAUNCHER = "com.gathin.tvhome"
 VERSION = 1
-# Core Android packages no list may disable: with one of these off, Android itself can stop booting
-# (#884: an original Mi TV Stick that lost its permission controller, package installer, ext services,
-# module metadata and mainline overlays never came back). The content providers in CORE_OK are the
-# exception, since tested lists turn them off and no TV feature uses them. disable.sh and disable.ps1
-# carry the same two patterns (tests/test_core_packages.py keeps the three in step).
-CORE_RE = re.compile(r"^(android|com\.android\.systemui|com\.android\.shell|com\.android\.phone|com\.android\.settings|com\.android\.tv\.settings|com\.(google\.)?android\.(permissioncontroller|packageinstaller|ext\.services|ext\.shared|modulemetadata)|com\.google\.android\.overlay\.modules.*|com\.android\.providers\..*)$")
-CORE_OK = re.compile(r"^com\.android\.providers\.(calendar|contacts|userdictionary|blockednumber)$")
-
-
-def core_packages(names):
-    """The names in a list that must never be disabled, in list order."""
-    return [n for n in names if CORE_RE.match(n) and not CORE_OK.match(n)]
 
 
 def read_list(path):
@@ -138,8 +126,8 @@ def query_home(dev):
     answer = shell(dev, "cmd package resolve-activity --brief -a android.intent.action.MAIN -c "
                         "android.intent.category.HOME")
     candidate = answer.splitlines()[-1].strip() if answer else ""
-    # Android answers "android" (the chooser) when nothing handles HOME; that is not a component and
-    # must never be written into a set-home-activity command.
+    # Android answers "android/...ResolverActivity" (the chooser) when no app holds HOME. HOME_RE refuses
+    # it: the package half must be a real package name, or load_record could not read the record back.
     return candidate if HOME_RE.fullmatch(candidate) else None
 
 

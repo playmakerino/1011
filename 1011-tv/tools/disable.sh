@@ -47,7 +47,7 @@ fi
 # Stick never came back after a list took the permission controller, package installer, ext services,
 # module metadata and the mainline overlays (#884). No switch overrides this. The content providers
 # below CORE_OK are the exception: tested lists turn them off and no TV feature uses them.
-# Keep CORE_RE and CORE_OK the same in disable.ps1 and recovery.py.
+# Keep CORE_RE and CORE_OK the same in disable.ps1.
 CORE_RE='^(android|com\.android\.systemui|com\.android\.shell|com\.android\.phone|com\.android\.settings|com\.android\.tv\.settings|com\.(google\.)?android\.(permissioncontroller|packageinstaller|ext\.services|ext\.shared|modulemetadata)|com\.google\.android\.overlay\.modules.*|com\.android\.providers\..*)$'
 CORE_OK='^com\.android\.providers\.(calendar|contacts|userdictionary|blockednumber)$'
 CORE=$(printf '%s\n' "$PKGS" | grep -E "$CORE_RE" | grep -vE "$CORE_OK" || true)
@@ -254,7 +254,7 @@ if [ -n "$PKGS" ] && [ -z "${HANDLERS_ALLOW:-}" ]; then
       </dev/null 2>/dev/null | tr -d '\r')"; then
     NAME_RE='s#^[[:space:]]*([A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+)/.*#\1#p'
     INPUT_APPS="$(printf '%s\n' "$HANDLERS" | sed '/^==$/,$d' | sed -n -E "$NAME_RE" | sort -u)"
-    SETTINGS_APPS="$(printf '%s\n' "$HANDLERS" | sed '1,/^==$/d' | sed -n -E "$NAME_RE" | sort -u)"
+    SETTINGS_APPS="$(printf '%s\n' "$HANDLERS" | sed -n '/^==$/,$p' | sed -n -E "$NAME_RE" | sort -u)"
     for p in $INPUT_APPS; do
       printf '%s\n' "$PKGS" | grep -xF "$p" >/dev/null || continue
       echo "Skipping $p: the TV opens its HDMI/AV inputs and channels with it, so with it disabled the" >&2
