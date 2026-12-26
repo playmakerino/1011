@@ -228,13 +228,15 @@
   const imgsOf = d => d ? [d.img, d.img2].filter(Boolean) : [];
   function renderView(d){
     const top = $('top'), txt = $('txt'), list = imgsOf(d);
-    const empty = !d || (!d.text && !list.length);
+    // Tin nhắn chỉ có dấu cách hay dòng trống thì coi như không có tin nhắn.
+    const lines = (d && d.text || '').split('\n').filter(l => l.trim());
+    const empty = !lines.length && !list.length;
     top.innerHTML = empty ? '' : '<b>Bài tập về nhà</b><span>Gửi vào ' + when(d.at) + '</span>';
     if (empty) txt.innerHTML = '<span class="empty">Chưa có bài tập</span>';
-    else txt.replaceChildren(...(d.text || '').split('\n').filter(l => l.trim()).map(l => {
+    else txt.replaceChildren(...lines.map(l => {
       const p = document.createElement('p'); p.textContent = l; return p;
     }));
-    $('msg').hidden = !empty && !d.text;
+    $('msg').hidden = !empty && !lines.length;
     pics.forEach((p, i) => {
       const im = p.firstElementChild;
       p.hidden = !list[i];
@@ -291,7 +293,8 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), err ? 6000 : 4000);
   }
   function dirty(){ return text.value !== saved.text || !same(imgs, saved.imgs); }
-  function refresh(){ $('savebar').classList.toggle('on', dirty()); $('clear').hidden = !text.value && !imgs.length; }
+  const saving = () => $('savebar').classList.contains('busy');  // đã bấm Lưu, Firebase chưa trả lời
+  function refresh(){ $('savebar').classList.toggle('on', dirty() || saving()); $('clear').hidden = !text.value && !imgs.length; }
   $('discard').addEventListener('click', () => { text.value = saved.text; imgs = saved.imgs.slice(); drawZone(); refresh(); });
   // Xoá hết: làm trống ô chữ và ô ảnh, chưa lưu; thanh Huỷ/Lưu hiện ra như mọi thay đổi khác.
   $('clear').addEventListener('click', () => { text.value = ''; imgs = []; drawZone(); refresh(); });
@@ -384,7 +387,7 @@
     if (!(hasText && e.target === text)) e.preventDefault();
   });
   text.addEventListener('input', refresh);
-  addEventListener('beforeunload', e => { if (dirty()) e.preventDefault(); });
+  addEventListener('beforeunload', e => { if (dirty() || saving()) e.preventDefault(); });
 
   save.addEventListener('click', () => {
     if (!ref) { toast('Không kết nối được Firebase', true); return; }
@@ -402,7 +405,8 @@
   drawZone(); meta();
   if (ref) ref.on('value', s => {
     const d = s.val() || {};
-    const wasDirty = dirty();
+    // Đang lưu cũng tính là đang sửa dở: bị từ chối thì Firebase gửi lại bài cũ, bài cũ không được đè lên ô nhập.
+    const wasDirty = dirty() || saving();
     saved = {text: d.text || '', imgs: imgsOf(d), at: d.at || 0};
     // Đang sửa dở thì không ghi đè ô nhập.
     if (!wasDirty) { text.value = saved.text; imgs = saved.imgs.slice(); drawZone(); }
