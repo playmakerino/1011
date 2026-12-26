@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f0f0f">
 <title>Avocado TV</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath fill=%22%233F7A34%22 d=%22M50,14C37,14 28,36 24,53 17,77 30,95 50,95 70,95 83,77 76,53 72,36 63,14 50,14Z%22/%3E%3Cpath fill=%22%23D7E27A%22 transform=%22translate(50 57) scale(.92) translate(-50 -57)%22 d=%22M50,14C37,14 28,36 24,53 17,77 30,95 50,95 70,95 83,77 76,53 72,36 63,14 50,14Z%22/%3E%3Ccircle fill=%22%237A4B2A%22 cx=%2250%22 cy=%2266%22 r=%2216%22/%3E%3Cpath fill=%22%23fff%22 d=%22M45,57 61,66 45,75Z%22/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://www.googleapis.com">
+<link rel="preconnect" href="https://www.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
@@ -242,7 +242,7 @@ document.documentElement.style.setProperty("--grad","url(data:image/png;base64,"
 const SIZES="(max-width:599px) calc(100vw - 28px), (max-width:1280px) calc((100vw - 80px)/3), 400px";
 
 const decoder=document.createElement("textarea");
-const decode=t=>{ decoder.innerHTML=t||""; return decoder.value; };
+const decode=t=>{ if(!t||!/[&<\r\n\0]/.test(t)) return t||""; decoder.innerHTML=t; return decoder.value; }; // plain text comes back unchanged: only text with an entity or a line break needs the parser
 const ESC={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"};
 const esc=t=>(t||"").replace(/[&<>"]/g,c=>ESC[c]);
 // Enter / Space (D-pad OK) activate a div like a click does
@@ -293,14 +293,16 @@ function api(path,params){
 // then re-fetched; the fresh copy only touches the screen when it differs from what was drawn.
 const CK="tv1:";
 const HOME_KEY="home:"+SOURCES.map(s=>s.id).join(","); // changing the source list invalidates the cached home
+try{ Object.keys(localStorage).forEach(k=>{ if(k.startsWith(CK+"home:")&&k!==CK+HOME_KEY) localStorage.removeItem(k); }); }catch(_){} // the copy of an earlier source list is never read again
 function cacheGet(k){ try{ const s=localStorage.getItem(CK+k); return s?{s,v:JSON.parse(s)}:null; }catch(_){ return null; } }
 function cacheSet(k,s){ try{ localStorage.setItem(CK+k,s); }catch(_){ try{ cacheClear(); localStorage.setItem(CK+k,s); }catch(__){} } }
 function cacheClear(){ try{ Object.keys(localStorage).filter(x=>x.startsWith(CK)).forEach(x=>localStorage.removeItem(x)); }catch(_){} }
 // paint(value) runs synchronously with the cached value (if any), then again with the fetched one if it differs.
 // Resolves once the fetch settles; rejects only when there was nothing cached to fall back on.
-async function swr(key,fetcher,paint){
+async function swr(key,fetcher,paint,blank){
   let c=cacheGet(key);
   if(c){ try{ paint(c.v); }catch(_){ c=null; try{ localStorage.removeItem(CK+key); }catch(__){} } } // a bad copy must never block the fetch
+  else if(blank) blank(); // nothing cached: placeholders until the fetch is in
   try{
     const v=await fetcher(), s=JSON.stringify(v);
     if(!c||s!==c.s){ cacheSet(key,s); paint(v); }
@@ -405,9 +407,11 @@ async function fetchHome(){
       else if(s.type==="drive") tt[s.id]=await fetchDrive(s.file).catch(()=>({title:s.id,videos:[]}));
     })
   ]);
+  // a playlist or channel YouTube no longer returns keeps its last known tile (else a blank one): it must not stop the whole home
+  const lost=(s,type)=>meta[s.id]||{ title:s.handle?handleOf(s):s.id, thumb:{s:"",ss:""}, avatar:"", playlistId:s.playlistId, type, count:null };
   return SOURCES.map(s=>{
     if(s.type==="playlist"){
-      const it=byPl[s.playlistId]; if(!it) throw new Error("Playlist not found: "+s.playlistId);
+      const it=byPl[s.playlistId]; if(!it) return lost(s,"Playlist");
       return { title:decode(it.snippet.title), thumb:thumbs(it.snippet.thumbnails), avatar:avpick(it.snippet.thumbnails),
                playlistId:s.playlistId, type:"Playlist", count:it.contentDetails?.itemCount??null };
     }
@@ -428,7 +432,7 @@ async function fetchHome(){
       const d=tt[s.id], videos=d.videos||[]; // tile: the first file's Drive thumbnail
       return { title:d.title||s.id, thumb:{s:videos[0]?driveCover(videos[0],1280):"",ss:""}, avatar:"", type:videos.length===1&&!s.series?"Movie":"Series", drive:true, count:videos.length>1||s.series?videos.length:null, videos };
     }
-    const {it,thumb}=ch[s.id]; if(!it) throw new Error("Channel not found: "+s.handle);
+    const {it,thumb}=ch[s.id]; if(!it) return lost(s,"Channel");
     return { title:decode(it.snippet.title), thumb:thumb||thumbs(it.snippet.thumbnails), avatar:avpick(it.snippet.thumbnails),
              channelId:it.id, playlistId:it.contentDetails.relatedPlaylists.uploads, type:"Channel",
              count:Number(it.statistics?.videoCount)||null };
@@ -456,8 +460,7 @@ async function renderHome(seq){
     });
     refocus(homeEl,fi); painted=true;
   };
-  if(!cacheGet(HOME_KEY)) homeEl.innerHTML=skeletonsSrc(SOURCES.length);
-  try{ await swr(HOME_KEY,fetchHome,paint); }
+  try{ await swr(HOME_KEY,fetchHome,paint,()=>{ homeEl.innerHTML=skeletonsSrc(SOURCES.length); }); }
   catch(e){ if(seq!==navSeq||painted) return; homeEl.innerHTML=""; showState("Couldn't load the list.",e,true); }
 }
 
@@ -497,8 +500,7 @@ async function showChannel(id,seq){
     if(!list.length) showState("No playlists here.");
     painted=true;
   };
-  if(!cacheGet("pls:"+cid)) homeEl.innerHTML=skeletonsSrc(6);
-  try{ await swr("pls:"+cid,()=>fetchPlaylists(cid),paint); }
+  try{ await swr("pls:"+cid,()=>fetchPlaylists(cid),paint,()=>{ homeEl.innerHTML=skeletonsSrc(6); }); }
   catch(e){ if(seq!==navSeq||painted) return; homeEl.innerHTML=""; showState("Couldn't load playlists.",e,true); }
 }
 
@@ -544,7 +546,6 @@ async function loadVideos(first,seq){
   if(cur.pending===key) return; // that page is already on its way (D-pad and scroll can both ask)
   const stale=()=>seq!==navSeq||cur.kind!=="videos"||cur.key!==pid;
   cur.pending=key;
-  if(first&&!cacheGet(key)) gridEl.innerHTML=skeletons(8);
   let painted=false;
   const paint=page=>{
     if(stale()) return;
@@ -564,7 +565,10 @@ async function loadVideos(first,seq){
     if(io&&gridEl.lastElementChild){ if(ytSentinel) io.unobserve(ytSentinel); ytSentinel=gridEl.lastElementChild; io.observe(ytSentinel); }
     if(!gridEl.children.length) showState("No videos here yet.");
   };
-  try{ await swr(key,()=>fetchVideoPage(pid,token),paint); }
+  try{
+    await swr(key,()=>fetchVideoPage(pid,token),paint,()=>{ if(first) gridEl.innerHTML=skeletons(8); });
+    if(!stale()&&io&&ytSentinel){ io.unobserve(ytSentinel); io.observe(ytSentinel); } // the end may have scrolled near while this page was still pending (ignored then): report it again
+  }
   catch(e){ if(stale()||painted) return; if(first) gridEl.innerHTML=""; showState("Couldn't load videos.",e,first); }
   finally{ if(!stale()&&cur.pending===key) cur.pending=null; }
 }
@@ -615,8 +619,7 @@ async function showVideoList(id,seq){
     if(!items.length) showState("No videos here yet.");
     painted=true;
   };
-  if(!cacheGet("vl:"+id)) gridEl.innerHTML=skeletons(src.videoIds.length);
-  try{ await swr("vl:"+id,()=>fetchVideoList(src.videoIds),paint); }
+  try{ await swr("vl:"+id,()=>fetchVideoList(src.videoIds),paint,()=>{ gridEl.innerHTML=skeletons(src.videoIds.length); }); }
   catch(e){ if(seq!==navSeq||painted) return; gridEl.innerHTML=""; showState("Couldn't load videos.",e,true); }
 }
 
@@ -663,8 +666,7 @@ async function showDrive(id,seq){
     if(!list.length) showState("No videos here yet.");
     painted=true;
   };
-  if(!cacheGet("dr:"+id)) gridEl.innerHTML=skeletons(8);
-  try{ await swr("dr:"+id,()=>fetchDrive(src.file),paint); }
+  try{ await swr("dr:"+id,()=>fetchDrive(src.file),paint,()=>{ gridEl.innerHTML=skeletons(8); }); }
   catch(e){ if(seq!==navSeq||painted) return; gridEl.innerHTML=""; showState("Couldn't load videos.",e,true); }
 }
 
@@ -801,9 +803,8 @@ async function showTikTok(id,seq){
     if(!ttList.length) showState("No videos here yet.");
     painted=true;
   };
-  if(meta[id]?.videos?.length) paint({videos:meta[id].videos,title:meta[id].title});
-  if(!painted && !cacheGet("tt:"+src.file)) ttgridEl.innerHTML=ttSkeletons(12);
-  try{ await swr("tt:"+src.file,()=>fetchTikTok(src.file),d=>{ if(meta[id]) meta[id].videos=d.videos; paint(d); }); }
+  try{ await swr("tt:"+src.file,()=>fetchTikTok(src.file),d=>{ if(meta[id]) meta[id].videos=d.videos; paint(d); },
+    ()=>{ if(meta[id]?.videos?.length) paint({videos:meta[id].videos,title:meta[id].title}); else ttgridEl.innerHTML=ttSkeletons(12); }); } // no copy of its own yet: the list the home screen holds
   catch(e){ if(seq!==navSeq||painted) return; ttgridEl.innerHTML=""; showState("Couldn't load videos.",e,true); }
 }
 
@@ -940,7 +941,9 @@ function createPlayer(subs){
 }
 function initPlayer(){
   window.onYouTubeIframeAPIReady=()=>createPlayer(currentSubs);
-  const s=document.createElement("script"); s.src="https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+  const s=document.createElement("script"); s.src="https://www.youtube.com/iframe_api";
+  s.onerror=()=>{ s.remove(); setTimeout(initPlayer,5000); }; // a network hiccup at start must not leave every video on a black screen until the app restarts
+  document.head.appendChild(s);
 }
 function ensurePlayer(){ if(yt && ytSubs!==currentSubs) createPlayer(currentSubs); }
 function startVideo(r){
@@ -997,7 +1000,7 @@ function dvPlay(list,i){
   dvEl.poster=v.th.s; dvEl.src=driveUrl(v.id);
   dvClearTracks();
   if((v.subId||v.subFile)&&currentSubs) fetchSub(v.subId,v.subFmt,v.subFile).then(url=>{
-    if(dvList!==list||dvIndex!==i){ URL.revokeObjectURL(url); return; } // another file started meanwhile
+    if(dvList!==list||dvIndex!==i||dvEl.querySelector("track")){ URL.revokeObjectURL(url); return; } // another file started meanwhile, or this one was closed and reopened and already has its subtitles
     const t=document.createElement("track"); t.kind="subtitles"; t.src=url; t.default=true; dvEl.appendChild(t);
     try{ t.track.mode="showing"; }catch(_){}
   }).catch(()=>{}); // no subtitles is not an error worth a toast
