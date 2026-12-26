@@ -20,14 +20,16 @@ CACHE = Path(__file__).resolve().parent / "cache"
 def sound(vid):
     """The sound of a YouTube video, downloaded once into the cache."""
     CACHE.mkdir(exist_ok=True)
-    have = next(CACHE.glob(vid + ".audio.*"), None)
+    # not what a cut-off download leaves (.part, .part-Frag7, .ytdl): yt-dlp goes on with that by itself
+    whole = lambda: next((f for f in CACHE.glob(vid + ".audio.*") if ".part" not in f.name and f.suffix != ".ytdl"), None)
+    have = whole()
     if have:
         return have
     ytdlp = shutil.which("yt-dlp") or sys.exit("yt-dlp not found (winget install yt-dlp.yt-dlp)")
     subprocess.run([ytdlp, "-f", "bestaudio[ext=m4a]/bestaudio", "-o", str(CACHE / (vid + ".audio.%(ext)s")),
                     "https://www.youtube.com/watch?v=" + vid], capture_output=True, text=True, encoding="utf-8",
                    stdin=subprocess.DEVNULL)
-    return next(CACHE.glob(vid + ".audio.*"), None) or sys.exit("Could not download the sound of " + vid)
+    return whole() or sys.exit("Could not download the sound of " + vid)
 
 
 def heard(vid):

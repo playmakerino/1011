@@ -111,6 +111,8 @@ def names_in(items):
     for it in items:
         for m in re.finditer(r"[A-Za-z']+", it["t"]):
             w = m.group().removesuffix("'s")
+            if not w:
+                continue
             before = it["t"][:m.start()].rstrip()
             if w[0].islower():
                 small.add(w.lower())
@@ -166,12 +168,12 @@ def slug(title):
     return s[:40].rstrip("-") or "lesson"
 
 
-def download_subs(vid, folder):
+def download_subs(vid, folder, want_title=True):
     """The video title and the English .srt written by people, or None."""
     ytdlp = shutil.which("yt-dlp") or sys.exit("yt-dlp not found (winget install yt-dlp.yt-dlp)")
     url = "https://www.youtube.com/watch?v=" + vid
-    title = subprocess.run([ytdlp, "--skip-download", "--print", "%(title)s", url], capture_output=True,
-                           text=True, encoding="utf-8").stdout.strip()
+    title = subprocess.run([ytdlp, "--skip-download", "--encoding", "utf-8", "--print", "%(title)s", url], capture_output=True,
+                           text=True, encoding="utf-8").stdout.strip() if want_title else ""
     subprocess.run([ytdlp, "--skip-download", "--write-subs", "--sub-langs", "en.*,en", "--sub-format", "srt/best",
                     "--convert-subs", "srt", "-o", str(Path(folder) / "sub.%(ext)s"), url],
                    capture_output=True, text=True, encoding="utf-8")
@@ -210,7 +212,7 @@ def main():
         if "--srt" in opt:
             yt_title, srt = "", Path(opt["--srt"])
         else:
-            yt_title, srt = download_subs(vid, tmp)
+            yt_title, srt = download_subs(vid, tmp, not opt.get("--title"))
         title = opt.get("--title") or yt_title or vid
         lesson_id = opt.get("--id") or slug(title)
         out = Path(__file__).resolve().parent.parent / "lessons" / f"{lesson_id}.js"

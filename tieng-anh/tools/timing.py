@@ -126,7 +126,6 @@ def time_lines(lines, words):
             if p[k] is None:
                 lo = max((x for x in known if x < k), default=None)
                 hi = min((x for x in known if x > k), default=None)
-                first[k] = last[k] = None
                 if lo is not None and hi is not None and p[hi] - p[lo] > 1:
                     first[k], last[k] = p[lo] + 1, p[hi] - 1
                 elif lo is not None:
@@ -143,10 +142,10 @@ def time_lines(lines, words):
             # words at the edge that were not recognised: leave time for them
             miss1 = next((k for k in range(hi - lo) if p[lo + k] is not None), 0)
             miss2 = next((k for k in range(hi - lo) if p[hi - 1 - k] is not None), 0)
-            s = max(s - 0.35 * miss1, min(s, before + 0.02)) if i == first[lo] and miss1 and p[lo] is None else s
+            s = max(s - 0.35 * miss1, min(s, before + 0.02)) if miss1 else s
             e = min(e + 0.45 * miss2, max(e, after - 0.02)) if miss2 else e
             out.append({"s": round(s - max(0, min(BEFORE, (s - before) / 2)), 2), "e": round(e + max(0, min(AFTER, (after - e) / 2)), 2),
-                        "t": " ".join(ts[lo:hi]), **({"unsure": True} if miss1 or miss2 else {})})
+                        "t": " ".join(ts[lo:hi]), **({"unsure": True} if miss1 or miss2 or all(x is None for x in p[lo:hi]) else {})})
     for a, b in zip(out, out[1:]):   # room left for an unrecognised word may reach into the line before
         if b["s"] < a["e"] < b["e"] and b["s"] > a["s"] + 0.5:
             a["e"] = b["s"]

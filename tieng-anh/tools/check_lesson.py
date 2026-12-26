@@ -187,7 +187,7 @@ def check(lesson_id, client):
     words = heard(lesson["yt"])
     src = sound(lesson["yt"])
     found = places(lesson, words)
-    tmp = CACHE / "clip.mp3"
+    tmp = CACHE / f"{lesson_id}.clip.mp3"   # its own name: two checks can run at the same time
     for p in found:
         p["scribe"] = p.pop("heard")
         p["gemini"] = ask(client, lesson.get("show", lesson["title"]), clip(src, p["s"] - 0.15, p["e"] + 0.15, tmp), p["lesson"], p["scribe"])
@@ -212,6 +212,10 @@ def apply(lesson_id):
     lesson = load(lesson_id)
     found = json.loads((CACHE / f"{lesson_id}.check.json").read_text(encoding="utf-8"))
     lines = lesson["lines"]
+    stale = next((p for p in found if p["line"] is not None and (p["line"] >= len(lines) or lines[p["line"]]["t"] != p["lesson"])), None)
+    if stale:   # the line numbers of an old check point at other lines now
+        print(f"{lesson_id}: NOT applied, the lesson changed since it was checked (line {stale['line'] + 1} was {stale['lesson']!r}): check it again")
+        return
     mum = any("Mum" in L["t"] for L in lines)   # a British or Australian show: Scribe writes "Mom"
     common = set((Path(__file__).resolve().parent / "common_words.txt").read_text(encoding="utf-8").split())
     def mumify(t):
@@ -252,14 +256,15 @@ def apply(lesson_id):
                 drop.add(p["line"])
         elif p["verdict"] == "drop":
             drop.add(p["line"])
-        elif p["verdict"] == "fix" and p["kind"] == "missing":
+        elif p["verdict"] == "fix" and p["kind"] == "missing" and not any(
+                L["s"] <= (p["s"] + p["e"]) / 2 <= L["e"] and same(L["t"], p["scribe"]) for L in lines):   # not a second time
             added.append({"s": round(p["s"] - 0.12, 2), "e": round(p["e"] + 0.25, 2), "t": text(p), "added": True})
     lines = [L for n, L in enumerate(lines) if n not in drop] + added
     lines.sort(key=lambda L: L["s"])
     for a, b in zip(lines, lines[1:]):   # a new line must not reach into its neighbours
         if a["e"] > b["s"]:
             if b.get("added"): b["s"] = a["e"]
-            else: a["e"] = b["s"]
+            elif a.get("added"): a["e"] = b["s"]
     for L in lines:
         L.pop("added", None)
     lesson["lines"] = lines
