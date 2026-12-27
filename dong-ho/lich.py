@@ -33,18 +33,14 @@ TODAY = NOW // DAY
 # Từ trong tên (đủ dấu) và hình của nó, từ đứng trước được chọn trước nên từ chung chung để cuối. Emoji chỉ là khoá
 # để trang tivi tra hình vẽ trong hinh.js: thêm ở đây thì vẽ thêm ở đó. Việc lạ và việc chỉ vài phút thì không có hình
 PICTURES = [(word, icon) for icon, words in (
-    ("", "ngủ dậy"), ("😴", "ngủ, nghỉ trưa"), ("🛋️", "nghỉ"),
-    ("🎹", "đàn, piano"), ("🎸", "ghi ta, guitar"), ("🎵", "hát, nghe nhạc"), ("💃", "nhảy, múa"), ("🎨", "vẽ, tô màu"),
-    ("📖", "tiếng anh"), ("🔢", "toán"), ("📝", "bài tập, làm bài, học bài, viết, tiếng việt"), ("🎒", "soạn sách, soạn cặp, chuẩn bị đồ"),
-    ("🏫", "đi học, đến trường"), ("📚", "đọc sách, đọc truyện, kể chuyện"),
-    ("🦷", "đánh răng"), ("🛁", "tắm, gội đầu"), ("🧹", "dọn dẹp, dọn nhà, dọn phòng, quét nhà, lau nhà"), ("📞", "gọi điện"),
-    ("🍳", "nấu ăn, nấu cơm"), ("🍽️", "rửa bát, rửa chén, dọn cơm"), ("🍜", "ăn sáng, ăn phở, ăn bún"),
-    ("🍎", "ăn nhẹ, ăn vặt, ăn hoa quả, ăn trái cây"),
-    ("🧩", "xếp hình, lego"), ("🎮", "chơi game, điện tử"), ("♟️", "cờ"), ("📺", "xem tivi, xem ti vi, xem phim, xem hoạt hình"),
-    ("🏸", "cầu lông"), ("🏀", "bóng rổ"), ("⚽", "bóng đá, đá bóng, chơi bóng"), ("🏊", "bơi"), ("🚲", "xe đạp, đạp xe"),
-    ("🏃", "chạy, thể dục, thể thao"), ("🌳", "nhà bóng"), ("🏡", "chơi nhà, chơi ở nhà bạn, sang nhà bạn, qua nhà bạn, đến nhà bạn"),
-    ("🌳", "đi dạo, đi chơi, công viên"), ("🛒", "đi chợ, đi siêu thị, mua sắm"),
-    ("🍚", "ăn"), ("🧸", "chơi"), ("📚", "học"),
+    ("", "ngủ dậy, nấu ăn, dọn đồ chơi, guitar, ghi ta"), ("😴", "ngủ, nghỉ trưa"),
+    ("🎹", "đàn, piano"), ("🩰", "múa"), ("🎨", "vẽ, tô màu"),
+    ("🔤", "đi học tiếng anh, lớp tiếng anh, trung tâm tiếng anh, tiếng anh ở trung tâm"), ("📖", "tiếng anh"),
+    ("📚", "đọc sách, đọc truyện, kể chuyện, nghe kể chuyện"), ("📝", "bài tập, làm bài, học bài"), ("🎒", "soạn sách, soạn cặp, soạn bài, chuẩn bị đồ, chuẩn bị sách"),
+    ("🦷", "đánh răng"), ("🛁", "tắm, gội đầu"), ("♟️", "cờ"), ("📺", "xem tivi, xem ti vi, xem phim, xem hoạt hình"),
+    ("🏸", "cầu lông"), ("🏀", "bóng rổ"), ("", "chơi game, điện tử, chơi bóng, chơi bóng đá, chơi thể thao"),
+    ("🛝", "nhà bóng, công viên, cầu trượt"), ("🏡", "chơi nhà, nhà bạn"), ("☕", "cà phê, cafe, quán nước"),
+    ("🛝", "đi chơi"), ("🍚", "ăn"), ("🧸", "chơi"),
 ) for word in words.split(", ")]
 
 
@@ -182,10 +178,11 @@ def options():
     return o
 
 
-def picture(name):
-    """Khoá hình theo từ đầu tiên của PICTURES có trong tên; rỗng thì tivi chỉ hiện tên."""
-    t = f" {' '.join(unicodedata.normalize('NFC', name.lower()).split())} "
-    return next((icon for word, icon in PICTURES if f" {word} " in t), "")
+def picture(e):
+    """Khoá hình theo từ đầu tiên của PICTURES có trong tên; rỗng thì tivi chỉ hiện tên. Đi chơi từ 6 giờ tối là sang nhà bạn."""
+    t = f" {' '.join(unicodedata.normalize('NFC', e['ten'].lower()).split())} "
+    word, icon = next((p for p in PICTURES if f" {p[0]} " in t), ("", ""))
+    return "🏡" if word == "đi chơi" and not 5 * 60 <= e["tu"] % DAY < 18 * 60 else icon
 
 
 def add(items, o, used_ids):
@@ -204,7 +201,7 @@ def add(items, o, used_ids):
         tu = d + clock(o.luc)
     used = [e["mau"] for e in items if e["tu"] // DAY == tu // DAY]
     new = {"id": str(max(used_ids, default=0) + 1), "ten": o.ten[:1].upper() + o.ten[1:], "tu": tu, "dai": 0,
-           "mau": min(range(5), key=used.count), "hinh": picture(o.ten)}
+           "mau": min(range(5), key=used.count)}
     if o.dai:  # giờ kết thúc nhỏ hơn giờ bắt đầu là sang ngày hôm sau
         new["dai"] = (clock(o.dai[4:]) - tu) % DAY if o.dai.startswith("den:") else number(o.dai)
         items.append(new)
@@ -222,7 +219,7 @@ def change(items, o):
     if o.dai:
         e["dai"] = number(o.dai, e["dai"])
     if o.ten:
-        e["ten"], e["hinh"] = o.ten, picture(o.ten)
+        e["ten"] = o.ten
     return [e] if o.luc or o.dai or o.ngay else []
 
 
@@ -300,7 +297,7 @@ def main():
     if o.lenh != "hoantac":
         items = [e for e in items if e["tu"] + e["dai"] > NOW - DAY]  # bỏ việc đã xong hơn 1 ngày
         for e in items:
-            e.setdefault("hinh", picture(e["ten"]))  # việc thêm từ trước khi có hình
+            e["hinh"] = picture(e)  # tính lại mỗi lần sửa: hình đổi theo tên và giờ
     finish("XONG", items, before)
 
 

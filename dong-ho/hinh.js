@@ -3,7 +3,7 @@
 window.HINH = (function(){
   let g; // canvas đang vẽ
   const INK = '#23252d', FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
-  const RED = '#ff4f6d', BLUE = '#4b6bff', SKY = '#4fc3ff', GREEN = '#12b886', YELLOW = '#ffd43b', WOOD = '#8a5a3c', SKIN = '#ffd3b0', GREY = '#8d9ab3';
+  const RED = '#ff4f6d', BLUE = '#4b6bff', SKY = '#4fc3ff', GREEN = '#12b886', YELLOW = '#ffd43b', WOOD = '#8a5a3c', SKIN = '#ffd3b0', GREY = '#8d9ab3', HAIR = '#6b4226';
   const clamp = v => Math.max(0, Math.min(1, v)), mix = (a, b, t) => a + (b - a) * t;
   const ease = t => t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
 
@@ -15,12 +15,19 @@ window.HINH = (function(){
   function path(d, f, s, w = 4){ const p = new Path2D(d); g.lineCap = g.lineJoin = 'round'; if (f) { g.fillStyle = f; g.fill(p); } if (s) { g.strokeStyle = s; g.lineWidth = w; g.stroke(p); } }
   function at(x, y, r, f){ g.save(); g.translate(x, y); g.rotate(r); f(); g.restore(); }
   function word(s, x, y, z, c){ g.fillStyle = c; g.textAlign = 'center'; g.font = '700 ' + z + 'px ' + FONT; g.fillText(s, x, y); }
-  function note(x, y, c){ g.fillStyle = c; g.beginPath(); g.ellipse(x, y, 6, 4.6, -.4, 0, 7); g.fill(); line(2.8, c, [x + 4.6, y - 1], [x + 4.6, y - 17], [x + 12, y - 13]); }
+  // Đầu nhìn thẳng, chung cho mọi người trong bộ hình, r từ 12 đến 15; asleep: nhắm mắt, miệng tự vẽ
+  function face(x, y, r, asleep){
+    dot(x, y, r, SKIN); path(`M${x - r} ${y}a${r} ${r} 0 0 1 ${2 * r} 0Q${x + r * .3} ${y - r * .2} ${x} ${y - r * .6}Q${x - r * .3} ${y - r * .2} ${x - r} ${y}z`, HAIR, HAIR, 1.5);
+    for (const k of [-.38, .38]) asleep ? path(`M${x + r * (k - .2)} ${y + r * .2}q${r * .2} ${r * .22} ${r * .4} 0`, null, INK, 2) : dot(x + r * k, y + r * .22, r * .14, INK);
+    if (!asleep) path(`M${x - r * .3} ${y + r * .5}q${r * .3} ${r * .3} ${r * .6} 0`, null, '#c4574a', 2);
+  }
+  // Bé gái tóc búi hai bên, dùng cho mọi bạn nhỏ
+  function girl(x, y, r, asleep){ for (const k of [-1, 1]) dot(x + k * r * .96, y - r * .4, r * .4, HAIR); face(x, y, r, asleep); }
   // Các thứ bay lên rồi tan (bọt, hơi nóng); đứng yên thì vẫn thấy
   function rise(t, a, n, f){ for (let i = 0; i < n; i++) { const p = mix((i + .5) / n, (t * .5 + i / n) % 1, a); faded(mix(1, Math.sin(Math.PI * p) * 1.6, a), () => f(i, p)); } }
-  const bubbles = (t, a, n, x, y, w) => rise(t, a, n, (i, p) => { g.strokeStyle = '#6db8f0'; g.lineWidth = 2.2; g.fillStyle = '#e6f5ff'; g.beginPath(); g.arc(x + (i * 37 % 100) / 100 * w, y - p * 26, 3.5 + i % 3 * 2, 0, 7); g.fill(); g.stroke(); });
+  const bubbles = (t, a, n, x, y, w) => rise(t, a, n, (i, p) => dot(x + (i * 37 % 100) / 100 * w, y - p * 26, 4.5 + i % 3 * 2, '#9ed4f8'));
   const steam = (t, a, y) => { for (const x of [-14, 0, 14]) { const s = a * 3 * Math.sin(t * 4 + x); path(`M${x} ${y}q${-6 + s} -6 0 -11q${6 + s} -5 0 -11`, null, '#c3ccdb', 3.4); } };
-  const sticks = (r) => at(22, -6, r, () => { line(4, WOOD, [-8, 4], [18, -40]); line(4, WOOD, [0, 5], [27, -36]); });
+  const sticks = (r) => at(14, -6, r, () => { line(4, WOOD, [-8, 4], [18, -40]); line(4, WOOD, [0, 5], [27, -36]); });
 
   function piano(t, a, [c, d]){
     box(-48, -22, 96, 60, 9, c);
@@ -52,10 +59,8 @@ window.HINH = (function(){
     const b = a * Math.sin(t * 1.9);
     box(-49, -24, 8, 66, 4, WOOD); box(42, 2, 7, 40, 3.5, WOOD); box(-46, 24, 92, 11, 3, WOOD);
     box(-41, 4, 34, 21, 9, '#d9e2f5');
-    dot(-21, -1, 14.5, SKIN);
-    g.fillStyle = INK; g.beginPath(); g.arc(-21, -1, 14.5, Math.PI * .93, Math.PI * 1.93); g.quadraticCurveTo(-20, -8, -35, 2); g.fill();
-    for (const x of [-26, -15]) { g.strokeStyle = INK; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.arc(x, 1, 3, .3, Math.PI - .3); g.stroke(); }
-    dot(-20.5, 8, 1.6 + .7 * b, '#c4574a');
+    girl(-21, -1, 14.5, true);
+    dot(-21, 8, 1.6 + .7 * b, '#c4574a');
     const h = 5 + 3 * b; // chăn phồng lên theo nhịp thở
     g.fillStyle = c; g.beginPath(); g.moveTo(-13, 27); g.quadraticCurveTo(-13, 7 - h / 2, 6, 5 - h); g.quadraticCurveTo(38, 2 - h, 43, 18); g.lineTo(43, 27); g.closePath(); g.fill();
     g.fillStyle = d; g.beginPath(); g.moveTo(-13, 27); g.quadraticCurveTo(-13, 7 - h / 2, 6, 5 - h); g.quadraticCurveTo(-3, 13, -3, 27); g.closePath(); g.fill();
@@ -75,129 +80,44 @@ window.HINH = (function(){
   }
 
   function teeth(t, a, [c, d]){
-    g.save(); g.translate(-3, 8); g.fillStyle = '#e3f1ff'; g.strokeStyle = '#9cc7ee'; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath(); // cái răng
+    g.save(); g.translate(-3, 8); g.fillStyle = g.strokeStyle = '#cfe6fb'; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath(); // cái răng
     g.moveTo(0, -20); g.bezierCurveTo(16, -31, 33, -22, 31, -2); g.bezierCurveTo(30, 12, 25, 33, 18, 33); g.bezierCurveTo(10, 33, 11, 14, 0, 14); g.bezierCurveTo(-11, 14, -10, 33, -18, 33); g.bezierCurveTo(-25, 33, -30, 12, -31, -2); g.bezierCurveTo(-33, -22, -16, -31, 0, -20); g.closePath(); g.fill(); g.stroke();
     dot(-10, -4, 2.8, INK); dot(10, -4, 2.8, INK); g.strokeStyle = INK; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, 6, .35, Math.PI - .35); g.stroke(); g.restore();
     const x = a * 9 * Math.sin(t * 9); g.save(); g.translate(x, -22); g.rotate(-.12); // bàn chải đưa qua lại
-    for (let i = 0; i < 6; i++) box(-27 + i * 6, -3, 5, 13, 1.5, i % 2 ? SKY : '#bfe6ff');
+    for (let i = 0; i < 6; i++) box(-27 + i * 6, -3, 5, 13, 1.5, i % 2 ? SKY : '#93d7fb');
     box(-31, -12, 78, 10, 5, c); box(18, -12, 29, 10, 5, d); g.restore();
-    for (let i = 0; i < 5; i++) { const p = (t * .6 + i / 5) % 1; faded(a * Math.sin(Math.PI * p), () => { g.strokeStyle = '#6db8f0'; g.lineWidth = 2; g.beginPath(); g.arc(-38 + i * 17 + 3 * Math.sin(t * 2 + i), mix(-8, -44, p), 2.5 + i % 3 * 1.6, 0, 7); g.stroke(); }); }
+    for (let i = 0; i < 5; i++) { const p = (t * .6 + i / 5) % 1; faded(a * Math.sin(Math.PI * p), () => { dot(-38 + i * 17 + 3 * Math.sin(t * 2 + i), mix(-8, -44, p), 3.5 + i % 3 * 1.6, '#9ed4f8'); }); }
   }
 
   function badminton(t, a, [c, d]){
     const p = t * .8 % 1, sw = a * Math.pow(Math.max(0, Math.cos(2 * Math.PI * p)), 6); // vợt vung lên khi cầu tới
     g.save(); g.translate(-32, 42); g.rotate(.62 - .22 * a + .4 * sw);
     line(4, INK, [0, -14], [0, -44]); box(-4, -20, 8, 26, 4, c);
-    g.beginPath(); g.ellipse(0, -65, 18, 22, 0, 0, 7); g.save(); g.fillStyle = '#eefaf3'; g.fill(); g.clip();
-    for (let i = -3; i < 4; i++) { line(1.1, '#7fcfae', [i * 6, -90], [i * 6, -40]); line(1.1, '#7fcfae', [-20, -65 + i * 6.4], [20, -65 + i * 6.4]); }
+    g.beginPath(); g.ellipse(0, -65, 18, 22, 0, 0, 7); g.save(); g.fillStyle = '#f1f5fb'; g.fill(); g.clip();
+    for (let i = -3; i < 4; i++) { line(1.1, '#b9c5da', [i * 6, -90], [i * 6, -40]); line(1.1, '#b9c5da', [-20, -65 + i * 6.4], [20, -65 + i * 6.4]); }
     g.restore(); g.lineWidth = 5; g.strokeStyle = c; g.beginPath(); g.ellipse(0, -65, 18, 22, 0, 0, 7); g.stroke(); g.restore();
     const fly = Math.sin(Math.PI * p), x = mix(33, 27 + 15 * fly, a), y = mix(22, 6 - 46 * fly, a); // quả cầu bay lên rồi rơi xuống vợt
-    g.save(); g.translate(x, y); g.rotate(mix(-.5, p < .5 ? .5 : Math.PI - .3, a * ease(clamp(p * 4 - 1.5)))); g.scale(.95, .95);
+    g.save(); g.translate(x, y); g.rotate(mix(-.5, mix(Math.PI + .3, .3, ease(clamp(p * 4 - 1.5))), a)); g.scale(.95, .95);
     g.fillStyle = '#dfe6f2'; g.beginPath(); g.moveTo(-5, 5); g.lineTo(-13, -17); g.quadraticCurveTo(0, -22, 13, -17); g.lineTo(5, 5); g.closePath(); g.fill();
     for (const k of [-1, 0, 1]) line(1.5, GREY, [k * 3.4, 4], [k * 8.5, -17]); line(1.5, GREY, [-8.5, -6], [8.5, -6]);
     g.fillStyle = RED; g.beginPath(); g.arc(0, 5, 6.6, 0, Math.PI); g.lineTo(-6.6, 3); g.lineTo(6.6, 3); g.fill(); g.restore();
   }
 
-  function person(c, x, y, lean, arms, legs){ // arms, legs: mỗi tay chân là góc khớp trên và khớp dưới, 0 là buông thẳng xuống
-    at(x, y, lean, () => {
-      const limb = (y0, [p, q], l, w, col, tip) => { const x1 = Math.sin(p) * l, y1 = y0 + Math.cos(p) * l, x2 = x1 + Math.sin(q) * l, y2 = y1 + Math.cos(q) * l; line(w, col, [0, y0], [x1, y1], [x2, y2]); dot(x2, y2, w * .62, tip); };
-      limb(-16, arms[1], 13, 7, '#f0b98f', SKIN); limb(8, legs[1], 16, 9, '#3a4256', INK);
-      line(17, c, [0, -13], [0, 6]); limb(8, legs[0], 16, 9, '#4c566e', INK); limb(-16, arms[0], 13, 7, SKIN, SKIN);
-      dot(2, -34, 12, SKIN); path('M-10.5 -32a12.5 12.5 0 0 1 23 -7q-9 5 -17 2q-1 4 -6 5z', INK); dot(9, -33, 1.7, INK);
-    });
-  }
-
-  function guitar(t, a, [c, d]){
-    at(-8, 10, .7 + a * .05 * Math.sin(t * 6), () => {
-      box(-4.5, -58, 9, 50, 2, WOOD); box(-8, -68, 16, 14, 4, INK);
-      path('M0 -18c12 0 19 6 16 16c-1 4 0 6 3 10c9 14 -2 28 -19 28s-28 -14 -19 -28c3 -4 4 -6 3 -10c-3 -10 4 -16 16 -16z', c); dot(0, 4, 7.5, INK); box(-10, 20, 20, 5, 2, WOOD);
-      for (const x of [-2.4, 0, 2.4]) line(.9, '#fff', [x, -54], [x + a * Math.sin(t * 40 + x), -10], [x, 21]);
-    });
-    rise(t, a, 2, (i, p) => note(-36 + i * 17, mix(-8, -36, p), i ? d : c));
-  }
-  function sing(t, a, [c, d]){
-    at(0, 4, -.55 + a * .12 * Math.sin(t * 5), () => { path('M-9 -8L9 -8L5.5 40Q0 44 -5.5 40z', c); box(-12, -13, 24, 8, 3, INK); dot(0, -26, 17, '#b9c2d3');
-      for (const k of [-8, 0, 8]) { line(1.4, GREY, [k, -40 + Math.abs(k) * .4], [k, -13]); line(1.4, GREY, [-15 + Math.abs(k) * .3, -26 + k], [15 - Math.abs(k) * .3, -26 + k]); } });
-    rise(t, a, 2, (i, p) => note(16 + i * 17, mix(24, -26, p), i ? d : c));
-  }
-  function dance(t, a, [c, d]){
-    const s = Math.sin(t * 6) * a, k = .5 + s * .5;
-    person(c, 0, 8 - 3 * Math.abs(s), .1 * s, [[2.5 - k * .5, 2.9 - k], [-1.6 - k * .6, -2.4 - k * .4]], [[.35 + .3 * k, .1], [-.7 + .3 * k, -.2]]);
-    rise(t, a, 2, (i, p) => note(i ? 30 : -42, mix(10, -24, (p + i * .3) % 1), i ? d : c));
-  }
-  function books(t, a, [c, d]){
-    const h = a * Math.abs(Math.sin(t * 4)) * 7;
-    const one = (x, y, w, r, col) => at(x, y, r, () => { box(-w / 2, -9, w, 18, 4, col); box(-w / 2 + 7, -5.5, w - 7, 11, 2, '#fff'); line(1.3, '#cfd6e4', [-w / 2 + 11, 0], [w / 2 - 3, 0]); });
-    one(0, 31, 84, 0, BLUE); one(4, 12, 74, 0, c); one(-3, -7 - h, 78, 0, GREEN); one(2, -28 - 2 * h, 66, -.09 - a * .06 * Math.sin(t * 4), RED);
-  }
-  function sums(t, a, [c, d]){
-    box(-48, -35, 96, 68, 7, WOOD); box(-42, -29, 84, 56, 3, '#1f7a5c'); line(5, WOOD, [-26, 34], [-33, 46]); line(5, WOOD, [26, 34], [33, 46]);
-    word('1+2=', -10, 9, 27, '#fff'); const k = 1 + a * .25 * Math.sin(t * 6); at(30, -1, 0, () => { g.scale(k, k); word('3', 0, 10, 29, YELLOW); });
-  }
-  function write(t, a, [c, d]){
-    box(-38, -44, 64, 88, 6, '#eef2fa'); g.strokeStyle = '#c9d3e6'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(-38, -44, 64, 88, 6); g.stroke();
-    const p = mix(.62, t * .8 % 1, a); for (const [y, w] of [[-27, 44], [-12, 44]]) line(4, '#b4c0d8', [-28, y], [-28 + w, y]);
-    const x = -28 + 44 * p; line(4, c, [-28, 5], [x, 5 + a * Math.sin(t * 25)]);
-    at(x, 4, .7, () => { path('M0 0L-6 -13L6 -13z', '#ffe0b8'); path('M0 0L-2.300 -5L2.300 -5z', INK); box(-6, -46, 12, 33, 0, YELLOW); box(-2, -46, 4, 33, 0, '#f5b800'); box(-6, -54, 12, 9, 3, RED); });
-  }
-  function school(t, a, [c, d]){
-    line(3, GREY, [0, -30], [0, -53]); const s = a * 3 * Math.sin(t * 7); path(`M1 -53q7 ${-3 + s} 12 0t11 0v12q-6 ${3 + s} -11 0t-12 0z`, RED);
-    box(-48, -6, 96, 46, 3, '#fff1d6'); path('M-50 -4L-42 -16L42 -16L50 -4z', c); box(-20, -14, 40, 54, 0, '#ffe3b0'); path('M-25 -12L0 -33L25 -12z', c, c, 3);
-    dot(0, -16, 6, '#fff'); line(1.8, INK, [0, -19.5], [0, -16], [2.5, -16]); path('M-9 40v-18a9 9 0 0 1 18 0v18z', WOOD);
-    for (const x of [-42, -31, 23, 34]) box(x, 6, 8, 12, 1.5, SKY);
-  }
   function paint(t, a, [c, d]){
     path('M-6 -32c26 -4 46 12 44 34c-1 12 -10 14 -20 11c-9 -3 -14 3 -10 11c4 9 -2 16 -13 15c-24 -2 -41 -17 -40 -37c1 -19 17 -31 39 -34z', '#e8b98a');
-    [[RED, -24, 0], [YELLOW, -13, -17], [GREEN, 6, -19], [BLUE, 22, -7], [c, -20, 19]].forEach(([k, x, y], i) => dot(x, y, 6.5 + a * Math.max(0, Math.sin(t * 5 - i * 1.2)) * 2, k));
+    [[RED, -24, 0], [YELLOW, -13, -17], [GREEN, 6, -19], [BLUE, 22, -7], ['#8b5cf6', -20, 19]].forEach(([k, x, y], i) => dot(x, y, 6.5 + a * Math.max(0, Math.sin(t * 5 - i * 1.2)) * 2, k));
     at(6 + a * 6 * Math.sin(t * 5), 17, .75, () => { line(5.5, INK, [0, -22], [0, -58]); box(-4, -24, 8, 10, 1, '#b9c2d3'); path('M-5 -14Q-7 -4 0 2Q7 -4 5 -14z', d); });
   }
-  function sofa(t, a, [c, d]){
-    box(-34, 32, 6, 10, 2, WOOD); box(28, 32, 6, 10, 2, WOOD); box(-38, -26, 76, 50, 13, c); line(2, 'rgba(255,255,255,.5)', [0, -20], [0, 6]);
-    box(-36, 8, 72, 17, 6, d); box(-48, -4, 17, 39, 8, c); box(31, -4, 17, 39, 8, c); box(-40, 22, 80, 13, 4, c);
-    at(-16, -4 - a * 7 * Math.abs(Math.sin(t * 4)), -.2 + a * .15 * Math.sin(t * 4), () => { box(-12, -12, 24, 24, 6, '#fff'); dot(0, 0, 5, YELLOW); });
-  }
   function bath(t, a, [c, d]){
-    line(5, GREY, [40, 4], [40, -30], [28, -30]); box(21, -31, 12, 6, 2, GREY);
-    at(-4 + a * 5 * Math.sin(t * 2), -7 + a * 2.5 * Math.sin(t * 5), a * .1 * Math.sin(t * 5), () => { dot(0, 2, 13, YELLOW); dot(6, -14, 9.5, YELLOW); path('M14 -16l9 3l-9 4z', '#ff922b', '#ff922b', 2); dot(8, -16, 1.9, INK); });
+    line(5, GREY, [40, 4], [40, -32], [27, -32], [27, -27]);
+    at(-9 + a * 4 * Math.sin(t * 2), -7 + a * 2.5 * Math.sin(t * 5), a * .1 * Math.sin(t * 5), () => { dot(0, 2, 13, YELLOW); dot(6, -14, 9.5, YELLOW); path('M14 -16l9 3l-9 4z', '#ff922b', '#ff922b', 2); dot(8, -16, 1.9, INK); });
     for (const [x, r] of [[-37, 8], [-25, 10], [-10, 8], [4, 9], [17, 11], [31, 8]]) dot(x, 4 + a * Math.sin(t * 4 + x), r, '#d8f0ff');
     path('M-46 7H46C46 28 36 37 22 37H-22C-36 37 -46 28 -46 7z', c); box(-50, 3, 100, 8, 4, d); box(-30, 36, 9, 8, 3, INK); box(21, 36, 9, 8, 3, INK); bubbles(t, a, 4, -42, -14, 40);
   }
   const bowl = (c, d) => { path('M-42 4H42C42 26 28 38 16 40H-16C-28 38 -42 26 -42 4z', c); box(-45, 0, 90, 8, 4, d); box(-15, 38, 30, 6, 2, c); };
   function rice(t, a, [c, d]){
-    sticks(.25 + a * .12 * Math.sin(t * 5)); path('M-37 4C-37 -20 -18 -25 0 -25S37 -20 37 4z', '#f4f6fb', '#d5dcea', 2.5); for (const [x, y] of [[-20, -8], [-6, -16], [8, -9], [20, -12], [-9, -4]]) line(2.5, '#cdd6e6', [x, y], [x + 4, y - 1.5]);
-    bowl(c, d); at(-10, -24, 0, () => steam(t, a, -3));
-  }
-  function noodles(t, a, [c, d]){
-    const h = a * 7 * (1 + Math.sin(t * 4)) / 2; for (const x of [14, 20, 26]) path(`M${x} 4q${-4 + a * Math.sin(t * 8)} ${-10 - h / 2} 0 ${-20 - h}`, null, YELLOW, 3.4); at(0, -h, 0, () => sticks(.3));
-    path('M-38 4Q-34 -8 -26 -4T-10 -6T6 -4T22 -5T38 4z', '#ffe08a', '#f5c23b', 2.5); dot(-19, -5, 10, '#fff'); dot(-19, -5, 5.5, '#ff9d2e'); line(4, GREEN, [0, -4], [7, -7]); bowl(c, d); at(-12, -16, 0, () => steam(t, a, -3));
-  }
-  function apple(t, a, [c, d]){
-    at(0, 38, a * .16 * Math.sin(t * 5), () => { path('M0 -58Q1 -70 7 -76', null, WOOD, 5); path('M5 -68Q14 -84 30 -78Q24 -62 5 -68z', GREEN);
-      path('M0 -56C-12 -66 -37 -62 -37 -34C-37 -12 -20 6 -9 4Q0 1 9 4C20 6 37 -12 37 -34C37 -62 12 -66 0 -56z', '#f03e4f'); path('M-26 -34Q-26 -47 -16 -49', null, 'rgba(255,255,255,.75)', 5); });
-  }
-  function cook(t, a, [c, d]){
-    const h = a * Math.max(0, Math.sin(t * 5)); at(0, 0, -a * .08 * Math.sin(t * 5), () => { line(10, c, [22, 21], [46, 37]); g.fillStyle = INK; g.beginPath(); g.ellipse(-8, 6, 40, 34, 0, 0, 7); g.fill(); g.fillStyle = '#454b5c'; g.beginPath(); g.ellipse(-8, 6, 33, 27.5, 0, 0, 7); g.fill(); });
-    at(-8, 6 - 24 * h, .5 * h, () => { path('M-20 -4C-22 -18 -6 -20 2 -16C14 -20 24 -8 19 3C20 16 4 19 -4 15C-16 18 -24 8 -20 -4z', '#fff'); dot(0, -1, 8.5, '#ffb62e'); dot(-3, -4, 2.2, '#ffe3a1'); }); 
-  }
-  function dishes(t, a, [c, d]){
-    dot(-6, -2, 40, '#e4eaf5'); dot(-6, -2, 28, '#f8faff'); g.strokeStyle = '#cbd5e8'; g.lineWidth = 2; g.beginPath(); g.arc(-6, -2, 28, 0, 7); g.stroke();
-    const r = t * 4; at(10 + a * 13 * Math.cos(r), 15 + a * 9 * Math.sin(r), -.25, () => { box(-23, -14, 46, 21, 6, YELLOW); box(-23, 2, 46, 9, 4, GREEN); for (const [x, y] of [[-12, -6], [2, -8], [13, -3]]) dot(x, y, 2.3, '#e8b400'); }); bubbles(t, a, 5, -40, 6, 80);
-  }
-  function broom(t, a, [c, d]){
-    at(18, -50, .3 + a * .22 * Math.sin(t * 6), () => { line(6, WOOD, [0, 0], [0, 58]); path('M-9 56H9L21 92Q0 97 -21 92z', YELLOW); for (const x of [-10, -3, 4, 11]) line(2, '#e0a800', [x * .6, 68], [x, 90]); box(-11, 53, 22, 9, 3, c); });
-    for (const [x, y, r] of [[-38, 38, 4], [-45, 28, 2.6], [-31, 29, 2.4]]) dot(x - a * 4 * Math.abs(Math.sin(t * 3 + x)), y - a * 5 * Math.abs(Math.sin(t * 3 + y)), r, '#b9c2d3');
-  }
-  function bag(t, a, [c, d]){
-    at(0, 44 - a * 8 * Math.abs(Math.sin(t * 5)), a * .06 * Math.sin(t * 5), () => { path('M-12 -78V-84Q-12 -92 0 -92T12 -84V-78', null, INK, 5); box(-41, -36, 14, 30, 6, d); box(27, -36, 14, 30, 6, d);
-      path('M-32 -8V-54Q-32 -82 0 -82T32 -54V-8Q32 0 24 0H-24Q-32 0 -32 -8z', c); box(-23, -34, 46, 27, 6, d); line(2.5, '#fff', [-16, -26], [16, -26]); path('M-20 -50H20', null, 'rgba(255,255,255,.6)', 3.5); box(-3, -28, 6, 9, 2, '#fff'); });
-  }
-  function puzzle(t, a, [c, d]){
-    const s = 4 + a * 5 * (1 + Math.sin(t * 4)); const piece = (col) => { path('M-17 -17H-6a7 7 0 1 1 12 0H17V-6a7 7 0 1 1 0 12V17H-17V6a7 7 0 1 0 0 -12z', col, col, 3); };
-    at(-20 - s / 2, 18 + s / 4, 0, () => piece(c)); at(20 + s / 2, 18 + s / 4, 0, () => piece(GREEN)); at(-20 - s / 2, -22 - s / 2, 0, () => piece(YELLOW)); at(27 + s, -29 - s / 2, .35 + a * .1 * Math.sin(t * 4), () => piece(BLUE));
-  }
-  function game(t, a, [c, d]){
-    at(0, 2, a * .12 * Math.sin(t * 7), () => { path('M-26 -24H26C44 -24 50 6 48 22C47 36 33 36 26 25L20 15H-20L-26 25C-33 36 -47 36 -48 22C-50 6 -44 -24 -26 -24z', c);
-      box(-34, -9, 20, 7, 2, '#fff'); box(-27.5, -15.5, 7, 20, 2, '#fff'); const b = Math.floor(t * 5) % 4; [[27, -15, YELLOW], [36, -6, RED], [27, 3, GREEN], [18, -6, SKY]].forEach(([x, y, k], i) => dot(x, y, a && i === b ? 6.5 : 4.8, k)); box(-7, -9, 5, 4, 2, d); box(2, -9, 5, 4, 2, d); });
+    sticks(.25 + a * .12 * Math.sin(t * 5)); path('M-37 4C-37 -20 -18 -25 0 -25S37 -20 37 4z', '#e4eaf5', '#e4eaf5', 2.5); for (const [x, y] of [[-20, -8], [-6, -16], [8, -9], [20, -12], [-9, -4]]) line(2.5, '#b9c5da', [x, y], [x + 4, y - 1.5]);
+    bowl(c, d); at(-10, -22, 0, () => steam(t, a, -4));
   }
   function telly(t, a, [c, d]){
     line(5, INK, [-18, 34], [-24, 43]); line(5, INK, [18, 34], [24, 43]); box(-48, -34, 96, 70, 9, INK); box(-42, -28, 84, 58, 4, SKY);
@@ -206,58 +126,83 @@ window.HINH = (function(){
   }
   function chess(t, a, [c, d]){
     for (let i = 0; i < 6; i++) box(-48 + i * 16, 32, 16, 10, 0, i % 2 ? '#e9d3b4' : WOOD);
-    const p = (x, col) => { const h = a * 11 * Math.max(0, Math.sin(t * 5 + x)); at(x, -h, 0, () => { path('M-8 14Q-4 0 -6 -10H6Q4 0 8 14z', col); box(-16, 20, 32, 11, 4, col); box(-12, 13, 24, 9, 4, col); box(-11, -14, 22, 7, 3.5, col); dot(0, -25, 13, col); dot(-4, -29, 3, 'rgba(255,255,255,.5)'); }); };
+    const p = (x, col) => { const h = a * 11 * Math.max(0, Math.sin(t * 5 + (x < 0 ? 0 : Math.PI))); at(x, -h, 0, () => { path('M-8 14Q-4 0 -6 -10H6Q4 0 8 14z', col); box(-16, 20, 32, 11, 4, col); box(-12, 13, 24, 9, 4, col); box(-11, -14, 22, 7, 3.5, col); dot(0, -25, 13, col); dot(-4, -29, 3, 'rgba(255,255,255,.5)'); }); };
     p(-22, INK); p(22, c);
   }
-  function soccer(t, a, [c, d]){
-    at(a * 14 * Math.sin(t * 3), 2, a * Math.sin(t * 3) * .5, () => { dot(0, 0, 39, INK); dot(0, 0, 36, '#fff'); g.save(); g.beginPath(); g.arc(0, 0, 36, 0, 7); g.clip();
-      const five = (x, y, r, q) => { g.fillStyle = INK; g.beginPath(); for (let i = 0; i < 5; i++) { const k = q + i * Math.PI * .4; g.lineTo(x + r * Math.sin(k), y - r * Math.cos(k)); } g.closePath(); g.fill(); };
-      five(0, 0, 14, 0); for (let i = 0; i < 5; i++) { const k = i * Math.PI * .4; line(2.6, INK, [14 * Math.sin(k), -14 * Math.cos(k)], [25 * Math.sin(k), -25 * Math.cos(k)]); five(35 * Math.sin(k), -35 * Math.cos(k), 13, k + Math.PI); }
-      g.restore(); });
-  }
   function basket(t, a, [c, d]){
-    const j = Math.abs(Math.sin(t * 4)) * a, f = a * (1 - clamp(j * 5)) * .13; g.fillStyle = '#e3e8f2'; g.beginPath(); g.ellipse(0, 43, 26 - 10 * j, 3.5, 0, 0, 7); g.fill();
-    g.save(); g.translate(0, 42 - 22 * j); g.scale(1 + f, 1 - f); g.translate(0, -36); g.rotate(-.35 + a * Math.sin(t * 2) * .5); dot(0, 0, 36, '#f7822f'); path('M0 -36V36M-36 0H36M-25 -26Q-6 0 -25 26M25 -26Q6 0 25 26', null, INK, 3); g.restore();
+    const j = Math.abs(Math.sin(t * 4)) * a, f = a * (1 - clamp(j * 5)) * .13;
+    g.save(); g.translate(0, 42 - 22 * j); g.scale(1 + f, 1 - f); g.translate(0, -36); g.rotate(-.35 + a * Math.sin(t * 2) * .5); dot(0, 0, 36, '#f7822f'); g.beginPath(); g.arc(0, 0, 36, 0, 7); g.clip(); path('M0 -36V36M-36 0H36M-25 -26Q-6 0 -25 26M25 -26Q6 0 25 26', null, INK, 3); g.restore();
   }
-  function swim(t, a, [c, d]){
-    const r = t * 5; at(-7, 4, 0, () => { line(11, SKIN, [0, 0], [-19, -17 + a * 6 * Math.sin(r)], [-37, -2 + a * 9 * Math.sin(r + .6)]); });
-    at(0, a * 2 * Math.sin(t * 5), 0, () => { dot(12, -9, 18, SKIN); path('M-6 -10a18 18 0 0 1 36 -2z', c, c, 2); box(12, -11, 17, 9, 4.5, INK); box(14.5, -9, 11, 5, 2.5, SKY); path('M16 3q5 3 8 0', null, '#c4574a', 2.6); });
-    [[12, SKY], [25, BLUE]].forEach(([y, k], i) => { const s = a * 6 * Math.sin(t * 4 + i * 2); g.save(); g.beginPath(); g.roundRect(-49, -10, 98, 55, 9); g.clip(); path(`M${-74 + s} ${y}q12.5 -10 25 0t25 0t25 0t25 0t25 0t25 0V60H-74z`, k); g.restore(); });
+  function cafe(t, a, [c, d]){
+    box(-46, 36, 94, 7, 3.5, d); // đĩa
+    path('M25 0h5a10 10 0 0 1 0 20h-8', null, c, 6.5); path('M-37 -8H27V8C27 26 16 36 4 36H-14C-26 36 -37 26 -37 8z', c);
+    g.fillStyle = d; g.beginPath(); g.ellipse(-5, -8, 33.5, 7.5, 0, 0, 7); g.fill(); g.fillStyle = '#7a4a2b'; g.beginPath(); g.ellipse(-5, -7.5, 27, 5.2, 0, 0, 7); g.fill();
+    path('M-5 24C-20 15 -13 4 -5 11C3 4 10 15 -5 24z', '#fff'); at(-5, 0, 0, () => steam(t, a, -19));
+    at(35, 25, a * .15 * Math.sin(t * 5), () => { dot(0, 0, 12, '#e0a45e'); for (const [x, y] of [[-5, -3], [3, -6], [5, 3], [-2, 5]]) dot(x, y, 2.2, '#6b4226'); });
   }
-  function bike(t, a, [c, d]){
-    const r = t * 5; for (const x of [-28, 28]) { g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.arc(x, 20, 19, 0, 7); g.stroke(); at(x, 20, r, () => { for (let i = 0; i < 3; i++) { const k = i * Math.PI / 3; line(1.4, GREY, [-16 * Math.cos(k), -16 * Math.sin(k)], [16 * Math.cos(k), 16 * Math.sin(k)]); } }); }
-    line(6, c, [-28, 20], [-14, -10], [17, -10], [-2, 20], [-28, 20]); line(6, c, [-2, 20], [-17, -19]); line(6, c, [28, 20], [15, -24]); line(5, INK, [15, -24], [27, -29]); line(7, INK, [-26, -21], [-10, -21]);
-    at(-2, 20, r, () => { dot(0, 0, 6, INK); line(4, INK, [-10, 0], [10, 0]); });
+  function ballet(t, a, [c, d]){ // bạn nhỏ mặc váy xoè, đứng một chân
+    const s = a * Math.sin(t * 4), h = a * 4 * Math.abs(Math.sin(t * 4));
+    at(0, 43 - h, .07 * s, () => {
+      line(7.5, SKIN, [2, -28], [23, -21 - 2 * s], [5, -10]); line(7.5, SKIN, [-1, -28], [-1, -8]); line(7.5, RED, [-1, -8], [-1, -2]); line(7.5, RED, [11, -14], [5, -10]);
+      for (const k of [-1, 1]) path(`M${k * 7} -42Q${k * (34 + 3 * s)} -56 ${k * 6} -86`, null, SKIN, 6.5);
+      path('M-8 -45H8L6 -34H-6z', c, c, 4); path('M-6 -38H6Q27 -37 36 -29Q28 -24 18 -26Q9 -22 0 -25Q-9 -22 -18 -26Q-28 -24 -36 -29Q-27 -37 -6 -38z', d, d, 2);
+      girl(0, -60, 13);
+    });
   }
-  function run(t, a, [c, d]){
-    const s = a ? mix(1, Math.cos(t * 9), a) : 1; for (const [y, w] of [[-16, 14], [0, 20], [16, 12]]) line(3.5, '#c9d3e6', [-48 - a * 3 * Math.sin(t * 9 + y), y], [-48 + w, y]);
-    person(c, 6, 5 - a * 3 * Math.abs(s), .2, [[-1 * s, -1 * s + 1.6], [1 * s, 1 * s + 1.6]], [[1 * s, 1 * s - 1 + .5 * s], [-.7 * s, -.7 * s - .9 + .2 * s]]);
+  function english(t, a, [c, d]){ // lớp ở trung tâm: cô giáo đứng cạnh bảng, một bạn giơ tay
+    box(-49, -46, 98, 64, 6, WOOD); box(-44, -41, 88, 54, 3, '#1f7a5c');
+    const k = 1 + a * .08 * Math.sin(t * 5), u = a * 3 * Math.sin(t * 8); at(-15, -25, 0, () => { g.scale(k, k); word('Hello', 0, 7, 19, '#fff'); });
+    path('M13 -7Q12 -24 28 -24T43 -7V7H13z', HAIR, HAIR, 2); line(6.5, SKIN, [18, 15], [5, 4 + u]); path('M13 43V22Q13 9 28 9T43 22V43z', c, c, 2); face(28, -7, 13.5);
+    const shirt = c === BLUE ? YELLOW : BLUE; line(6.5, SKIN, [-36, 36], [-44, 8 + u]); path('M-36 43V41Q-36 31 -20 31T-4 41V43z', shirt, shirt, 3); dot(-20, 18, 14, HAIR); dot(-33, 13, 5.5, HAIR); dot(-7, 13, 5.5, HAIR);
   }
-  function tree(t, a, [c, d]){
-    at(32, -32, t, () => { for (let i = 0; i < 8; i++) at(0, 0, i * Math.PI / 4, () => line(3, YELLOW, [0, -15], [0, -19])); dot(0, 0, 11, YELLOW); });
-    path('M-48 43Q0 32 48 43z', '#a4de4f', '#a4de4f', 3); at(-8, 40, a * .06 * Math.sin(t * 3), () => { path('M-6 0L-4 -40H4L6 0z', WOOD); line(4, WOOD, [0, -22], [12, -34]); for (const [x, y, r, k] of [[-18, -45, 17, '#0fa577'], [17, -46, 17, '#0fa577'], [0, -61, 21, GREEN], [0, -44, 17, GREEN]]) dot(x, y, r, k); for (const [x, y] of [[-14, -50], [9, -62], [15, -44]]) dot(x, y, 3.4, RED); });
+  function homework(t, a, [c, d]){ // bé gái ngồi bàn viết bài dưới đèn
+    path('M-33 12V4Q-33 -10 -13 -10T7 4V12z', c, c, 2); girl(-13, -25 + a * Math.sin(t * 3), 15);
+    box(-43, 26, 7, 18, 2, WOOD); box(36, 26, 7, 18, 2, WOOD); path('M-41 4H41L48 22H-48z', '#b98058', '#b98058', 2); box(-49, 21, 98, 8, 3, WOOD); // mặt bàn nhìn chếch từ trên xuống
+    path('M29 -27L18 13H44L43 -23z', 'rgba(255,236,150,.6)'); line(4, INK, [42, 10], [47, -10], [37, -29]); path('M26 -24L33 -38L47 -29L42 -16z', d, d, 3); box(33, 8, 14, 5, 2, INK);
+    path('M-25 7H3L6 19H-28z', '#fff', '#fff', 2); for (const [x, y, w] of [[-19, 10.5, 15], [-20, 14.5, 12]]) line(2, '#9fb0cf', [x, y], [x + w, y]);
+    const x = a * 2.5 * Math.sin(t * 9); // tay cầm bút đưa qua lại
+    line(8, c, [-30, 0], [-39, 11]); line(7, SKIN, [-38, 12], [-28, 13]); line(8, c, [4, 0], [16, 10]); line(7, SKIN, [15, 11], [5 + x, 11]);
+    at(-3 + x, 16, .62, () => { path('M0 0L-3 -6H3z', '#ffe0b8'); path('M0 0L-1.300 -2.600H1.300z', INK); box(-3, -25, 6, 19, 0, YELLOW); box(-3, -29, 6, 5, 1.5, RED); }); dot(3.5 + x, 10, 4.6, SKIN);
   }
-  function friends(t, a, [c, d]){ // nhà bạn: hai bạn đứng trước cửa nhà, nhún và vẫy tay
-    box(18, -46, 10, 22, 2, WOOD); box(-34, -16, 68, 56, 3, '#fff1d6'); path('M-44 -14L0 -48L44 -14z', c, c, 7);
-    dot(0, -25, 7.5, '#fff'); path('M0 -20.500C-9 -26 -4 -31 0 -27.500C4 -31 9 -26 0 -20.500z', RED); box(-9, 0, 18, 40, 3, WOOD);
-    path('M-48 43Q0 36 48 43z', '#a4de4f', '#a4de4f', 3);
-    const kid = (x, s, shirt, hair, more) => at(x, 44 - a * 5 * Math.abs(Math.sin(t * 5 + s)), 0, () => {
-      line(6, SKIN, [s * 9, -14], [s * 17, -25 + a * 3 * Math.sin(t * 10)]); path('M-12 0V-8Q-12 -19 0 -19T12 -8V0z', shirt, shirt, 2);
-      more(); dot(0, -29, 13, SKIN); path('M-13 -29a13 13 0 0 1 26 0Q4 -31 0 -37Q-4 -31 -13 -29z', hair, hair, 1.5);
-      dot(-5, -26, 1.8, INK); dot(5, -26, 1.8, INK); path('M-4 -22q4 4 8 0', null, '#c4574a', 2.2); });
-    kid(-24, -1, BLUE, INK, () => {}); kid(24, 1, YELLOW, '#6b4226', () => { dot(-14, -34, 5.5, '#6b4226'); dot(14, -34, 5.5, '#6b4226'); });
+  function read(t, a, [c, d]){ // bé gái ngồi khoanh chân đọc truyện
+    const s = a * Math.sin(t * 3), shirt = c === BLUE ? RED : BLUE;
+    rise(t, a, 2, (i, p) => at(i ? 37 : -37, mix(i ? -14 : -4, i ? -38 : -30, p), a * t, () => path('M0 -8L2.400 -2.800L8 -2.200L3.800 1.600L5 7.200L0 4.300L-5 7.200L-3.800 1.600L-8 -2.200L-2.400 -2.800z', YELLOW)));
+    path('M-19 26V6Q-19 -11 0 -11T19 6V26z', shirt, shirt, 2); girl(0, -26 + s, 15);
+    line(10, '#3a4256', [12, 31], [34, 35], [6, 39]); line(10, '#3a4256', [-12, 31], [-34, 35], [-6, 39]); dot(-1, 39, 5.5, INK); dot(8, 39, 5.5, INK);
+    for (const k of [-1, 1]) line(7, shirt, [k * 17, 0], [k * 30, 12]);
+    at(0, s, 0, () => { for (const k of [-1, 1]) { path(`M0 4Q${k * 13} -8 ${k * 26} -4V2L0 9z`, '#e6f0ff'); path(`M0 6L${k * 28} 0V26L0 32z`, c, c, 3); dot(k * 29, 14, 4.8, SKIN); }
+      line(3, d, [0, 7], [0, 31]); at(14, 14, -.18, () => path('M0 8C-12 1 -7 -8 0 -3C7 -8 12 1 0 8z', '#fff')); path('M-20 12L-8 14.500M-20 18L-12 19.700', null, 'rgba(255,255,255,.75)', 2.5); });
   }
-  function cart(t, a, [c, d]){
-    at(a * 6 * Math.sin(t * 3), 0, 0, () => { box(-16, -38, 17, 30, 3, YELLOW); dot(12, -16, 12, RED); path('M12 -27q1 -6 6 -8', null, GREEN, 4); path('M20 -4L30 -36L37 -34L34 -2z', '#e8b98a');
-      path('M-28 -14H42L34 16H-20z', c); for (const x of [-10, 4, 18]) line(2.5, 'rgba(255,255,255,.65)', [x, -8], [x + 1, 10]); path('M-48 -32H-34L-18 26H34', null, INK, 5); dot(-12, 36, 7, INK); dot(28, 36, 7, INK); dot(-12, 36, 2.5, '#fff'); dot(28, 36, 2.5, '#fff'); });
+  function pack(t, a, [c, d]){ // cặp mở, sách đang được bỏ vào
+    const y = -31 + a * (6 - 14 * Math.pow(Math.sin(t * 2.5), 2));
+    path('M-31 -8V-24Q-31 -31 -24 -31H24Q31 -31 31 -24V-8z', '#3a4256');
+    const one = (x, y, w, h, r, k) => at(x, y, r, () => { box(-w / 2, -h / 2, w, h, 3, k); box(-w / 2 + 4, -h / 2, 2, h, 0, 'rgba(255,255,255,.55)'); box(-w / 2 + 9, -h / 2 + 6, w - 13, 5, 1.5, '#fff'); });
+    at(23, -22, .16, () => { box(-4, -22, 8, 40, 1, YELLOW); for (let i = 0; i < 5; i++) line(1.3, INK, [0, -18 + i * 6], [4, -18 + i * 6]); });
+    one(-17, -20, 22, 40, -.08, c === BLUE ? RED : BLUE); one(6, y + 6, 22, 48, .06, c === GREEN ? '#f08c00' : GREEN);
+    box(-43, 8, 13, 28, 6, d); box(30, 8, 13, 28, 6, d); path('M-34 -14Q0 -7 34 -14V36Q34 44 26 44H-26Q-34 44 -34 36z', c, c, 2);
+    box(-23, 11, 46, 26, 6, d); line(2.5, '#fff', [-16, 19], [16, 19]); box(-3, 17, 6, 9, 2, '#fff'); path('M-26 0Q0 5 26 0', null, 'rgba(255,255,255,.6)', 3);
   }
-  function phone(t, a, [c, d]){
-    at(-6, 6, a * .14 * Math.sin(t * 30), () => path('M-34 -32L-20 -38Q-15 -39 -13 -34L-7 -20Q-6 -15 -10 -12L-17 -7Q-9 11 9 19L14 12Q17 8 22 9L36 15Q41 18 39 23L34 36Q31 40 26 40C-10 38 -38 8 -39 -25Q-39 -30 -34 -32z', c, c, 3));
-    [16, 28, 40].forEach((r, i) => faded(mix(1, .35 + .65 * Math.max(0, Math.sin(t * 7 - i)), a), () => { g.strokeStyle = d; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.arc(4, -8, r, -1.25, -.32); g.stroke(); }));
+  function friends(t, a, [c, d]){ // sang nhà bạn: một bạn mở cửa đứng bên trong, một bạn đứng ngoài vẫy tay
+    const w = a * 3 * Math.sin(t * 10), h = a * 3 * Math.abs(Math.sin(t * 5)), k = -46 - a * 1.5 * Math.sin(t * 2);
+    box(-33, -47, 44, 91, 4, WOOD); box(-28, -42, 34, 86, 1, '#fff1d6'); // khung cửa, trong nhà sáng đèn
+    for (const x of [-16, -6]) { line(6.5, SKIN, [x, 32], [x, 40]); line(7.5, INK, [x, 40], [x, 41]); } path('M-24 33Q-21 24 -21 18Q-21 8 -11 8T-1 18Q-1 24 2 33z', YELLOW, YELLOW, 2); girl(-11, -6, 12);
+    path(`M-29 -44L${k} -39V46L-29 42z`, c, c, 3); path(`M-33 -34L${k + 4} -31V-5L-33 -6z`, d); dot(k + 5, 7, 2.6, YELLOW); line(6, SKIN, [-20, 15], [-31, 9]); // cánh cửa mở ra, tay bạn giữ cửa
+    at(0, -h, 0, () => { for (const x of [26, 36]) { line(6.5, SKIN, [x, 30], [x, 40]); line(7.5, INK, [x, 40], [x, 41]); } line(6.5, SKIN, [23, 13], [14, 0 - w]); line(6.5, SKIN, [39, 14], [45, 25]);
+      const dress = c === BLUE ? RED : BLUE; path('M17 33Q21 24 21 18Q21 8 31 8T41 18Q41 24 45 33z', dress, dress, 2); girl(31, -6, 12); });
+  }
+  function slide(t, a, [c, d]){ // cầu trượt
+    path('M-49 43Q0 38 49 43z', '#a4de4f', '#a4de4f', 3); line(4, GREY, [12, 16], [12, 41]);
+    line(4.5, d, [-42, 42], [-36, -20]); line(4.5, d, [-24, 42], [-20, -20]); for (let i = 0; i < 4; i++) line(4, d, [-40.6 + i * 1.3, 29 - i * 13], [-23 + i * .9, 29 - i * 13]);
+    line(3.5, WOOD, [-37, -20], [-37, -38]); line(3.5, WOOD, [-15, -20], [-15, -38]); path('M-43 -36L-26 -48L-9 -36z', RED, RED, 4); line(6, d, [-38, -18], [-14, -18]);
+    path('M-15 -18C6 -16 6 36 45 37', null, c, 9); path('M-15 -21C9 -19 9 32 45 33.500', null, 'rgba(255,255,255,.45)', 2.5);
+    const p = mix(.5, mix(.3, .84, ease(t * .55 % 1)), a), q = 1 - p, B = (e, f, g, h) => q * q * q * e + 3 * q * q * p * f + 3 * q * p * p * g + p * p * p * h;
+    const r = Math.atan2(q * q * 2 + 2 * q * p * 52 + p * p, q * q * 21 + p * p * 39);
+    at(B(-15, 6, 6, 45) + 8 * Math.sin(r), B(-18, -16, 36, 37) - 8 * Math.cos(r), 0, () => { const w = a * 2 * Math.sin(t * 9);
+      at(0, 0, r * .9, () => { line(7.5, BLUE, [0, 0], [14, 0]); dot(16, -.5, 4.2, INK); });
+      at(0, 0, -.12, () => { line(5.5, SKIN, [-3, -12], [-15, -19 - w]); line(5.5, SKIN, [3, -12], [15, -19 + w]); line(12, YELLOW, [0, -1], [0, -10]); girl(0, -25, 12); }); });
   }
 
-  const ART = {'🎹': piano, '🎸': guitar, '🎵': sing, '💃': dance, '📖': book, '📚': books, '🔢': sums, '📝': write, '🏫': school, '🎨': paint, '😴': sleep, '🛋': sofa,
-    '🦷': teeth, '🛁': bath, '🍚': rice, '🍜': noodles, '🍎': apple, '🍳': cook, '🍽': dishes, '🧹': broom, '🎒': bag,
-    '🧸': toys, '🧩': puzzle, '🎮': game, '📺': telly, '♟': chess, '🏸': badminton, '⚽': soccer, '🏀': basket, '🏊': swim, '🚲': bike, '🏃': run, '🌳': tree, '🏡': friends, '🛒': cart, '📞': phone};
+  const ART = {'🎹': piano, '🎨': paint, '📖': book, '📚': read, '📝': homework, '🎒': pack, '😴': sleep, '🦷': teeth, '🛁': bath, '🍚': rice,
+    '🧸': toys, '♟': chess, '📺': telly, '🏸': badminton, '🏀': basket, '🏡': friends, '🛝': slide, '☕': cafe, '🩰': ballet, '🔤': english};
   return Object.fromEntries(Object.entries(ART).map(([k, f]) => [k, (canvas, ...rest) => { g = canvas; f(...rest); }]));
 })();
