@@ -93,15 +93,11 @@ function vien(w,h,seed){
   return {path,xo,soi};
 }
 // Vẽ mặt băng (chưa có bóng) ra một canvas riêng, k = số điểm màn hình trên một điểm ảnh vở.
-function matBang(b,k,anhMo,giay){
-  const {x,y,w,h,loai,seed}=b,c=canvas((w+2*LE)*k,(h+2*LE)*k),g=c.getContext("2d"),r=rnd(seed+7);
+function matBang(b,k,giay){
+  const {w,h,loai,seed}=b,c=canvas((w+2*LE)*k,(h+2*LE)*k),g=c.getContext("2d"),r=rnd(seed+7);
   g.scale(k,k); g.translate(LE,LE);
   g.save(); g.clip(b.path);
   g.fillStyle=loai.mat; g.fillRect(-LE,-LE,w+2*LE,h+2*LE);
-  if(anhMo){   // giấy mỏng: dòng kẻ của vở hằn qua (mo.jpg không có chữ)
-    const t=anhMo.width/W; g.globalAlpha=.42; g.globalCompositeOperation="multiply";
-    g.drawImage(anhMo,x*t,y*t,w*t,h*t,0,0,w,h); g.globalAlpha=1; g.globalCompositeOperation="source-over";
-  }
   if(giay){ g.globalCompositeOperation="hard-light"; g.globalAlpha=.9; const ox=-r()*300,oy=-r()*300;
     for(let a=ox;a<w+LE;a+=512) for(let q=oy;q<h+LE;q+=512) g.drawImage(giay,a,q,512,512);
     g.globalAlpha=1; g.globalCompositeOperation="source-over"; }
@@ -158,7 +154,7 @@ lai.onclick=()=>{ const b=daLam.pop(); if(b) hien(b[0],b[1],true); };
 (async()=>{
   const lay=u=>fetch(u,{cache:"no-cache"}).then(r=>{ if(!r.ok) throw Error(u+" "+r.status); return r.json(); });
   const xin=new URLSearchParams(location.search).get("bai"),ds=await lay("bai/ds.json"),ten=ds.includes(xin)?xin:ds[ds.length-1],goc=`bai/${ten}/`;
-  const [bai,anh,anhMo,giay]=await Promise.all([lay(goc+"bai.json"),tai(goc+"goc.jpg"),tai(goc+"mo.jpg"),tai("giay.jpg")]);
+  const [bai,anh,giay]=await Promise.all([lay(goc+"bai.json"),tai(goc+"goc.jpg"),tai("giay.jpg")]);
   if(!anh) throw Error("goc.jpg");
   W=bai.co[0]; vo.style.setProperty("--W",W); anh.alt="Trang vở chính tả, các từ được dán băng giấy"; vo.append(anh);
   bai.chu.forEach((c,i)=>{
@@ -184,7 +180,7 @@ lai.onclick=()=>{ const b=daLam.pop(); if(b) hien(b[0],b[1],true); };
   let kCu=0;
   const veHet=()=>{
     const k=vo.clientWidth/W*Math.min(devicePixelRatio||1,3); if(!k||Math.abs(k-kCu)<.001) return; kCu=k;
-    tu.forEach(t=>t.bang.forEach(b=>{ b.k=k; b.cv.width=Math.ceil((b.w+2*LE)*k); b.cv.height=Math.ceil((b.h+2*LE)*k); b.mat=matBang(b,k,anhMo,giay); ve(b,b.p); }));
+    tu.forEach(t=>t.bang.forEach(b=>{ b.k=k; b.cv.width=Math.ceil((b.w+2*LE)*k); b.cv.height=Math.ceil((b.h+2*LE)*k); b.mat=matBang(b,k,giay); ve(b,b.p); }));
   };
   veHet(); new ResizeObserver(veHet).observe(vo); vo.classList.add("xong");
 })().catch(e=>{ console.error(e); const p=document.createElement("p"); p.className="loi"; p.textContent="Không tải được bài. Kiểm tra mạng rồi mở lại trang."; vo.replaceWith(p); });

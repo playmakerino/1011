@@ -1,8 +1,8 @@
-"""Lam mot bai doc chep tu anh trang vo. Chay bang python thuong (can Pillow, numpy, opencv), tren may co D:/1011/thuyetminh.
+"""Lam mot bai doc chep tu anh trang vo. Chay bang python thuong (can Pillow, numpy), tren may co D:/1011/thuyetminh.
 
   python lam_bai.py cat <bai> <anh> <trai,tren,phai,duoi>   # cat trang vo -> bai/<bai>/goc.jpg, va anh luoi toa do
   (viet bai/<bai>/bai.json: Claude nhin anh luoi, ghi chu va khung)
-  python lam_bai.py tao <bai>                               # mo.jpg, giong doc con thieu, dien "mp3" vao bai.json
+  python lam_bai.py tao <bai>                               # giong doc con thieu, dien "mp3" vao bai.json
   python lam_bai.py nghe <bai>                              # may nghe lai giong, in ra de so voi chu
 
 bai.json: {"ten": "...", "co": [rong, cao], "chu": [{"chu": "mùa xuân", "khung": [[trai, tren, phai, duoi], ...]}, ...]}
@@ -15,7 +15,6 @@ os.environ["DUB_VOICE"] = "JQ41yCeqSca4q8himWdh"
 os.environ["DUB_LANG"] = "vie"
 sys.dont_write_bytecode = True
 sys.path.insert(0, "D:/1011/thuyetminh/tools")
-import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 import dub
@@ -59,26 +58,10 @@ def cat(bai, anh, khung):
     print(im.size, p)
 
 
-def trang_ke(im):
-    """Trang vo chi con dong ke, khong con chu: trang web cho no han qua bang giay.
-    Chi giu net toi lien thang tu 121 diem anh tro len (ngang hoac doc, nghieng toi 2 do); net chu ngan hon nen mat."""
-    toi = cv2.GaussianBlur(255 - np.asarray(im.convert("L")), (3, 3), 0)
-    n, ra = 121, np.zeros_like(toi)
-    for ngang in (True, False):
-        nen = cv2.blur(toi, (9, 1) if ngang else (1, 9))
-        for lech in range(-4, 5):
-            k = np.zeros((n, n), np.uint8)
-            a, b = (0, n // 2 - lech), (n - 1, n // 2 + lech)
-            cv2.line(k, a if ngang else a[::-1], b if ngang else b[::-1], 1)
-            ra = np.maximum(ra, cv2.morphologyEx(nen, cv2.MORPH_OPEN, k))
-    return Image.fromarray(255 - ra)
-
-
 def tao(bai):
     d, b = thu_muc(bai), doc_bai(bai)
     im = Image.open(os.path.join(d, "goc.jpg")).convert("RGB")
     b["co"] = list(im.size)
-    trang_ke(im).save(os.path.join(d, "mo.jpg"), quality=82)
     os.makedirs(os.path.join(GOC, "giong"), exist_ok=True)
     moi = [c for c in b["chu"] if not os.path.exists(mp3(c))]
     if moi:
