@@ -17,7 +17,8 @@
   main{max-width:860px;margin:0 auto}
   .dau{display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
   .dau h1{margin:0;font-size:18px;font-weight:600}
-  .dau button{height:44px;padding:0 4px;font-weight:500;color:#7a3d14}
+  .dau button{height:44px;padding:0 4px;display:flex;align-items:center;gap:6px;font-weight:500;color:#7a3d14}
+  .dau svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .dau button:disabled{color:#a39c8f;cursor:default}
   /* Trang vở ẩn cho tới khi dán xong băng, để không lộ chữ lúc đang tải. */
   .vo{position:relative;container-type:inline-size;overflow:hidden;background:#fff;visibility:hidden;box-shadow:0 1px 4px rgba(60,48,30,.3)}
@@ -45,7 +46,7 @@
 </head>
 <body>
 <main>
-  <div class="dau"><h1>Đọc chép</h1><button id="lai" type="button" disabled>Dán lại hết</button></div>
+  <div class="dau"><h1>Đọc chép</h1><button id="lai" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 4 9l4.5 4.5M4 9h10a5.5 5.5 0 0 1 0 11H8"/></svg>Hoàn tác</button></div>
   <div class="vo" id="vo"></div>
 </main>
 <script>
@@ -53,30 +54,43 @@ const LOA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 
 const MAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 // Màu băng, mặt sau băng (thấy lúc bóc), màu mực của nút.
 const LOAI=[
-  {mat:"#e9c15c",sau:"#f3deaa",muc:"#6b4a05"},
-  {mat:"#9cc3a2",sau:"#cfe2d1",muc:"#22563a"},
-  {mat:"#e79c9a",sau:"#f4cfcd",muc:"#87282f"},
-  {mat:"#93b7d6",sau:"#cbddec",muc:"#1f4b75"},
+  {mat:"#f0d283",sau:"#f6e7bd",muc:"#6b4a05"},
+  {mat:"#b4d3b3",sau:"#d6e7d4",muc:"#22563a"},
+  {mat:"#efb4ae",sau:"#f7d9d4",muc:"#87282f"},
+  {mat:"#acc9e0",sau:"#d3e2ee",muc:"#1f4b75"},
 ];
 const LE=16,DAI=176,CAO=100;   // chừa quanh băng cho bóng; bề dài và bề ngang tối thiểu của băng (điểm ảnh của ảnh vở)
 const vo=document.getElementById("vo"),lai=document.getElementById("lai"),audio=new Audio();
 const IT=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let W=1,dang=null; const tu=[],mo=new Set();
+let W=1,dang=null; const tu=[],daLam=[];   // daLam: các lần bóc, dán lại, để hoàn tác từng bước
 
 const rnd=s=>()=>{ s=s+0x6D2B79F5|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
 const tai=src=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; });
 const canvas=(w,h)=>{ const c=document.createElement("canvas"); c.width=Math.ceil(w); c.height=Math.ceil(h); return c; };
 
-// Đường viền một miếng băng: hai mép dài gần thẳng, hai đầu xé răng cưa không đều.
+// Một đầu xé tay: độ lồi lõm theo chiều ngang băng, cộng nhiều cỡ nhiễu nên không đều như răng cưa.
+function xe(h,r){
+  const n=Math.ceil(h/1.2),v=new Float32Array(n+1),ng=(r()-.5)*7;
+  for(const [buoc,cao] of [[26,5],[9,3],[3,1.8],[1,1.1]]){
+    const m=Array.from({length:Math.ceil(n/buoc)+2},()=>(r()-.5)*cao);
+    for(let i=0;i<=n;i++){ const q=i/buoc,a=q|0; v[i]+=m[a]+(m[a+1]-m[a])*(q-a); }
+  }
+  return Array.from(v,(e,i)=>[e+ng*(i/n-.5),i/n*h]);
+}
+// Hình một miếng băng: hai mép dài thẳng, hai đầu xé tay. xo: dải xơ trắng ở chỗ xé (lõi giấy lộ ra).
 function vien(w,h,seed){
-  const r=rnd(seed),p=new Path2D(),d=[]; let y;
-  for(let x=0;x<=w;x+=22) d.push([x,(r()-.5)*1.3]);
-  d.push([w,0]);
-  for(y=0;y<h-5;){ y+=4+r()*5; d.push([w+(d.length%2?1:-1)*(1.5+r()*3.5)-2,Math.min(y,h)]); }
-  for(let x=w;x>=0;x-=22) d.push([x,h+(r()-.5)*1.3]);
-  d.push([0,h]);
-  for(y=h;y>5;){ y-=4+r()*5; d.push([(d.length%2?1:-1)*(1.5+r()*3.5)+2,Math.max(y,0)]); }
-  d.forEach(([a,b],i)=>i?p.lineTo(a,b):p.moveTo(a,b)); p.closePath(); return p;
+  const r=rnd(seed),path=new Path2D(),xo=new Path2D(),trai=xe(h,r).map(([a,y])=>[a+3,y]),phai=xe(h,r).map(([a,y])=>[w-3+a,y]);
+  phai.forEach(([a,y],i)=>i?path.lineTo(a,y):path.moveTo(a,y)); [...trai].reverse().forEach(([a,y])=>path.lineTo(a,y)); path.closePath();
+  for(const [d,dau] of [[trai,1],[phai,-1]]){
+    const day=xe(h,r); d.forEach(([a,y],i)=>i?xo.lineTo(a-dau,y):xo.moveTo(a-dau,y));
+    for(let i=d.length-1;i>=0;i--) xo.lineTo(d[i][0]+dau*Math.max(.6,2.6+day[i][0]*.7),d[i][1]);
+    xo.closePath();
+  }
+  const soi=new Path2D();   // vài sợi giấy thò ra ngoài chỗ xé
+  for(const [d,dau] of [[trai,-1],[phai,1]]) for(let i=0;i<h/7;i++){
+    const [a,y]=d[r()*d.length|0],l=2+r()*4; soi.moveTo(a-dau,y); soi.quadraticCurveTo(a+dau*l*.5,y+(r()-.5)*3,a+dau*l,y+(r()-.5)*6);
+  }
+  return {path,xo,soi};
 }
 // Vẽ mặt băng (chưa có bóng) ra một canvas riêng, k = số điểm màn hình trên một điểm ảnh vở.
 function matBang(b,k,anhMo,giay){
@@ -84,20 +98,19 @@ function matBang(b,k,anhMo,giay){
   g.scale(k,k); g.translate(LE,LE);
   g.save(); g.clip(b.path);
   g.fillStyle=loai.mat; g.fillRect(-LE,-LE,w+2*LE,h+2*LE);
-  if(anhMo){   // giấy mỏng: chữ đã làm mờ hằn nhẹ qua băng
-    const t=anhMo.width/W; g.globalAlpha=.5; g.globalCompositeOperation="multiply";
+  if(anhMo){   // giấy mỏng: dòng kẻ của vở hằn qua (mo.jpg không có chữ)
+    const t=anhMo.width/W; g.globalAlpha=.42; g.globalCompositeOperation="multiply";
     g.drawImage(anhMo,x*t,y*t,w*t,h*t,0,0,w,h); g.globalAlpha=1; g.globalCompositeOperation="source-over";
   }
-  if(giay){ g.globalCompositeOperation="hard-light"; g.globalAlpha=.85; const ox=-r()*300,oy=-r()*300;
+  if(giay){ g.globalCompositeOperation="hard-light"; g.globalAlpha=.9; const ox=-r()*300,oy=-r()*300;
     for(let a=ox;a<w+LE;a+=512) for(let q=oy;q<h+LE;q+=512) g.drawImage(giay,a,q,512,512);
     g.globalAlpha=1; g.globalCompositeOperation="source-over"; }
-  const s=g.createLinearGradient(0,0,0,h);   // ánh sáng từ trên: mép trên sáng, mép dưới tối
-  s.addColorStop(0,"rgba(255,255,255,.4)"); s.addColorStop(.05,"rgba(255,255,255,.08)"); s.addColorStop(.6,"rgba(255,255,255,0)"); s.addColorStop(.95,"rgba(70,45,10,.07)"); s.addColorStop(1,"rgba(70,45,10,.24)");
+  const s=g.createLinearGradient(0,0,0,h),m=1.6/h;   // bề dày giấy: mép trên bắt sáng, mép dưới tối, chỉ một nét mảnh
+  s.addColorStop(0,"rgba(255,255,255,.5)"); s.addColorStop(m,"rgba(255,255,255,0)"); s.addColorStop(1-m,"rgba(80,55,20,0)"); s.addColorStop(1,"rgba(80,55,20,.28)");
   g.fillStyle=s; g.fillRect(-LE,-LE,w+2*LE,h+2*LE);
-  const e=g.createLinearGradient(0,0,w,0),m=Math.min(16/w,.2);   // hai đầu hơi vênh
-  e.addColorStop(0,"rgba(255,255,255,.38)"); e.addColorStop(m,"rgba(70,45,10,.08)"); e.addColorStop(2*m,"rgba(0,0,0,0)"); e.addColorStop(1-2*m,"rgba(0,0,0,0)"); e.addColorStop(1-m,"rgba(70,45,10,.08)"); e.addColorStop(1,"rgba(255,255,255,.38)");
-  g.fillStyle=e; g.fillRect(-LE,0,w+2*LE,h);
+  g.fillStyle="rgba(255,253,247,.72)"; g.fill(b.xo);
   g.restore();
+  g.strokeStyle="rgba(255,253,247,.9)"; g.lineWidth=.7; g.stroke(b.soi);
   return c;
 }
 // p = 0: dán kín; p = 1: đã bóc hết. Bóc từ phải sang trái, phần đã bóc gập ngược lại cho thấy mặt sau.
@@ -109,16 +122,19 @@ function ve(b,p){
   const x=p?w-p*(w+8):w+LE,boc=w-x;
   g.save();
   g.beginPath(); g.rect(-LE,-LE,x+LE,h+2*LE); g.clip();
-  g.save(); g.shadowColor="rgba(60,42,15,.42)"; g.shadowBlur=5*k; g.shadowOffsetY=2.5*k; g.fillStyle=loai.mat; g.fill(b.path); g.restore();
+  g.save(); g.shadowColor="rgba(60,42,15,.45)"; g.shadowBlur=3*k; g.shadowOffsetY=1.2*k; g.fillStyle=loai.mat; g.fill(b.path); g.restore();
   g.drawImage(b.mat,-LE,-LE,w+2*LE,h+2*LE);
   g.restore();
   if(!p) return;
-  const f=Math.min(boc*.55,70),an=Math.min(1,(1-p)*5);
-  g.save(); g.globalAlpha=an; g.shadowColor="rgba(50,34,10,.45)"; g.shadowBlur=14*k; g.shadowOffsetX=-5*k; g.shadowOffsetY=5*k;
-  const s=g.createLinearGradient(x-f,0,x+5,0);
-  s.addColorStop(0,loai.sau); s.addColorStop(.55,"#fffaf0"); s.addColorStop(.8,loai.sau); s.addColorStop(1,loai.mat);
-  g.fillStyle=s; g.beginPath(); g.moveTo(x,0); g.quadraticCurveTo(x+7,h/2,x,h);
-  g.lineTo(x-f,h-f*.1-3); for(let q=h-f*.1-3,i=0;q>-f*.1;q-=7,i++) g.lineTo(x-f+(i%2?3:-2),q); g.lineTo(x-f,-f*.1); g.closePath(); g.fill(); g.restore();
+  // Phần đã bóc lật ngược qua nếp gập: chính hình miếng băng soi gương, nên đầu xé vẫn là đầu xé cũ.
+  const f=Math.min(boc*.55,90),an=Math.min(1,(1-p)*5);
+  g.save(); g.globalAlpha=an; g.beginPath(); g.rect(x-f-40,-LE,f+41,h+2*LE); g.clip();
+  g.shadowColor="rgba(50,34,10,.4)"; g.shadowBlur=12*k; g.shadowOffsetX=-4*k; g.shadowOffsetY=4*k;
+  g.translate(x-f+w,0); g.scale(-1,1);
+  const s=g.createLinearGradient(w,0,w-f,0);
+  s.addColorStop(0,loai.sau); s.addColorStop(.6,loai.sau); s.addColorStop(.86,"#fffdf6"); s.addColorStop(1,loai.mat);
+  g.fillStyle=s; g.fill(b.path); g.shadowColor="transparent";
+  g.clip(b.path); g.globalCompositeOperation="soft-light"; g.globalAlpha=an*.35; g.drawImage(b.mat,-LE,-LE,w+2*LE,h+2*LE); g.restore();
 }
 function chay(b,den){
   cancelAnimationFrame(b.raf);
@@ -131,12 +147,13 @@ audio.onended=audio.onerror=dung;
 function nut(cls,ten,svg,fn){
   const b=document.createElement("button"); b.type="button"; b.className=cls; b.title=ten; b.setAttribute("aria-label",ten); b.innerHTML=svg; b.onclick=fn; return b;
 }
-function hien(i,v){
-  v?mo.add(i):mo.delete(i); lai.disabled=!mo.size;
+function hien(i,v,hoan){
+  if(!hoan) daLam.push([i,!v]);
+  lai.disabled=!daLam.length;
   const t=tu[i]; t.nut.classList.toggle("an",v);
   t.bang.forEach(b=>{ b.o.classList.toggle("mo",v); chay(b,v?1:0); });
 }
-lai.onclick=()=>[...mo].forEach(i=>hien(i,false));
+lai.onclick=()=>{ const b=daLam.pop(); if(b) hien(b[0],b[1],true); };
 
 (async()=>{
   const lay=u=>fetch(u,{cache:"no-cache"}).then(r=>{ if(!r.ok) throw Error(u+" "+r.status); return r.json(); });
@@ -148,7 +165,7 @@ lai.onclick=()=>[...mo].forEach(i=>hien(i,false));
     const loai=LOAI[i%LOAI.length],bang=c.khung.map(([l,t,r,d],j)=>{
       let w=Math.max(r-l+12,DAI),h=Math.max(d-t+8,CAO),x=(l+r-w)/2,y=(t+d-h)/2;
       x=Math.max(2,Math.min(x,W-w-2));
-      const seed=i*31+j*7+3,b={x,y,w,h,loai,seed,p:0,path:vien(w,h,seed),cv:document.createElement("canvas"),o:document.createElement("div")};
+      const seed=i*31+j*7+3,b={x,y,w,h,loai,seed,p:0,...vien(w,h,seed),cv:document.createElement("canvas"),o:document.createElement("div")};
       const vt=(e,m)=>{ e.style.cssText=`left:calc(${x-m}*var(--u));top:calc(${y-m}*var(--u));width:calc(${w+2*m}*var(--u));height:calc(${h+2*m}*var(--u))`; };
       b.cv.className="bang"; vt(b.cv,LE); b.cv.style.transform=`rotate(${(i%2?1:-1)*Math.min(.6,150/w)*(j?-1:1)}deg)`;
       b.o.className="o"; vt(b.o,0); b.o.title="Dán lại"; b.o.onclick=()=>hien(i,false);
