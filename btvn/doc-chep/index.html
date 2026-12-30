@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc chép</title>
+<!-- Trang vở bị làm mờ từng từ; mỗi từ có nút nghe (giọng ElevenLabs "tmp vtv", <số>.mp3) và nút hiện đáp án.
+     mo.jpg là ảnh đã làm mờ sẵn, goc.jpg là ảnh gốc. Toạ độ trong WORDS là điểm ảnh của ảnh 1162 x 1668. -->
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#eceef1}
+  body{overflow-x:hidden}
+  .page{position:relative;container-type:inline-size;width:min(100%,900px);margin:0 auto;aspect-ratio:1162/1668}
+  .page>*{--u:calc(100cqw / 1162);position:absolute}
+  .page>img{inset:0;width:100%;height:100%;display:block}
+  /* Điện thoại: đẩy lề trái của trang vở ra ngoài màn hình để chữ và nút to hơn. */
+  @media (max-width:700px){.page{width:117%;margin-left:-17%}}
+  button{border:0;padding:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+  .ans{left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));
+    background:url(goc.jpg) calc(var(--x)*var(--u)*-1) calc(var(--y)*var(--u)*-1)/100cqw auto no-repeat;
+    opacity:0;pointer-events:none;transition:opacity .2s}
+  .ans.on{opacity:1;pointer-events:auto}
+  .btns{left:calc(var(--cx)*var(--u));top:calc(var(--cy)*var(--u));transform:translate(-50%,-50%);display:flex;gap:calc(6*var(--u))}
+  .btns.off{display:none}
+  .btns button{width:calc(80*var(--u));height:calc(80*var(--u));border-radius:50%;display:grid;place-items:center;
+    background:#fff;color:#1c2733;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.18)}
+  .btns .nghe{background:#1f6feb;color:#fff}
+  .btns .nghe.play{background:#0b3f91}
+  .btns svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<main class="page" id="page"><img src="mo.jpg" alt="Trang vở chính tả vần uân, uât, các từ đã được làm mờ"></main>
+<script>
+// [chữ, tâm nút x, tâm nút y, các khung chữ [trái, trên, phải, dưới]]
+const WORDS=[
+  ["uân",325,182,[[240,145,410,215]]],
+  ["uât",516,182,[[448,145,584,215]]],
+  ["mùa xuân",416,322,[[198,282,634,357]]],
+  ["sản xuất",867,322,[[683,282,1052,357]]],
+  ["võ thuật",356,455,[[196,388,517,502]]],
+  ["hoà thuận",758,455,[[553,392,964,506]]],
+  ["tập huấn",1068,460,[[998,422,1142,527],[190,525,412,632]]],
+  ["luật giao thông",726,597,[[448,530,1005,682]]],
+  ["tiêu chuẩn",398,728,[[190,666,607,770]]],
+  ["nghệ thuật",859,734,[[648,670,1070,814]]],
+  ["Xuân về, trăm hoa đua nở, khoe sắc thắm.",703,868,[[250,808,1156,912],[196,942,908,1050]]],
+  ["Lớp em đi xem triển lãm mĩ thuật.",640,1155,[[243,1098,1037,1218],[190,1222,747,1340]]],
+];
+const LOA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/></svg>';
+const MAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const page=document.getElementById("page"),audio=new Audio();
+let playing=null;
+function stop(){ if(playing) playing.classList.remove("play"); playing=null; }
+audio.onended=audio.onerror=stop;
+function el(tag,cls,label,html){
+  const e=document.createElement(tag); e.className=cls;
+  if(label){ e.type="button"; e.title=label; e.setAttribute("aria-label",label); }
+  if(html) e.innerHTML=html;
+  return e;
+}
+WORDS.forEach(([text,cx,cy,boxes],i)=>{
+  const btns=el("div","btns"),nghe=el("button","nghe","Nghe từ "+(i+1),LOA),hien=el("button","hien","Hiện đáp án từ "+(i+1),MAT);
+  btns.style.cssText=`--cx:${cx};--cy:${cy}`;
+  const ans=boxes.map(([l,t,r,b])=>{
+    const a=el("div","ans"); a.style.cssText=`--x:${l};--y:${t};--w:${r-l};--h:${b-t}`;
+    a.onclick=()=>show(false);   // chạm vào đáp án: làm mờ lại
+    return a;
+  });
+  function show(on){
+    ans.forEach(a=>{ a.classList.toggle("on",on); if(on){ a.setAttribute("role","img"); a.setAttribute("aria-label",text); } else { a.removeAttribute("role"); a.removeAttribute("aria-label"); } });
+    btns.classList.toggle("off",on);
+  }
+  nghe.onclick=()=>{
+    stop(); playing=nghe; nghe.classList.add("play");
+    audio.src=`${i+1}.mp3`;
+    audio.play().catch(e=>{ if(e.name!=="AbortError") stop(); });
+  };
+  hien.onclick=()=>show(true);
+  btns.append(nghe,hien); page.append(...ans,btns);
+});
+</script>
+</body>
+</html>
