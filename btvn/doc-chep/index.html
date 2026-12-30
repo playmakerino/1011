@@ -4,82 +4,182 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đọc chép</title>
-<!-- Trang vở bị làm mờ từng từ; mỗi từ có nút nghe (giọng ElevenLabs "tmp vtv", <số>.mp3) và nút hiện đáp án.
-     mo.jpg là ảnh đã làm mờ sẵn, goc.jpg là ảnh gốc. Toạ độ trong WORDS là điểm ảnh của ảnh 1162 x 1668. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600&display=swap" rel="stylesheet">
+<!-- Trang vở chính tả, mỗi từ dán một miếng băng giấy có hai nút: nghe và hiện đáp án (bóc băng).
+     Mở bài mới nhất trong bai/ds.json; bài cũ: ?bai=<tên thư mục>. Làm bài mới: tools/lam_bai.py. -->
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;background:#eceef1}
-  body{overflow-x:hidden}
-  .page{position:relative;container-type:inline-size;width:min(100%,900px);margin:0 auto;aspect-ratio:1162/1668}
-  .page>*{--u:calc(100cqw / 1162);position:absolute}
-  .page>img{inset:0;width:100%;height:100%;display:block}
-  /* Điện thoại: đẩy lề trái của trang vở ra ngoài màn hình để chữ và nút to hơn. */
-  @media (max-width:700px){.page{width:117%;margin-left:-17%}}
-  button{border:0;padding:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-  button:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
-  .ans{left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));
-    background:url(goc.jpg) calc(var(--x)*var(--u)*-1) calc(var(--y)*var(--u)*-1)/100cqw auto no-repeat;
-    opacity:0;pointer-events:none;transition:opacity .2s}
-  .ans.on{opacity:1;pointer-events:auto}
-  .btns{left:calc(var(--cx)*var(--u));top:calc(var(--cy)*var(--u));transform:translate(-50%,-50%);display:flex;gap:calc(6*var(--u))}
-  .btns.off{display:none}
-  .btns button{width:calc(80*var(--u));height:calc(80*var(--u));border-radius:50%;display:grid;place-items:center;
-    background:#fff;color:#1c2733;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.18)}
-  .btns .nghe{background:#1f6feb;color:#fff}
-  .btns .nghe.play{background:#0b3f91}
-  .btns svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  html,body{margin:0;background:#e9e4da;color:#2b2a28;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px;line-height:1.45}
+  button{border:0;padding:0;margin:0;font:inherit;color:inherit;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  button:focus-visible{outline:3px solid #2b5fd9;outline-offset:2px}
+  main{max-width:860px;margin:0 auto}
+  .dau{display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
+  .dau h1{margin:0;font-size:18px;font-weight:600}
+  .dau button{height:44px;padding:0 4px;font-weight:500;color:#7a3d14}
+  .dau button:disabled{color:#a39c8f;cursor:default}
+  /* Trang vở ẩn cho tới khi dán xong băng, để không lộ chữ lúc đang tải. */
+  .vo{position:relative;container-type:inline-size;overflow:hidden;background:#fff;visibility:hidden;box-shadow:0 1px 4px rgba(60,48,30,.3)}
+  .vo.xong{visibility:visible}
+  @media (min-width:861px){main{padding-bottom:32px}.vo{border-radius:3px}}
+  .vo *{--u:calc(100cqw / var(--W))}
+  .vo img{display:block;width:100%;height:auto}
+  .bang{position:absolute;pointer-events:none}
+  .o{position:absolute;display:none}
+  .o.mo{display:block;cursor:pointer}
+  .nut{position:absolute;left:calc(var(--cx)*var(--u));top:calc(var(--cy)*var(--u));transform:translate(-50%,-50%);display:flex;gap:calc(8*var(--u));transition:opacity .15s}
+  .nut.an{opacity:0;visibility:hidden}
+  /* Nút là nhãn dán tròn bằng giấy trắng. */
+  .nut button{width:calc(80*var(--u));height:calc(80*var(--u));border-radius:50%;display:grid;place-items:center;color:var(--muc);
+    background:radial-gradient(circle at 35% 28%,#fff 0 45%,#f4f0e7 100%);
+    box-shadow:0 0 0 .5px rgba(60,48,30,.25),0 1px 1.5px rgba(60,48,30,.35),0 3px 5px -1px rgba(60,48,30,.25)}
+  .nut button:active{transform:scale(.95)}
+  .nut svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .nut .play{background:var(--muc);color:#fff}
+  .play svg path:last-child{animation:song .6s infinite alternate}
+  @keyframes song{from{opacity:.2}}
+  @media (prefers-reduced-motion:reduce){.play svg path:last-child{animation:none}}
+  .loi{padding:24px 16px}
 </style>
 </head>
 <body>
-<main class="page" id="page"><img src="mo.jpg" alt="Trang vở chính tả vần uân, uât, các từ đã được làm mờ"></main>
+<main>
+  <div class="dau"><h1>Đọc chép</h1><button id="lai" type="button" disabled>Dán lại hết</button></div>
+  <div class="vo" id="vo"></div>
+</main>
 <script>
-// [chữ, tâm nút x, tâm nút y, các khung chữ [trái, trên, phải, dưới]]
-const WORDS=[
-  ["uân",325,182,[[240,145,410,215]]],
-  ["uât",516,182,[[448,145,584,215]]],
-  ["mùa xuân",416,322,[[198,282,634,357]]],
-  ["sản xuất",867,322,[[683,282,1052,357]]],
-  ["võ thuật",356,455,[[196,388,517,502]]],
-  ["hoà thuận",758,455,[[553,392,964,506]]],
-  ["tập huấn",1068,460,[[998,422,1142,527],[190,525,412,632]]],
-  ["luật giao thông",726,597,[[448,530,1005,682]]],
-  ["tiêu chuẩn",398,728,[[190,666,607,770]]],
-  ["nghệ thuật",859,734,[[648,670,1070,814]]],
-  ["Xuân về, trăm hoa đua nở, khoe sắc thắm.",703,868,[[250,808,1156,912],[196,942,908,1050]]],
-  ["Lớp em đi xem triển lãm mĩ thuật.",640,1155,[[243,1098,1037,1218],[190,1222,747,1340]]],
-];
 const LOA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/></svg>';
 const MAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-const page=document.getElementById("page"),audio=new Audio();
-let playing=null;
-function stop(){ if(playing) playing.classList.remove("play"); playing=null; }
-audio.onended=audio.onerror=stop;
-function el(tag,cls,label,html){
-  const e=document.createElement(tag); e.className=cls;
-  if(label){ e.type="button"; e.title=label; e.setAttribute("aria-label",label); }
-  if(html) e.innerHTML=html;
-  return e;
+// Màu băng, mặt sau băng (thấy lúc bóc), màu mực của nút, hoa văn in.
+const LOAI=[
+  {mat:"#e9c15c",sau:"#f3deaa",muc:"#6b4a05",hoa:"soc"},
+  {mat:"#9cc3a2",sau:"#cfe2d1",muc:"#22563a",hoa:"caro"},
+  {mat:"#e79c9a",sau:"#f4cfcd",muc:"#87282f",hoa:"cham"},
+  {mat:"#93b7d6",sau:"#cbddec",muc:"#1f4b75",hoa:"ke"},
+];
+const LE=16,DAI=176,CAO=100;   // chừa quanh băng cho bóng; bề dài và bề ngang tối thiểu của băng (điểm ảnh của ảnh vở)
+const vo=document.getElementById("vo"),lai=document.getElementById("lai"),audio=new Audio();
+const IT=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W=1,dang=null; const tu=[],mo=new Set();
+
+const rnd=s=>()=>{ s=s+0x6D2B79F5|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+const tai=src=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; });
+const canvas=(w,h)=>{ const c=document.createElement("canvas"); c.width=Math.ceil(w); c.height=Math.ceil(h); return c; };
+
+// Đường viền một miếng băng: hai mép dài gần thẳng, hai đầu xé răng cưa không đều.
+function vien(w,h,seed){
+  const r=rnd(seed),p=new Path2D(),d=[]; let y;
+  for(let x=0;x<=w;x+=22) d.push([x,(r()-.5)*1.3]);
+  d.push([w,0]);
+  for(y=0;y<h-5;){ y+=4+r()*5; d.push([w+(d.length%2?1:-1)*(1.5+r()*3.5)-2,Math.min(y,h)]); }
+  for(let x=w;x>=0;x-=22) d.push([x,h+(r()-.5)*1.3]);
+  d.push([0,h]);
+  for(y=h;y>5;){ y-=4+r()*5; d.push([(d.length%2?1:-1)*(1.5+r()*3.5)+2,Math.max(y,0)]); }
+  d.forEach(([a,b],i)=>i?p.lineTo(a,b):p.moveTo(a,b)); p.closePath(); return p;
 }
-WORDS.forEach(([text,cx,cy,boxes],i)=>{
-  const btns=el("div","btns"),nghe=el("button","nghe","Nghe từ "+(i+1),LOA),hien=el("button","hien","Hiện đáp án từ "+(i+1),MAT);
-  btns.style.cssText=`--cx:${cx};--cy:${cy}`;
-  const ans=boxes.map(([l,t,r,b])=>{
-    const a=el("div","ans"); a.style.cssText=`--x:${l};--y:${t};--w:${r-l};--h:${b-t}`;
-    a.onclick=()=>show(false);   // chạm vào đáp án: làm mờ lại
-    return a;
-  });
-  function show(on){
-    ans.forEach(a=>{ a.classList.toggle("on",on); if(on){ a.setAttribute("role","img"); a.setAttribute("aria-label",text); } else { a.removeAttribute("role"); a.removeAttribute("aria-label"); } });
-    btns.classList.toggle("off",on);
+function hoaVan(g,kieu,w,h){
+  g.fillStyle=g.strokeStyle="#fff";
+  if(kieu==="soc"){ g.globalAlpha=.3; g.lineWidth=9; g.beginPath(); for(let x=-h;x<w+h;x+=30){ g.moveTo(x,h+4); g.lineTo(x+h*.7,-4); } g.stroke(); }
+  if(kieu==="caro"){ g.globalAlpha=.2; for(let x=6;x<w;x+=28) g.fillRect(x,-3,14,h+6); for(let y=8;y<h;y+=28) g.fillRect(-6,y,w+12,14); }
+  if(kieu==="cham"){ g.globalAlpha=.42; let k=0; for(let y=9;y<h+4;y+=17,k++) for(let x=k%2?15:0;x<w+6;x+=30){ g.beginPath(); g.arc(x,y,4.2,0,7); g.fill(); } }
+  if(kieu==="ke"){ g.globalAlpha=.34; for(const y of [10,16,h-18,h-12]) g.fillRect(-6,y,w+12,2.6); }
+  g.globalAlpha=1;
+}
+// Vẽ mặt băng (chưa có bóng) ra một canvas riêng, k = số điểm màn hình trên một điểm ảnh vở.
+function matBang(b,k,anhMo,giay){
+  const {x,y,w,h,loai,seed}=b,c=canvas((w+2*LE)*k,(h+2*LE)*k),g=c.getContext("2d"),r=rnd(seed+7);
+  g.scale(k,k); g.translate(LE,LE);
+  g.save(); g.clip(b.path);
+  g.fillStyle=loai.mat; g.fillRect(-LE,-LE,w+2*LE,h+2*LE);
+  if(anhMo){   // giấy mỏng: chữ đã làm mờ hằn nhẹ qua băng
+    const t=anhMo.width/W; g.globalAlpha=.5; g.globalCompositeOperation="multiply";
+    g.drawImage(anhMo,x*t,y*t,w*t,h*t,0,0,w,h); g.globalAlpha=1; g.globalCompositeOperation="source-over";
   }
-  nghe.onclick=()=>{
-    stop(); playing=nghe; nghe.classList.add("play");
-    audio.src=`${i+1}.mp3`;
-    audio.play().catch(e=>{ if(e.name!=="AbortError") stop(); });
+  hoaVan(g,loai.hoa,w,h);
+  if(giay){ g.globalCompositeOperation="hard-light"; g.globalAlpha=.85; const ox=-r()*300,oy=-r()*300;
+    for(let a=ox;a<w+LE;a+=512) for(let q=oy;q<h+LE;q+=512) g.drawImage(giay,a,q,512,512);
+    g.globalAlpha=1; g.globalCompositeOperation="source-over"; }
+  const s=g.createLinearGradient(0,0,0,h);   // ánh sáng từ trên: mép trên sáng, mép dưới tối
+  s.addColorStop(0,"rgba(255,255,255,.4)"); s.addColorStop(.05,"rgba(255,255,255,.08)"); s.addColorStop(.6,"rgba(255,255,255,0)"); s.addColorStop(.95,"rgba(70,45,10,.07)"); s.addColorStop(1,"rgba(70,45,10,.24)");
+  g.fillStyle=s; g.fillRect(-LE,-LE,w+2*LE,h+2*LE);
+  const e=g.createLinearGradient(0,0,w,0),m=Math.min(16/w,.2);   // hai đầu hơi vênh
+  e.addColorStop(0,"rgba(255,255,255,.38)"); e.addColorStop(m,"rgba(70,45,10,.08)"); e.addColorStop(2*m,"rgba(0,0,0,0)"); e.addColorStop(1-2*m,"rgba(0,0,0,0)"); e.addColorStop(1-m,"rgba(70,45,10,.08)"); e.addColorStop(1,"rgba(255,255,255,.38)");
+  g.fillStyle=e; g.fillRect(-LE,0,w+2*LE,h);
+  g.restore();
+  return c;
+}
+// p = 0: dán kín; p = 1: đã bóc hết. Bóc từ phải sang trái, phần đã bóc gập ngược lại cho thấy mặt sau.
+function ve(b,p){
+  const g=b.cv.getContext("2d"),{w,h,k,loai}=b;
+  g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,b.cv.width,b.cv.height);
+  if(p>=1) return;
+  g.setTransform(k,0,0,k,LE*k,LE*k);
+  const x=p?w-p*(w+8):w+LE,boc=w-x;
+  g.save();
+  g.beginPath(); g.rect(-LE,-LE,x+LE,h+2*LE); g.clip();
+  g.save(); g.shadowColor="rgba(60,42,15,.42)"; g.shadowBlur=5*k; g.shadowOffsetY=2.5*k; g.fillStyle=loai.mat; g.fill(b.path); g.restore();
+  g.drawImage(b.mat,-LE,-LE,w+2*LE,h+2*LE);
+  g.restore();
+  if(!p) return;
+  const f=Math.min(boc*.55,70),an=Math.min(1,(1-p)*5);
+  g.save(); g.globalAlpha=an; g.shadowColor="rgba(50,34,10,.45)"; g.shadowBlur=14*k; g.shadowOffsetX=-5*k; g.shadowOffsetY=5*k;
+  const s=g.createLinearGradient(x-f,0,x+5,0);
+  s.addColorStop(0,loai.sau); s.addColorStop(.55,"#fffaf0"); s.addColorStop(.8,loai.sau); s.addColorStop(1,loai.mat);
+  g.fillStyle=s; g.beginPath(); g.moveTo(x,0); g.quadraticCurveTo(x+7,h/2,x,h);
+  g.lineTo(x-f,h-f*.1-3); for(let q=h-f*.1-3,i=0;q>-f*.1;q-=7,i++) g.lineTo(x-f+(i%2?3:-2),q); g.lineTo(x-f,-f*.1); g.closePath(); g.fill(); g.restore();
+}
+function chay(b,den){
+  cancelAnimationFrame(b.raf);
+  const tuP=b.p,t0=performance.now(),dai=IT?0:(den?420+Math.min(b.w,700)*.45:260)*Math.abs(den-tuP);
+  const buoc=t=>{ const q=dai?Math.min(1,Math.max(0,(t-t0)/dai)):1; b.p=tuP+(den-tuP)*(q*q*(3-2*q)); ve(b,b.p); if(q<1) b.raf=requestAnimationFrame(buoc); };
+  buoc(t0);
+}
+function dung(){ if(dang) dang.classList.remove("play"); dang=null; }
+audio.onended=audio.onerror=dung;
+function nut(cls,ten,svg,fn){
+  const b=document.createElement("button"); b.type="button"; b.className=cls; b.title=ten; b.setAttribute("aria-label",ten); b.innerHTML=svg; b.onclick=fn; return b;
+}
+function hien(i,v){
+  v?mo.add(i):mo.delete(i); lai.disabled=!mo.size;
+  const t=tu[i]; t.nut.classList.toggle("an",v);
+  t.bang.forEach(b=>{ b.o.classList.toggle("mo",v); chay(b,v?1:0); });
+}
+lai.onclick=()=>[...mo].forEach(i=>hien(i,false));
+
+(async()=>{
+  const lay=u=>fetch(u,{cache:"no-cache"}).then(r=>{ if(!r.ok) throw Error(u+" "+r.status); return r.json(); });
+  const xin=new URLSearchParams(location.search).get("bai"),ds=await lay("bai/ds.json"),ten=ds.includes(xin)?xin:ds[ds.length-1],goc=`bai/${ten}/`;
+  const [bai,anh,anhMo,giay]=await Promise.all([lay(goc+"bai.json"),tai(goc+"goc.jpg"),tai(goc+"mo.jpg"),tai("giay.jpg")]);
+  if(!anh) throw Error("goc.jpg");
+  W=bai.co[0]; vo.style.setProperty("--W",W); anh.alt="Trang vở chính tả, các từ được dán băng giấy"; vo.append(anh);
+  bai.chu.forEach((c,i)=>{
+    const loai=LOAI[i%LOAI.length],bang=c.khung.map(([l,t,r,d],j)=>{
+      let w=Math.max(r-l+12,DAI),h=Math.max(d-t+8,CAO),x=(l+r-w)/2,y=(t+d-h)/2;
+      x=Math.max(2,Math.min(x,W-w-2));
+      const seed=i*31+j*7+3,b={x,y,w,h,loai,seed,p:0,path:vien(w,h,seed),cv:document.createElement("canvas"),o:document.createElement("div")};
+      const vt=(e,m)=>{ e.style.cssText=`left:calc(${x-m}*var(--u));top:calc(${y-m}*var(--u));width:calc(${w+2*m}*var(--u));height:calc(${h+2*m}*var(--u))`; };
+      b.cv.className="bang"; vt(b.cv,LE); b.cv.style.transform=`rotate(${(i%2?1:-1)*Math.min(.6,150/w)*(j?-1:1)}deg)`;
+      b.o.className="o"; vt(b.o,0); b.o.title="Dán lại"; b.o.onclick=()=>hien(i,false);
+      vo.append(b.cv,b.o); return b;
+    });
+    const n=document.createElement("div"); n.className="nut";
+    n.style.cssText=`--cx:${bang[0].x+bang[0].w/2};--cy:${bang[0].y+bang[0].h/2};--muc:${loai.muc}`;
+    const nghe=nut("nghe","Nghe từ "+(i+1),LOA,()=>{
+      dung(); dang=nghe; nghe.classList.add("play"); audio.src=`giong/${c.mp3}.mp3`;
+      audio.play().catch(e=>{ if(e.name!=="AbortError") dung(); });
+    });
+    n.append(nghe,nut("hien","Hiện đáp án từ "+(i+1),MAT,()=>hien(i,true)));
+    tu.push({bang,nut:n});
+  });
+  vo.append(...tu.map(t=>t.nut));   // nút nằm trên mọi miếng băng
+  let kCu=0;
+  const veHet=()=>{
+    const k=vo.clientWidth/W*Math.min(devicePixelRatio||1,3); if(!k||Math.abs(k-kCu)<.001) return; kCu=k;
+    tu.forEach(t=>t.bang.forEach(b=>{ b.k=k; b.cv.width=Math.ceil((b.w+2*LE)*k); b.cv.height=Math.ceil((b.h+2*LE)*k); b.mat=matBang(b,k,anhMo,giay); ve(b,b.p); }));
   };
-  hien.onclick=()=>show(true);
-  btns.append(nghe,hien); page.append(...ans,btns);
-});
+  veHet(); new ResizeObserver(veHet).observe(vo); vo.classList.add("xong");
+})().catch(e=>{ console.error(e); const p=document.createElement("p"); p.className="loi"; p.textContent="Không tải được bài. Kiểm tra mạng rồi mở lại trang."; vo.replaceWith(p); });
 </script>
 </body>
 </html>
