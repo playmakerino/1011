@@ -17,8 +17,8 @@
   main{max-width:860px;margin:0 auto}
   .dau{display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
   .dau h1{margin:0;font-size:18px;font-weight:600}
-  .dau button{height:44px;padding:0 4px;display:flex;align-items:center;gap:6px;font-weight:500;color:#7a3d14}
-  .dau svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .dau button{width:44px;height:44px;margin-right:-8px;display:grid;place-items:center;color:#7a3d14}
+  .dau svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .dau button:disabled{color:#a39c8f;cursor:default}
   /* Trang vở ẩn cho tới khi dán xong băng, để không lộ chữ lúc đang tải. */
   .vo{position:relative;container-type:inline-size;overflow:hidden;background:#fff;visibility:hidden;box-shadow:0 1px 4px rgba(60,48,30,.3)}
@@ -31,10 +31,9 @@
   .o.mo{display:block;cursor:pointer}
   .nut{position:absolute;left:calc(var(--cx)*var(--u));top:calc(var(--cy)*var(--u));transform:translate(-50%,-50%);display:flex;gap:calc(8*var(--u));transition:opacity .15s}
   .nut.an{opacity:0;visibility:hidden}
-  /* Nút là nhãn dán tròn bằng giấy trắng. */
+  /* Nút tròn phẳng, màu nhạt cùng tông với băng. */
   .nut button{width:calc(80*var(--u));height:calc(80*var(--u));border-radius:50%;display:grid;place-items:center;color:var(--muc);
-    background:radial-gradient(circle at 35% 28%,#fff 0 45%,#f4f0e7 100%);
-    box-shadow:0 0 0 .5px rgba(60,48,30,.25),0 1px 1.5px rgba(60,48,30,.35),0 3px 5px -1px rgba(60,48,30,.25)}
+    background:color-mix(in srgb,var(--nhat) 72%,#fff)}
   .nut button:active{transform:scale(.95)}
   .nut svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .nut .play{background:var(--muc);color:#fff}
@@ -46,7 +45,7 @@
 </head>
 <body>
 <main>
-  <div class="dau"><h1>Đọc chép</h1><button id="lai" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 4 9l4.5 4.5M4 9h10a5.5 5.5 0 0 1 0 11H8"/></svg>Hoàn tác</button></div>
+  <div class="dau"><h1>Đọc chép</h1><button id="lai" type="button" title="Hoàn tác" aria-label="Hoàn tác" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 4 9l4.5 4.5M4 9h10a5.5 5.5 0 0 1 0 11H8"/></svg></button></div>
   <div class="vo" id="vo"></div>
 </main>
 <script>
@@ -152,7 +151,7 @@ lai.onclick=()=>{ const b=daLam.pop(); if(b) hien(b[0],b[1],true); };
       vo.append(b.cv,b.o); return b;
     });
     const n=document.createElement("div"); n.className="nut";
-    n.style.cssText=`--cx:${bang[0].x+bang[0].w/2};--cy:${bang[0].y+bang[0].h/2};--muc:${loai.muc}`;
+    n.style.cssText=`--cx:${bang[0].x+bang[0].w/2};--cy:${bang[0].y+bang[0].h/2};--muc:${loai.muc};--nhat:${loai.sau}`;
     const nghe=nut("nghe","Nghe từ "+(i+1),LOA,()=>{
       dung(); dang=nghe; nghe.classList.add("play"); audio.src=`giong/${c.mp3}.mp3`;
       audio.play().catch(e=>{ if(e.name!=="AbortError") dung(); });
