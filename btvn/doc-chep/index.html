@@ -51,12 +51,12 @@
 <script>
 const LOA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/></svg>';
 const MAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-// Màu băng, mặt sau băng (thấy lúc bóc), màu mực của nút, hoa văn in.
+// Màu băng, mặt sau băng (thấy lúc bóc), màu mực của nút.
 const LOAI=[
-  {mat:"#e9c15c",sau:"#f3deaa",muc:"#6b4a05",hoa:"soc"},
-  {mat:"#9cc3a2",sau:"#cfe2d1",muc:"#22563a",hoa:"caro"},
-  {mat:"#e79c9a",sau:"#f4cfcd",muc:"#87282f",hoa:"cham"},
-  {mat:"#93b7d6",sau:"#cbddec",muc:"#1f4b75",hoa:"ke"},
+  {mat:"#e9c15c",sau:"#f3deaa",muc:"#6b4a05"},
+  {mat:"#9cc3a2",sau:"#cfe2d1",muc:"#22563a"},
+  {mat:"#e79c9a",sau:"#f4cfcd",muc:"#87282f"},
+  {mat:"#93b7d6",sau:"#cbddec",muc:"#1f4b75"},
 ];
 const LE=16,DAI=176,CAO=100;   // chừa quanh băng cho bóng; bề dài và bề ngang tối thiểu của băng (điểm ảnh của ảnh vở)
 const vo=document.getElementById("vo"),lai=document.getElementById("lai"),audio=new Audio();
@@ -78,14 +78,6 @@ function vien(w,h,seed){
   for(y=h;y>5;){ y-=4+r()*5; d.push([(d.length%2?1:-1)*(1.5+r()*3.5)+2,Math.max(y,0)]); }
   d.forEach(([a,b],i)=>i?p.lineTo(a,b):p.moveTo(a,b)); p.closePath(); return p;
 }
-function hoaVan(g,kieu,w,h){
-  g.fillStyle=g.strokeStyle="#fff";
-  if(kieu==="soc"){ g.globalAlpha=.3; g.lineWidth=9; g.beginPath(); for(let x=-h;x<w+h;x+=30){ g.moveTo(x,h+4); g.lineTo(x+h*.7,-4); } g.stroke(); }
-  if(kieu==="caro"){ g.globalAlpha=.2; for(let x=6;x<w;x+=28) g.fillRect(x,-3,14,h+6); for(let y=8;y<h;y+=28) g.fillRect(-6,y,w+12,14); }
-  if(kieu==="cham"){ g.globalAlpha=.42; let k=0; for(let y=9;y<h+4;y+=17,k++) for(let x=k%2?15:0;x<w+6;x+=30){ g.beginPath(); g.arc(x,y,4.2,0,7); g.fill(); } }
-  if(kieu==="ke"){ g.globalAlpha=.34; for(const y of [10,16,h-18,h-12]) g.fillRect(-6,y,w+12,2.6); }
-  g.globalAlpha=1;
-}
 // Vẽ mặt băng (chưa có bóng) ra một canvas riêng, k = số điểm màn hình trên một điểm ảnh vở.
 function matBang(b,k,anhMo,giay){
   const {x,y,w,h,loai,seed}=b,c=canvas((w+2*LE)*k,(h+2*LE)*k),g=c.getContext("2d"),r=rnd(seed+7);
@@ -96,7 +88,6 @@ function matBang(b,k,anhMo,giay){
     const t=anhMo.width/W; g.globalAlpha=.5; g.globalCompositeOperation="multiply";
     g.drawImage(anhMo,x*t,y*t,w*t,h*t,0,0,w,h); g.globalAlpha=1; g.globalCompositeOperation="source-over";
   }
-  hoaVan(g,loai.hoa,w,h);
   if(giay){ g.globalCompositeOperation="hard-light"; g.globalAlpha=.85; const ox=-r()*300,oy=-r()*300;
     for(let a=ox;a<w+LE;a+=512) for(let q=oy;q<h+LE;q+=512) g.drawImage(giay,a,q,512,512);
     g.globalAlpha=1; g.globalCompositeOperation="source-over"; }
